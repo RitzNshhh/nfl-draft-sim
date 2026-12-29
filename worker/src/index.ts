@@ -65,7 +65,7 @@ function cardSvg(draft: SharedDraft, logo: string) {
       <rect x="140" y="${y - 28}" width="78" height="36" rx="8" fill="#8eb6e8"/>
       <text x="152" y="${y - 2}" fill="#071525" font-family="Source Sans 3" font-size="22" font-weight="700">${escapeXml(pick.position)}</text>
       <text x="236" y="${y}" fill="#ffffff" font-family="Source Sans 3" font-size="32" font-weight="700">${escapeXml(pick.name)}</text>
-      <text x="1128" y="${y}" fill="#ffffff" font-family="Barlow Condensed" font-size="40" font-weight="700" text-anchor="end">${escapeXml(pick.grade)}</text>
+      <text x="1086" y="${y}" fill="#ffffff" font-family="Barlow Condensed" font-size="40" font-weight="700" text-anchor="middle">${escapeXml(pick.grade)}</text>
     `;
   }).join("");
   const mark = logo
@@ -80,10 +80,10 @@ function cardSvg(draft: SharedDraft, logo: string) {
   ${mark}
   <text x="188" y="214" fill="#ffffff" font-family="Barlow Condensed" font-size="48" font-weight="700">${name}</text>
   <text x="188" y="254" fill="#ffffff" font-family="Source Sans 3" font-size="26" font-weight="700">Overall team draft grade ${draft.score}</text>
-  <text x="1128" y="230" fill="#ffffff" font-family="Barlow Condensed" font-size="108" font-weight="700" text-anchor="end">${escapeXml(draft.letter)}</text>
+  <text x="1086" y="230" fill="#ffffff" font-family="Barlow Condensed" font-size="108" font-weight="700" text-anchor="middle">${escapeXml(draft.letter)}</text>
   <text x="72" y="292" fill="#d5e4f5" font-family="Source Sans 3" font-size="22" font-weight="700">TOP PICKS</text>
   ${rows}
-  <text x="72" y="574" fill="#d5e4f5" font-family="Source Sans 3" font-size="24" font-weight="700">Built by @RitzNshhh</text>
+  <text x="72" y="574" fill="#d5e4f5" font-family="Source Sans 3" font-size="24" font-weight="700">Built by</text><path transform="translate(158.7 574) scale(0.024 -0.024)" fill="#d5e4f5" d="M428 -172Q353 -172 285.0 -149.0Q217 -126 163.5 -79.0Q110 -32 79.5 39.0Q49 110 49 205Q49 310 84.5 395.5Q120 481 182.5 542.5Q245 604 326.5 636.5Q408 669 500 669Q608 669 687.5 623.5Q767 578 810.5 498.0Q854 418 854 313Q854 244 833.5 192.0Q813 140 780.0 105.5Q747 71 706.5 54.0Q666 37 627 37Q583 37 551.0 57.0Q519 77 511 114H509Q489 83 454.0 64.5Q419 46 388 46Q329 46 292.0 87.5Q255 129 255 198Q255 244 270.5 288.0Q286 332 314.0 367.0Q342 402 379.0 423.0Q416 444 459 444Q484 444 503.0 432.5Q522 421 535 394H537L551 436H642L596 215Q587 171 598.0 150.5Q609 130 641 130Q671 130 697.0 152.0Q723 174 739.5 214.5Q756 255 756 309Q756 361 741.0 409.0Q726 457 694.0 494.0Q662 531 611.0 552.5Q560 574 488 574Q425 574 365.0 548.5Q305 523 257.5 475.0Q210 427 181.5 359.5Q153 292 153 209Q153 137 176.0 83.0Q199 29 239.0 -6.5Q279 -42 331.0 -59.5Q383 -77 440 -77Q478 -77 518.5 -66.5Q559 -56 590 -41L624 -124Q578 -148 530.0 -160.0Q482 -172 428 -172ZM420 141Q436 141 452.0 151.0Q468 161 486 186L510 320Q503 334 491.0 341.0Q479 348 464 348Q435 348 413.5 325.0Q392 302 381.0 269.5Q370 237 370 207Q370 174 383.5 157.5Q397 141 420 141Z"/><text x="180.3" y="574" fill="#d5e4f5" font-family="Source Sans 3" font-size="24" font-weight="700">RitzNshhh</text>
 </svg>`;
 }
 
@@ -113,7 +113,7 @@ function redirectFallback() {
 function sharePage(code: string, draft: SharedDraft, origin: string) {
   const title = shareTitle(draft);
   const description = shareDescription(draft);
-  const image = `${origin}/og/${code}.png`;
+  const image = `${origin}/og/${code}.png?v=2`;
   const target = `${SITE}?d=${encodeURIComponent(code)}`;
   const html = `<!doctype html>
 <html lang="en">
