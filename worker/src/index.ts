@@ -59,7 +59,7 @@ function cardSvg(draft: SharedDraft, logo: string) {
   const name = escapeXml(team?.name || draft.teams[0]);
   const picks = topPicks(draft);
   const rows = picks.map((pick, index) => {
-    const y = 318 + index * 78;
+    const y = 352 + index * 72;
     return `
       <text x="72" y="${y}" fill="#d5e4f5" font-family="Source Sans 3" font-size="28" font-weight="700">${pick.overall}</text>
       <rect x="140" y="${y - 28}" width="78" height="36" rx="8" fill="#8eb6e8"/>
