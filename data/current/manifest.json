@@ -1,0 +1,15 @@
+{
+  "snapshot": "2026-12-29",
+  "draftYear": 2027,
+  "files": {
+    "draftPicksHistory": "draft_picks_history.csv",
+    "combineProDay": "combine_pro_day.csv",
+    "prospectCandidates": "prospect_candidates_2027.csv",
+    "teamSeasons": "team_seasons_recent.csv",
+    "franchises": "franchises.csv",
+    "playerFamily": "player_family.csv",
+    "prospectPedigree": "prospect_pedigree.csv",
+    "prospectContext": "prospect_context.csv",
+    "prospectMeasurables": "prospect_measurables.csv"
+  }
+}

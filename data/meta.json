@@ -1,0 +1,48 @@
+{
+  "updatedAt": "2026-12-29T02:26:03.113Z",
+  "boardPlayers": 305,
+  "aggregatedPlayers": 154,
+  "orderPicks": 257,
+  "sources": [
+    {
+      "id": "mdd",
+      "label": "NFL Mock Draft Database consensus board",
+      "ok": true,
+      "live": false,
+      "count": 100,
+      "note": "Live page was not reachable. Using the public snapshot dated 2026-12-28."
+    },
+    {
+      "id": "tankathon",
+      "label": "Tankathon big board",
+      "ok": true,
+      "live": true,
+      "count": 701,
+      "note": null
+    },
+    {
+      "id": "cbs",
+      "label": "CBS Sports prospect rankings",
+      "ok": true,
+      "live": true,
+      "count": 200,
+      "note": null
+    },
+    {
+      "id": "pfn",
+      "label": "Pro Football Network big board",
+      "ok": true,
+      "live": true,
+      "count": 50,
+      "note": null
+    },
+    {
+      "id": "espn",
+      "label": "ESPN best available",
+      "ok": false,
+      "live": false,
+      "count": 0,
+      "note": "The public board could not be read on this refresh."
+    }
+  ]
+}

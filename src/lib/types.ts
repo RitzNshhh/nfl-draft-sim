@@ -1,0 +1,95 @@
+export type BoardPlayer = {
+  id: string;
+  name: string;
+  position: string;
+  posGroup: string;
+  college: string;
+  aggregatedRank: number | null;
+  averageRank: number | null;
+  spread: number | null;
+  sourceCount: number;
+  sourceRanks: Record<string, number>;
+  sortRank: number;
+  age: number | null;
+  heightIn: number | null;
+  weightLbs: number | null;
+  forty: number | null;
+  tenSplit: number | null;
+  vertical: number | null;
+  broadJump: number | null;
+  cone: number | null;
+  shuttle: number | null;
+  bench: number | null;
+  ras: number | null;
+  productionScore: number | null;
+  productionGrade: string | null;
+  athleticismScore: number | null;
+  athleticismGrade: string | null;
+  blurb: string;
+  pedigreeScore: number | null;
+};
+
+export type BoardSource = {
+  id: string;
+  label: string;
+  ok: boolean;
+  live: boolean;
+  count: number;
+  note: string | null;
+};
+
+export type BoardPayload = {
+  updatedAt: string;
+  sources: BoardSource[];
+  players: BoardPlayer[];
+};
+
+export type DraftPickSlot = {
+  overall: number;
+  round: number;
+  team: string;
+  originalTeam: string;
+  compensatory: boolean;
+  year: number;
+};
+
+export type StandingRow = {
+  team: string;
+  wins: number;
+  losses: number;
+  ties: number;
+  winPct: number;
+  seed: number | null;
+  record: string;
+};
+
+export type OrderPayload = {
+  updatedAt: string;
+  source: string;
+  standings: StandingRow[];
+  picks: DraftPickSlot[];
+  futurePicks: DraftPickSlot[];
+  compensatoryProjected: boolean;
+};
+
+export type TeamNeed = {
+  team: string;
+  needs: Record<string, number>;
+  top: string[];
+};
+
+export type ModelPayload = {
+  snapshot: string | null;
+  charts: {
+    jimmyJohnson: Record<string, number>;
+    richHill: Record<string, number>;
+  };
+  hitRates: {
+    starterDefinition: string;
+    sample: string;
+    bySlot: { lo: number; hi: number; n: number; starter: number | null; proBowl: number | null }[];
+    byPosSlot: { pos: string; lo: number; hi: number; n: number; starter: number | null; proBowl: number | null }[];
+  };
+  needs: TeamNeed[];
+  needsSource: string;
+};
