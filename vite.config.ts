@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
 function copyStaticData(): Plugin {
-  const files = ["board.json", "order.json", "model.json", "meta.json"];
+  const files = ["board.json", "order.json", "model.json", "meta.json", "needs.json"];
   const copy = () => {
     const dest = resolve("public/data");
     mkdirSync(dest, { recursive: true });
@@ -24,7 +24,7 @@ function productionCsp(): Plugin {
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://a.espncdn.com",
     "font-src 'self'",
     "connect-src 'self'",
     "base-uri 'self'",
@@ -43,6 +43,6 @@ function productionCsp(): Plugin {
 }
 
 export default defineConfig({
-  base: "./",
+  base: "/nfl-draft-sim/",
   plugins: [react(), copyStaticData(), productionCsp()],
 });

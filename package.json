@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "refresh": "node scripts/ingest.mjs && node scripts/refresh-data.mjs",
+    "refresh": "node scripts/ingest.mjs && node scripts/refresh-data.mjs && node scripts/build-needs.mjs",
     "test": "node scripts/sim-smoke.mjs"
   },
   "dependencies": {

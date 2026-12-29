@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 const board = JSON.parse(readFileSync("data/board.json", "utf8"));
 const order = JSON.parse(readFileSync("data/order.json", "utf8"));
 const model = JSON.parse(readFileSync("data/model.json", "utf8"));
+const needsFile = JSON.parse(readFileSync("data/needs.json", "utf8"));
 
 const top = board.players.find((p) => p.aggregatedRank === 1);
 if (!top) throw new Error("No aggregated rank 1");
@@ -10,7 +11,13 @@ if (board.players.filter((p) => p.aggregatedRank).length < 40) throw new Error("
 if (order.picks.length < 224) throw new Error("Draft order is short");
 if (order.picks[1]?.team !== "TEN") throw new Error("Expected Titans at pick 2 in the current order");
 if (!model.charts.jimmyJohnson["1"] || !model.charts.richHill["1"]) throw new Error("Missing trade charts");
-if (!model.needs.some((row) => row.team === "TEN")) throw new Error("Missing Titans roster gaps");
+if (!needsFile.teams?.some((row) => row.team === "TEN")) throw new Error("Missing Titans roster gaps");
+const titans = needsFile.teams.find((row) => row.team === "TEN");
+if (!titans?.ranked?.length) throw new Error("Titans ranked needs are missing");
+if (!titans?.labels || !Object.values(titans.labels).some((label) => label === "Need" || label === "Big need")) {
+  throw new Error("Titans needs did not produce a readable need label");
+}
+if (board.players.some((p) => /Not listed|Fit 0|unmatched/.test(p.blurb || ""))) throw new Error("Prospect note still uses blank copy");
 
 const blob = JSON.stringify({ board, order, model });
 if (blob.includes("\u2014")) throw new Error("Em dash found in published data");

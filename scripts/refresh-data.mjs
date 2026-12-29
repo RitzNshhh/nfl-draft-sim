@@ -25,7 +25,9 @@ const ESPN_IDS = {
   SEA: "26", SF: "25", TB: "27", TEN: "10", WAS: "28",
 };
 
-const TARGET = { QB: 3, RB: 4, WR: 6, TE: 3, OT: 4, IOL: 5, EDGE: 4, DL: 5, LB: 5, CB: 5, S: 4 };
+const TARGET = { QB: 2, RB: 3, WR: 5, TE: 3, OT: 3, IOL: 4, EDGE: 4, DL: 4, LB: 4, CB: 4, S: 3 };
+const YOUNG_AGE = { QB: 26, RB: 24.5, WR: 25, TE: 25.5, OT: 25.5, IOL: 25.5, EDGE: 25.5, DL: 25.5, LB: 25, CB: 25, S: 25.5 };
+const OFFENSE = new Set(["QB", "RB", "WR", "TE", "OT", "IOL"]);
 
 function canonTeam(code) {
   const raw = String(code || "").toUpperCase();
@@ -276,15 +278,13 @@ function letter(score) {
 
 function blurb(player) {
   const rankBit = player.aggregatedRank
-    ? `Aggregated rank ${player.aggregatedRank}.`
-    : "Not yet ranked on two or more public boards.";
+    ? `aggregated rank ${player.aggregatedRank}`
+    : "not yet on two public boards";
   const prod = player.productionGrade
-    ? `College production grades ${player.productionGrade} for the position.`
-    : "College production is not matched in the current snapshot.";
-  const ath = player.ras != null
-    ? `Athleticism test score is ${player.ras}.`
-    : "Athletic testing is not in the current snapshot.";
-  return `${player.college} ${player.position}. ${rankBit} ${prod} ${ath}`;
+    ? `college production ${player.productionGrade}`
+    : "college production pending";
+  const ath = player.ras != null ? `athletic test ${player.ras}` : "testing pending";
+  return `${player.college} ${player.position}, ${rankBit}, ${prod}, ${ath}.`;
 }
 
 function mergeBoards(sources, prospectsByKey) {
@@ -445,33 +445,103 @@ async function loadStandings() {
   return rows;
 }
 
+function clamp01(n) {
+  return Math.max(0, Math.min(1, n));
+}
+
+function needLabel(score) {
+  if (score >= 0.62) return "Big need";
+  if (score >= 0.4) return "Need";
+  return "Depth";
+}
+
+function underContractPastSeason(contracts) {
+  const rows = Array.isArray(contracts) ? contracts : [];
+  if (!rows.length) return false;
+  let latest = 0;
+  let undated = false;
+  for (const row of rows) {
+    const year = Number(row?.season?.year || 0);
+    if (year) latest = Math.max(latest, year);
+    else undated = true;
+  }
+  return latest >= 2027 || undated;
+}
+
+function teamProduction() {
+  const text = readFileSync(join(dataDir, "current/team_seasons_recent.csv"), "utf8").trim().split(/\r?\n/);
+  const header = text[0].split(",");
+  const rows = text.slice(1).map((line) => {
+    const cols = line.split(",");
+    return Object.fromEntries(header.map((key, i) => [key, cols[i]]));
+  }).filter((row) => row.season === "2025" || row.season === "2026");
+  const byTeam = new Map();
+  for (const row of rows) {
+    const team = canonTeam(row.team);
+    const hit = byTeam.get(team) || { pf: [], pa: [] };
+    hit.pf.push(Number(row.points_for) || 0);
+    hit.pa.push(Number(row.points_against) || 0);
+    byTeam.set(team, hit);
+  }
+  const avg = (values) => values.reduce((sum, n) => sum + n, 0) / (values.length || 1);
+  const scored = [...byTeam.entries()].map(([team, hit]) => ({ team, pf: avg(hit.pf), pa: avg(hit.pa) }));
+  const median = (key) => {
+    const values = scored.map((row) => row[key]).sort((a, b) => a - b);
+    return values[Math.floor(values.length / 2)] || 1;
+  };
+  const medianPf = median("pf");
+  const medianPa = median("pa");
+  const out = {};
+  for (const row of scored) {
+    out[row.team] = {
+      offenseWeak: clamp01((medianPf - row.pf) / (medianPf * 0.22)),
+      defenseWeak: clamp01((row.pa - medianPa) / (medianPa * 0.22)),
+    };
+  }
+  return out;
+}
+
 async function loadNeeds() {
+  const production = teamProduction();
   const needs = [];
   for (const [team, id] of Object.entries(ESPN_IDS)) {
     const data = JSON.parse(await fetchText(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${id}/roster`));
-    const counts = {};
+    const groups = {};
     for (const group of data.athletes || []) {
       const label = String(group.position || "");
-      if (!["offense", "defense", "specialTeam"].includes(label)) continue;
+      if (!["offense", "defense"].includes(label)) continue;
       for (const item of group.items || []) {
-        const g = rosterGroup(item.position?.abbreviation || "");
-        counts[g] = (counts[g] || 0) + 1;
+        const pos = rosterGroup(item.position?.abbreviation || "");
+        if (!TARGET[pos]) continue;
+        groups[pos] ??= [];
+        groups[pos].push({
+          age: Number(item.age) || null,
+          secured: underContractPastSeason(item.contracts),
+        });
       }
     }
-    needs.push({ team, counts });
-  }
-  const positions = Object.keys(TARGET);
-  for (const pos of positions) {
-    const values = needs.map((n) => n.counts[pos] || 0).sort((a, b) => a - b);
-    const median = values[Math.floor(values.length / 2)] || 1;
-    for (const row of needs) {
-      const have = row.counts[pos] || 0;
-      row.needs ??= {};
-      row.needs[pos] = Math.round(Math.max(0, (median - have) / median) * 100) / 100;
+    const unit = production[team] || { offenseWeak: 0.35, defenseWeak: 0.35 };
+    const counts = {};
+    const scores = {};
+    const labels = {};
+    for (const pos of Object.keys(TARGET)) {
+      const players = groups[pos] || [];
+      counts[pos] = players.length;
+      const ages = players.map((p) => p.age).filter((age) => age != null);
+      const avgAge = ages.length ? ages.reduce((sum, age) => sum + age, 0) / ages.length : YOUNG_AGE[pos] + 2;
+      const expiring = players.length ? players.filter((p) => !p.secured).length / players.length : 1;
+      const depthGap = players.length === 0 ? 1 : clamp01((TARGET[pos] - players.length) / TARGET[pos]);
+      const agePressure = clamp01((avgAge - YOUNG_AGE[pos]) / 4.5);
+      const prod = OFFENSE.has(pos) ? unit.offenseWeak : unit.defenseWeak;
+      let score = 0.34 * depthGap + 0.22 * agePressure + 0.18 * expiring + 0.26 * prod;
+      if (players.length === 0) score = Math.max(score, 0.86);
+      if (players.length <= 1 && (pos === "QB" || pos === "OT")) score = Math.max(score, 0.64);
+      score = Math.round(clamp01(score) * 100) / 100;
+      scores[pos] = score;
+      labels[pos] = needLabel(score);
     }
-  }
-  for (const row of needs) {
-    row.top = Object.entries(row.needs).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4).map(([pos]) => pos);
+    const top = Object.entries(scores).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4).map(([pos]) => pos);
+    needs.push({ team, counts, needs: scores, labels, top });
   }
   return needs;
 }
@@ -514,7 +584,7 @@ try {
 }
 
 let needs = [];
-let needsSource = "ESPN current rosters";
+let needsSource = "ESPN rosters, age, contract years, and 2025-2026 scoring";
 try {
   needs = await loadNeeds();
 } catch {

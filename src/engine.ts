@@ -1,3 +1,4 @@
+import { needLabel } from "./lib/positions";
 import type { BoardPlayer, DraftPickSlot, ModelPayload } from "./lib/types";
 
 export type ChartName = "jimmyJohnson" | "richHill";
@@ -42,15 +43,18 @@ const PREMIUM: Record<string, number> = {
 };
 
 export function letter(score: number): string {
+  if (score >= 97) return "A+";
   if (score >= 93) return "A";
-  if (score >= 87) return "A-";
-  if (score >= 80) return "B+";
-  if (score >= 73) return "B";
-  if (score >= 67) return "B-";
-  if (score >= 60) return "C+";
-  if (score >= 53) return "C";
-  if (score >= 47) return "C-";
-  if (score >= 40) return "D";
+  if (score >= 90) return "A-";
+  if (score >= 87) return "B+";
+  if (score >= 83) return "B";
+  if (score >= 80) return "B-";
+  if (score >= 77) return "C+";
+  if (score >= 73) return "C";
+  if (score >= 70) return "C-";
+  if (score >= 63) return "D+";
+  if (score >= 56) return "D";
+  if (score >= 50) return "D-";
   return "F";
 }
 
@@ -82,24 +86,36 @@ function hitRate(model: ModelPayload, overall: number, pos: string) {
 }
 
 export function gradePick(player: BoardPlayer, slot: DraftPickSlot, need: number, model: ModelPayload) {
-  const rank = player.aggregatedRank ?? player.averageRank ?? slot.overall + 32;
-  const gap = slot.overall - rank;
-  const valueScore = clamp(70 + gap * 1.35, 18, 99);
-  const premiumScore = clamp(48 + ((PREMIUM[player.posGroup] || 1) - 1) * 140, 30, 92);
-  const fitScore = clamp(42 + need * 58, 30, 98);
-  const historyScore = hitRate(model, slot.overall, player.posGroup) * 100;
-  let score = valueScore * 0.42 + premiumScore * 0.16 + fitScore * 0.22 + historyScore * 0.2;
-  if (player.pedigreeScore != null) score += Math.min(3.5, player.pedigreeScore / 25);
+  const ranked = player.aggregatedRank ?? player.averageRank;
+  const rank = ranked ?? slot.overall + 28;
+  const surplus = slot.overall - rank;
+  const slotBase = slot.overall <= 10 ? 90 : slot.overall <= 32 ? 86 : slot.overall <= 64 ? 84 : slot.overall <= 100 ? 82 : slot.overall <= 160 ? 80 : 78;
+  let value = slotBase;
+  if (surplus >= 0) value += Math.min(8, surplus * 0.28);
+  else value += surplus * 1.6;
+  if (ranked == null) value -= 5;
+  if (rank <= 3 && slot.overall <= 5 && surplus >= -1) value = Math.max(value, 90);
+  else if (rank <= 10 && slot.overall <= 16 && surplus >= -3) value = Math.max(value, 86);
+  const fit = needLabel(need);
+  const fitAdj = fit === "Big need" ? 5 : fit === "Need" ? 3 : 0;
+  const premiumAdj = ((PREMIUM[player.posGroup] || 1) - 1) * 12;
+  const historyAdj = (hitRate(model, slot.overall, player.posGroup) - 0.5) * 6;
+  let score = value + fitAdj + premiumAdj + historyAdj;
+  if (player.productionScore != null) score += clamp((player.productionScore - 72) / 22, -1.5, 1.5);
+  if (player.pedigreeScore != null) score += Math.min(1.2, player.pedigreeScore / 50);
+  if (surplus <= -16) score -= 4;
+  if (surplus <= -28) score -= 5;
   score = Math.round(clamp(score, 1, 99));
-  const direction = gap >= 8 ? "Value pick" : gap <= -12 ? "Reach" : "In range";
-  const note = `${direction}. Board spot ${Math.round(rank)}. Fit ${Math.round(need * 100)}.`;
+  const boardBit = ranked == null ? "unranked on the aggregated board" : `board spot ${Math.round(rank)}`;
+  const direction = surplus >= 8 ? "Value" : surplus <= -12 ? "Reach" : "In range";
+  const note = `${direction}, ${boardBit} at pick ${slot.overall}. ${fit} at ${player.posGroup}.`;
   return { score, letter: letter(score), note };
 }
 
 export function gradeTrade(sentValue: number, receivedValue: number) {
   const surplus = receivedValue - sentValue;
-  const base = sentValue <= 0 ? 50 : 50 + (surplus / sentValue) * 80;
-  const score = Math.round(clamp(base, 1, 99));
+  const ratio = sentValue <= 0 ? 1 : receivedValue / sentValue;
+  const score = Math.round(clamp(85 + (ratio - 1) * 55, 1, 99));
   return { surplus, score, letter: letter(score) };
 }
 
@@ -109,12 +125,18 @@ export function teamGrade(picks: MadePick[], trades: MadeTrade[], team: string) 
   const pickAvg = mine.reduce((sum, p) => sum + p.score, 0) / mine.length;
   const related = trades.filter((t) => t.accepted && (t.from === team || t.to === team));
   const tradeAdj = related.reduce((sum, t) => {
-    const mineSide = t.to === team ? t.surplus : -t.surplus;
+    const mineSide = t.from === team ? t.surplus : -t.surplus;
     return sum + clamp(mineSide / 400, -6, 6);
   }, 0);
   const score = Math.round(clamp(pickAvg + tradeAdj, 1, 99));
   return { score, letter: letter(score) };
 }
+
+export type CpuContext = {
+  round: number;
+  drafted: Record<string, number>;
+  qbLocked: boolean;
+};
 
 export function cpuSelect(
   available: BoardPlayer[],
@@ -122,21 +144,46 @@ export function cpuSelect(
   needs: Record<string, number>,
   needWeight: number,
   swing: number,
+  context: CpuContext = { round: 1, drafted: {}, qbLocked: false },
 ): BoardPlayer {
-  const pool = available.slice(0, 28);
-  let best = pool[0];
+  const pool = available.slice(0, 36);
+  const open = pool.filter((player) => {
+    const taken = context.drafted[player.posGroup] || 0;
+    if (context.round <= 3 && taken >= 2) return false;
+    if (player.posGroup === "QB" && context.qbLocked && context.round <= 2) return false;
+    return true;
+  });
+  const choices = open.length ? open : pool;
+  let best = choices[0];
   let bestScore = Infinity;
-  for (const player of pool) {
+  for (const player of choices) {
     const rank = player.aggregatedRank ?? player.averageRank ?? 250;
     const need = needs[player.posGroup] || 0;
-    const noise = (Math.random() - 0.5) * swing * 24;
-    const score = rank - need * needWeight * 14 - ((PREMIUM[player.posGroup] || 1) - 1) * 18 + noise;
+    const noise = (Math.random() - 0.5) * (swing / 100) * 8;
+    const earlyQb = player.posGroup === "QB" && context.round === 1 && (needs.QB || 0) < 0.42 ? 20 : 0;
+    const score = rank - need * (needWeight / 100) * 16 - ((PREMIUM[player.posGroup] || 1) - 1) * 22 + earlyQb + noise;
     if (score < bestScore) {
       best = player;
       bestScore = score;
     }
   }
   return best;
+}
+
+function pickToken(pick: DraftPickSlot) {
+  if (pick.year !== 2027) return `${pick.year} R${pick.round}`;
+  return `#${pick.overall}`;
+}
+
+export function formatTradeLine(trade: MadeTrade, team: string) {
+  const userFrom = trade.from === team;
+  const gave = userFrom ? trade.sent : trade.received;
+  const got = userFrom ? trade.received : trade.sent;
+  const partner = userFrom ? trade.to : trade.from;
+  const delta = userFrom ? trade.surplus : -trade.surplus;
+  const chart = trade.chart === "richHill" ? "Rich Hill" : "Jimmy Johnson";
+  const sign = delta > 0 ? "+" : "";
+  return `Traded ${gave.map(pickToken).join(" + ")} to ${partner} for ${got.map(pickToken).join(" + ")} · ${chart} ${sign}${delta} · ${trade.letter}`;
 }
 
 export function tradeChance(overall: number) {

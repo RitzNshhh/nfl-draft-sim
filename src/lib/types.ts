@@ -72,10 +72,25 @@ export type OrderPayload = {
   compensatoryProjected: boolean;
 };
 
+export type NeedRow = {
+  pos: string;
+  score: number;
+  label: string;
+};
+
 export type TeamNeed = {
   team: string;
   needs: Record<string, number>;
+  labels?: Record<string, string>;
   top: string[];
+  ranked?: NeedRow[];
+  qbLocked?: boolean;
+};
+
+export type NeedsPayload = {
+  updatedAt: string;
+  source: string;
+  teams: TeamNeed[];
 };
 
 export type ModelPayload = {
