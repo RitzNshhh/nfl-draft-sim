@@ -205,6 +205,7 @@ select { background: #222833; border: 1px solid var(--line); border-radius: 8px;
   cursor: pointer;
   font-weight: 700;
 }
+.setup-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .setup-actions { display: flex; justify-content: flex-end; }
 .club-summary { font-weight: 600; }
 

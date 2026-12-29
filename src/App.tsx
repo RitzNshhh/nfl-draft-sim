@@ -162,6 +162,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>("room");
   const [controlled, setControlled] = useState<string[]>(["TEN"]);
   const [pace, setPace] = useState<Pace>("normal");
+  const [rounds, setRounds] = useState(7);
   const [swing, setSwing] = useState(35);
   const [needWeight, setNeedWeight] = useState(55);
   const [chart, setChart] = useState<ChartName>("jimmyJohnson");
@@ -224,7 +225,9 @@ export function App() {
   const mine = onClock ? controlled.includes(onClock.team) : false;
   const selected = available.find((p) => p.id === selectedId) || board?.players.find((p) => p.id === selectedId) || available[0];
   const shown = available.filter((p) => filter === "All" || p.posGroup === filter);
-  const ticker = [...made].reverse();
+  const ticker = [...made].filter((pick) => pick.slot.round <= rounds).reverse();
+  const orderPicks = order?.picks.filter((pick) => pick.round <= rounds) ?? [];
+  const roundsLabel = rounds === 1 ? "1 Round" : `${rounds} Rounds`;
 
   function cpuContext(team: string, round: number) {
     const drafted: Record<string, number> = {};
@@ -261,7 +264,7 @@ export function App() {
       return;
     }
     counted.current = false;
-    setSlots(order.picks.map((pick) => ({ ...pick })));
+    setSlots(order.picks.filter((pick) => pick.round <= rounds).map((pick) => ({ ...pick })));
     setFutures(order.futurePicks.map((pick) => ({ ...pick })));
     setAvailable(board.players.map((p) => ({ ...p })));
     setMade([]);
@@ -382,15 +385,15 @@ export function App() {
   }, [started, cursor, slots.length]);
 
   const myAssets = useMemo(() => {
-    const rest = slots.slice(cursor).filter((pick) => controlled.includes(pick.team));
+    const rest = slots.slice(cursor).filter((pick) => controlled.includes(pick.team) && pick.round <= rounds);
     const later = futures.filter((pick) => controlled.includes(pick.team));
     return [...rest, ...later];
-  }, [slots, cursor, controlled, futures]);
+  }, [slots, cursor, controlled, futures, rounds]);
   const theirAssets = useMemo(() => {
-    const rest = slots.slice(cursor).filter((pick) => pick.team === partner);
+    const rest = slots.slice(cursor).filter((pick) => pick.team === partner && pick.round <= rounds);
     const later = futures.filter((pick) => pick.team === partner);
     return [...rest, ...later];
-  }, [slots, cursor, partner, futures]);
+  }, [slots, cursor, partner, futures, rounds]);
 
   function pickKey(pick: DraftPickSlot) {
     return `${pick.year}-${pick.overall}`;
@@ -523,7 +526,7 @@ export function App() {
     ctx.fillRect(72, 148, 220, 8);
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 30px 'Barlow Condensed', sans-serif";
-    ctx.fillText("2027 MOCK DRAFT", 72, 96);
+    ctx.fillText(rounds === 1 ? "2027 MOCK DRAFT · 1 ROUND" : `2027 MOCK DRAFT · ${rounds} ROUNDS`, 72, 96);
     drawMark(primary, 72, 172, 96);
     ctx.fillStyle = "#ffffff";
     ctx.font = "700 48px 'Barlow Condensed', sans-serif";
@@ -740,9 +743,10 @@ export function App() {
           <div className="panel">
             <p>{order.source}</p>
             <p className="muted">{order.compensatoryProjected ? "Compensatory picks are included as public projections. The league has not awarded them yet." : "No compensatory picks are listed in the current public order."}</p>
+            <p className="muted">Showing {roundsLabel.toLowerCase()}.</p>
           </div>
           <div className="panel list">
-            {order.picks.map((pick) => (
+            {orderPicks.map((pick) => (
               <div className="player order-row" key={pick.overall}>
                 <b>{pick.overall}</b>
                 <TeamLogo team={pick.team} size={24} />
@@ -781,15 +785,23 @@ export function App() {
             </div>
           </div>
           <div className="panel stack">
-            <label className="field">Pace
-              <select value={pace} onChange={(e) => setPace(e.target.value as Pace)}>
-                <option value="slow">Slow</option>
-                <option value="normal">Normal</option>
-                <option value="quick">Quick</option>
-                <option value="skip">Skip to my pick</option>
-              </select>
-              <span className="hint">Pace sets how quickly CPU clubs make their picks.</span>
-            </label>
+            <div className="setup-controls">
+              <label className="field">Pace
+                <select value={pace} onChange={(e) => setPace(e.target.value as Pace)}>
+                  <option value="slow">Slow</option>
+                  <option value="normal">Normal</option>
+                  <option value="quick">Quick</option>
+                  <option value="skip">Skip to my pick</option>
+                </select>
+                <span className="hint">Pace sets how quickly CPU clubs make their picks.</span>
+              </label>
+              <label className="field">Rounds
+                <select value={rounds} onChange={(e) => setRounds(Number(e.target.value))}>
+                  {[1, 2, 3, 4, 5, 6, 7].map((count) => <option key={count} value={count}>{count}</option>)}
+                </select>
+                <span className="hint">How many rounds to draft. The sim stops after the last pick of that round.</span>
+              </label>
+            </div>
             <details className="advanced">
               <summary>Advanced settings</summary>
               <div className="stack">
@@ -980,6 +992,7 @@ export function App() {
             <div>
               <p className="kicker report-team"><TeamLogo team={primary} size={36} /> {TEAM_BY_ID[primary]?.name}</p>
               <h1>Class report</h1>
+              <p className="muted">{roundsLabel}</p>
               <p className="muted">Pick grades weigh board value, roster fit, position value, and historical starter rates. Trades use the selected chart.</p>
             </div>
             <div>
