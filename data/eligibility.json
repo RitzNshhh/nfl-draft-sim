@@ -1,0 +1,211 @@
+{
+  "updatedAt": "2027-01-02T01:29:17.461Z",
+  "draftYear": 2027,
+  "source": "https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter",
+  "live": true,
+  "note": "The board lists seniors and underclassmen on the public NFL declaration tracker. Refresh after the January 19 deadline, the January 28 championship deadline, and the January 29 league list.",
+  "deadlines": {
+    "earlyApplication": "2027-01-04",
+    "application": "2027-01-19",
+    "championshipApplication": "2027-01-28",
+    "finalLeagueList": "2027-01-29"
+  },
+  "declared": [
+    {
+      "name": "Ryan Coleman-Williams",
+      "position": "WR",
+      "school": "ALABAMA"
+    },
+    {
+      "name": "Reed Harris",
+      "position": "WR",
+      "school": "ARIZONA STATE"
+    },
+    {
+      "name": "Kingston Lopa",
+      "position": "S",
+      "school": "CALIFORNIA"
+    },
+    {
+      "name": "Ashton Hampton",
+      "position": "CB",
+      "school": "CLEMSON"
+    },
+    {
+      "name": "Will Heldt",
+      "position": "Edge",
+      "school": "CLEMSON"
+    },
+    {
+      "name": "Collin Dixon",
+      "position": "WR",
+      "school": "ILLINOIS"
+    },
+    {
+      "name": "Charlie Becker",
+      "position": "WR",
+      "school": "INDIANA"
+    },
+    {
+      "name": "Nick Marsh",
+      "position": "WR",
+      "school": "INDIANA"
+    },
+    {
+      "name": "Ty Bryant",
+      "position": "DB",
+      "school": "KENTUCKY"
+    },
+    {
+      "name": "Eli Finley",
+      "position": "TE",
+      "school": "LOUISIANA TECH"
+    },
+    {
+      "name": "Tre Richardson",
+      "position": "WR",
+      "school": "LOUISVILLE"
+    },
+    {
+      "name": "Ty Benefield",
+      "position": "S",
+      "school": "LSU"
+    },
+    {
+      "name": "Trey'Dez Green",
+      "position": "TE",
+      "school": "LSU"
+    },
+    {
+      "name": "Jackson Harris",
+      "position": "WR",
+      "school": "LSU"
+    },
+    {
+      "name": "Princewill Umanmielen",
+      "position": "Edge",
+      "school": "LSU"
+    },
+    {
+      "name": "Whit Weeks",
+      "position": "LB",
+      "school": "LSU"
+    },
+    {
+      "name": "Greg Johnson",
+      "position": "IOL",
+      "school": "MINNESOTA"
+    },
+    {
+      "name": "John Nestor",
+      "position": "CB",
+      "school": "MINNESOTA"
+    },
+    {
+      "name": "Kelley Jones",
+      "position": "CB",
+      "school": "MISSISSIPPI STATE"
+    },
+    {
+      "name": "Austin Simmons",
+      "position": "QB",
+      "school": "MISSOURI"
+    },
+    {
+      "name": "Jelani Thurman",
+      "position": "TE",
+      "school": "NORTH CAROLINA"
+    },
+    {
+      "name": "Jermaine Mathews Jr.",
+      "position": "CB",
+      "school": "OHIO STATE"
+    },
+    {
+      "name": "Jaylen McClain",
+      "position": "S",
+      "school": "OHIO STATE"
+    },
+    {
+      "name": "David Stone",
+      "position": "DL",
+      "school": "OKLAHOMA"
+    },
+    {
+      "name": "Drew Mestemaker",
+      "position": "QB",
+      "school": "OKLAHOMA STATE"
+    },
+    {
+      "name": "Anthony Donkoh",
+      "position": "OL",
+      "school": "PENN STATE"
+    },
+    {
+      "name": "Andrew Rappleyea",
+      "position": "TE",
+      "school": "PENN STATE"
+    },
+    {
+      "name": "Tony Rojas",
+      "position": "LB",
+      "school": "PENN STATE"
+    },
+    {
+      "name": "KJ Duff",
+      "position": "WR",
+      "school": "RUTGERS"
+    },
+    {
+      "name": "Dylan Stewart",
+      "position": "Edge",
+      "school": "SOUTH CAROLINA"
+    },
+    {
+      "name": "Vicari Swain",
+      "position": "CB",
+      "school": "SOUTH CAROLINA"
+    },
+    {
+      "name": "DeSean Bishop",
+      "position": "RB",
+      "school": "TENNESSEE"
+    },
+    {
+      "name": "Xavier Gilliam",
+      "position": "DT",
+      "school": "TENNESSEE"
+    },
+    {
+      "name": "Qua Moss",
+      "position": "DB",
+      "school": "TENNESSEE"
+    },
+    {
+      "name": "Tyler White",
+      "position": "P",
+      "school": "TEXAS A&M"
+    },
+    {
+      "name": "Jide Abasiri",
+      "position": "DL",
+      "school": "USC"
+    },
+    {
+      "name": "Elijah Paige",
+      "position": "OT",
+      "school": "USC"
+    },
+    {
+      "name": "Junior Sherrill",
+      "position": "WR",
+      "school": "VANDERBILT"
+    },
+    {
+      "name": "Cam Cook",
+      "position": "RB",
+      "school": "WEST VIRGINIA"
+    }
+  ],
+  "returners": []
+}

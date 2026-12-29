@@ -13,7 +13,13 @@ A static 2027 NFL draft simulator for all 32 teams. The page runs entirely in th
 - Ends on a class report with every pick grade, completed trade grades, and the overall team draft grade. Download image saves a recap card at 1080 by 1350, or 1080 by 1920 when the class is longer. The card and the X post credit Built by @RitzNshhh. Share to X uses the phone share sheet with that image when the browser allows it, and otherwise opens an X post with the team, grade, top picks, and the public URL in `src/config.ts`.
 - After two completed drafts on a device, starting another draft shows a follow prompt for @RitzNshhh. Follow or Already following unlocks drafting on that device. The page does not check follows.
 
-Prospect cards show position, college, age, height, weight, the listed measurables, the athleticism test score, production grade, athleticism grade, a short note, and the aggregated rank. Other snapshot columns stay in the data files and are not shown.
+The board lists confirmed draft-eligible players only: seniors, declared underclassmen, and anyone else the eligibility file marks as cleared. Returners and undeclared underclassmen stay off the board. `data/eligibility.json` holds the declaration list, the January deadlines, and any returners. After the January 19 underclass deadline, the January 28 championship deadline, or the January 29 league list, run `node scripts/refresh-eligibility.mjs` and then `node scripts/build-profiles.mjs`. The daily workflow does the same.
+
+Prospect cards show position, college, age, height, weight, the listed measurables, the athleticism test score, production grade, athleticism grade, a short note, and the aggregated rank. The glance line names an archetype, a floor comparison, and a ceiling comparison. Those comparisons are historical draftees with a similar position, size, consensus range, and college production. The floor is the weaker NFL outcome in that group. The ceiling is the stronger outcome. Open Profile for a short bio, accolades, and school history. Combine testing is used in the comparison once it is in the snapshot. Recruiting pedigree is used when `prospect_pedigree.csv` is loaded.
+
+Completed drafts stay in this browser under My drafts. A saved draft can reopen its recap and share link. Nothing is uploaded, and there is no account.
+
+Trade offers still use the Jimmy Johnson or Rich Hill chart. Trading up for a quarterback costs more, then edge, offensive tackle, receiver, and cornerback.
 
 Birth dates, 2027 combine and Pro Day measurables, and many production grades stay pending until the February combine. The card shows Age pending, Grade pending, or Testing pending instead of a blank.
 
@@ -52,6 +58,7 @@ Published JSON lives in `data/`:
 - `model.json` charts and historical starter rates
 - `needs.json` ranked team needs from ESPN depth charts and rosters, OverTheCap contracts via nflverse, and 2026 nflverse team efficiency
 - `meta.json` refresh notes
+- `eligibility.json` declared underclassmen, returners, and the January deadlines
 
 ## Keeping the order and board current
 

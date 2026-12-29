@@ -1,7 +1,7 @@
 {
   "updatedAt": "2027-01-01T18:54:05.078Z",
-  "boardPlayers": 308,
-  "aggregatedPlayers": 154,
+  "boardPlayers": 151,
+  "aggregatedPlayers": 80,
   "orderPicks": 257,
   "sources": [
     {
@@ -44,5 +44,7 @@
       "count": 0,
       "note": "The public board could not be read on this refresh."
     }
-  ]
+  ],
+  "eligibilityUpdatedAt": "2027-01-02T01:29:17.461Z",
+  "eligibilityNote": "The board lists seniors and underclassmen on the public NFL declaration tracker. Refresh after the January 19 deadline, the January 28 championship deadline, and the January 29 league list."
 }
