@@ -22,11 +22,11 @@ function copyStaticData(): Plugin {
 function productionCsp(): Plugin {
   const policy = [
     "default-src 'self'",
-    "script-src 'self'",
+    "script-src 'self' https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://a.espncdn.com",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://cloudflareinsights.com",
     "base-uri 'self'",
     "object-src 'none'",
   ].join("; ");
