@@ -263,7 +263,7 @@ select { background: #222833; border: 1px solid var(--line); border-radius: 8px;
   grid-template-columns: 1fr auto;
   gap: 6px 12px;
   align-items: center;
-  min-height: 130px;
+  min-height: 0;
   background: var(--navy);
   border-radius: 12px;
   padding: 10px 12px;
@@ -276,10 +276,12 @@ select { background: #222833; border: 1px solid var(--line); border-radius: 8px;
 .timer {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  grid-column: 1 / -1;
+  gap: 6px;
+  margin-top: 4px;
 }
-.timer-value { font-size: 30px; line-height: 1; }
+.timer-value { font-size: 22px; line-height: 1; }
+.need-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.undeclared { margin-left: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
 .clock-needs { grid-column: 1 / -1; }
 .need-list { display: flex; flex-wrap: wrap; gap: 8px 14px; }
 .need-rank { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
@@ -401,8 +403,8 @@ select { background: #222833; border: 1px solid var(--line); border-radius: 8px;
   min-width: 42px;
   margin-right: 6px;
   padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 12px;
+  border-radius: 6px;
+  font-size: 13px;
   font-weight: 800;
   text-align: center;
 }
@@ -558,14 +560,14 @@ a.follow-btn { display: inline-block; text-align: center; text-decoration: none;
   .logo-well { width: 24px; height: 24px; }
   .team-logo { width: 18px; height: 18px; }
   .clock {
-    min-height: 130px;
+    min-height: 0;
     grid-template-columns: 1fr;
     padding: 8px 10px;
   }
-  .clock-needs { font-size: 13px; gap: 4px 10px; }
+  .clock-needs { font-size: 13px; gap: 6px 8px; }
   .clock-actions { width: 100%; }
   .clock-actions .ghost, .clock-actions .pause-btn { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 14px; }
-  .timer-value { font-size: 32px; }
+  .timer-value { font-size: 22px; }
   .list { max-height: none; }
   .list-head { display: none; }
   .player, .board-row { grid-template-columns: 40px minmax(0, 1fr) 76px; }
@@ -581,13 +583,28 @@ a.follow-btn { display: inline-block; text-align: center; text-decoration: none;
   .sticky-open {
     display: block;
     position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 15;
+    padding: 12px;
+    background: #0e1116;
+    border-top: 1px solid var(--line);
   }
   .sticky-open .primary { width: 100%; min-height: 48px; }
+  .report-hero { flex-direction: column; align-items: stretch; }
+  .report-hero .big-grade { margin-top: 8px; }
   .ticker-item { font-size: 12px; min-height: 32px; }
+}
+
+@media (max-width: 400px) {
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    overflow: visible;
+  }
+  .nav button { padding: 6px 2px; font-size: 12px; min-width: 0; }
 }
 
 @media (min-width: 801px) {

@@ -30,6 +30,7 @@ export type BoardPlayer = {
   classYear?: number | null;
   conference?: string | null;
   eligibility?: string;
+  undeclared?: boolean;
   archetype?: string;
   floorComp?: string | null;
   ceilingComp?: string | null;

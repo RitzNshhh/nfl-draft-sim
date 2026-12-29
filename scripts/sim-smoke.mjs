@@ -8,6 +8,8 @@ const needsFile = JSON.parse(readFileSync("data/needs.json", "utf8"));
 const top = board.players.find((p) => p.aggregatedRank === 1);
 if (!top) throw new Error("No aggregated rank 1");
 if (board.players.filter((p) => p.aggregatedRank).length < 40) throw new Error("Too few aggregated players");
+if (board.players.length < order.picks.length) throw new Error("Board is shorter than a full draft");
+if (!board.players.some((p) => p.name === "Jeremiah Smith" && p.undeclared)) throw new Error("Undeclared junior missing from the board");
 if (order.picks.length < 224) throw new Error("Draft order is short");
 if (order.picks[1]?.team !== "TEN") throw new Error("Expected Titans at pick 2 in the current order");
 if (!model.charts.jimmyJohnson["1"] || !model.charts.richHill["1"]) throw new Error("Missing trade charts");

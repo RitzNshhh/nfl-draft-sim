@@ -74,6 +74,17 @@ function isPhone() {
   return window.matchMedia("(max-width: 800px)").matches;
 }
 
+function supportedRoundCount(picks: DraftPickSlot[], playerCount: number) {
+  let total = 0;
+  let supported = 1;
+  for (let round = 1; round <= 7; round++) {
+    total += picks.filter((pick) => pick.round === round).length;
+    if (total <= playerCount) supported = round;
+    else break;
+  }
+  return supported;
+}
+
 function roundWord(round: number) {
   if (round === 1) return "1st";
   if (round === 2) return "2nd";
@@ -138,10 +149,12 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
     ["Bench", player.bench],
   ] as const;
   const knownDrills = drills.filter(([, value]) => value != null);
-  const testingMissing = knownDrills.length < drills.length;
-  const size = player.heightIn || player.weightLbs
-    ? `${player.heightIn ? formatHeight(player.heightIn) : "Height pending"} · ${player.weightLbs ? `${player.weightLbs} lb` : "Weight pending"}`
-    : "Size pending";
+  const missing = [
+    player.age == null ? "age" : "",
+    player.heightIn == null || player.weightLbs == null ? "size" : "",
+    player.productionGrade ? "" : "production grade",
+    player.ras == null && knownDrills.length === 0 ? "combine testing" : "",
+  ].filter(Boolean);
   return (
     <article className="panel card-sheet">
       <div className="prospect-top">
@@ -149,6 +162,7 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
           <div className="kicker">
             <span className="pos-chip" style={{ background: posColor(player.posGroup), color: chipInk(posColor(player.posGroup)) }}>{player.position}</span>
             {player.college}
+            {player.undeclared && <span className="undeclared">Undeclared</span>}
           </div>
           <h2 className="prospect-name">{player.name}</h2>
         </div>
@@ -156,11 +170,11 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
       </div>
       <div className="stats">
         <div className="stat"><span className="muted">Aggregated rank</span><b className="rank-focal">{player.aggregatedRank ?? "NA"}</b></div>
-        <div className="stat"><span className="muted">Age</span><b>{player.age ?? "Age pending"}</b></div>
-        <div className="stat"><span className="muted">Ht / wt</span><b>{size}</b></div>
-        <div className="stat"><span className="muted">Production grade</span><b>{player.productionGrade ? `${player.productionGrade}${player.productionScore != null ? ` ${Math.round(player.productionScore)}` : ""}` : "Grade pending"}</b></div>
-        <div className="stat"><span className="muted">Athleticism grade</span><b>{player.athleticismGrade ? `${player.athleticismGrade}${player.athleticismScore != null ? ` ${Math.round(player.athleticismScore)}` : ""}` : "Grade pending"}</b></div>
-        <div className="stat"><span className="muted">Athletic composite</span><b>{player.ras ?? "Testing pending"}</b></div>
+        {player.age != null && <div className="stat"><span className="muted">Age</span><b>{player.age}</b></div>}
+        {player.heightIn != null && player.weightLbs != null && <div className="stat"><span className="muted">Ht / wt</span><b>{formatHeight(player.heightIn)} · {player.weightLbs} lb</b></div>}
+        {player.productionGrade && <div className="stat"><span className="muted">Production grade</span><b>{player.productionGrade}{player.productionScore != null ? ` ${Math.round(player.productionScore)}` : ""}</b></div>}
+        {player.athleticismGrade && <div className="stat"><span className="muted">Athleticism grade</span><b>{player.athleticismGrade}</b></div>}
+        {player.ras != null && <div className="stat"><span className="muted">Athletic composite</span><b>{player.ras}</b></div>}
       </div>
       {knownDrills.length > 0 && (
         <div className="drills">
@@ -169,12 +183,12 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
           ))}
         </div>
       )}
-      {testingMissing && <p className="muted">Combine testing pending</p>}
+      {missing.length > 0 && <p className="muted">Not in this snapshot: {missing.join(", ")}.</p>}
       {(player.archetype || player.floorComp || player.ceilingComp) && (
         <dl className="glance">
-          <div><dt>Archetype</dt><dd>{player.archetype || "Pending"}</dd></div>
-          <div><dt>Floor</dt><dd>{player.floorComp || "Pending"}</dd></div>
-          <div><dt>Ceiling</dt><dd>{player.ceilingComp || "Pending"}</dd></div>
+          <div><dt>Archetype</dt><dd>{player.archetype || "Style not listed"}</dd></div>
+          <div><dt>Floor</dt><dd>{player.floorComp || "Not enough matches"}</dd></div>
+          <div><dt>Ceiling</dt><dd>{player.ceilingComp || "Not enough matches"}</dd></div>
         </dl>
       )}
       <details className="profile-more">
@@ -184,9 +198,8 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
         <p><b>Accolades and awards.</b> {player.accolades?.length ? player.accolades.join(" ") : "No awards are listed in this snapshot."}</p>
         <p><b>Schools.</b> {(player.schools && player.schools.length ? player.schools : [player.college]).join(", ")}</p>
         <p><b>Transfer history.</b> {player.transfers?.length ? player.transfers.join(", ") : "No earlier school is listed in this snapshot."}</p>
-        <p className="muted">Floor and ceiling are historical draftees with a similar position, size, consensus range, and college production. The floor is the weaker NFL outcome in that group. The ceiling is the stronger outcome.</p>
+        <p className="muted">Floor and ceiling are historical draftees with a similar style, build, consensus range, and college production. The floor is the weaker NFL outcome in that group. The ceiling is the stronger outcome.</p>
       </details>
-      <p className="note">{player.blurb}</p>
     </article>
   );
 }
@@ -204,6 +217,7 @@ export function App() {
   const [controlled, setControlled] = useState<string[]>(["TEN"]);
   const [pace, setPace] = useState<Pace>("normal");
   const [rounds, setRounds] = useState(7);
+  const [poolEnded, setPoolEnded] = useState(false);
   const [swing, setSwing] = useState(35);
   const [needWeight, setNeedWeight] = useState(55);
   const [chart, setChart] = useState<ChartName>("jimmyJohnson");
@@ -253,6 +267,7 @@ export function App() {
         setNeedRows(n?.teams?.length ? n.teams : m.needs);
         setNeedsSource(n?.source || m.needsSource);
         setSelectedId(b.players.find((p) => p.aggregatedRank === 1)?.id || b.players[0]?.id || "");
+        setRounds(supportedRoundCount(o.picks, b.players.length));
       })
       .catch(() => setError("Draft files did not load. Refresh the page after the data files are in place."));
   }, []);
@@ -362,6 +377,7 @@ export function App() {
     setMade([]);
     setTrades([]);
     setCursor(0);
+    setPoolEnded(false);
     setStarted(true);
     setPaused(false);
     setScreen("room");
@@ -443,6 +459,11 @@ export function App() {
         if (pick.slot.team !== owner.team || pick.slot.round > 3) continue;
         drafted[pick.player.posGroup] = (drafted[pick.player.posGroup] || 0) + 1;
       }
+      if (!now.available.length) {
+        setPoolEnded(true);
+        setCursor(now.slots.length);
+        return;
+      }
       const player = cpuSelect(now.available, owner.team, needsFor(owner.team), now.needWeight, now.swing, {
         round: owner.round,
         drafted,
@@ -457,6 +478,11 @@ export function App() {
     if (!started || !mine || paused) return;
     if (seconds <= 0) {
       if (!onClock || !model) return;
+      if (!available.length) {
+        setPoolEnded(true);
+        setCursor(slots.length);
+        return;
+      }
       const player = cpuSelect(available, onClock.team, needsFor(onClock.team), needWeight, 0, cpuContext(onClock.team, onClock.round));
       if (player) recordPick(onClock, player, true);
       return;
@@ -826,7 +852,7 @@ export function App() {
   if (error) return <main className="app"><p>{error}</p></main>;
   if (!board || !order || !model) return <main className="app"><p>Loading the draft room.</p></main>;
 
-  const done = started && cursor >= slots.length;
+  const done = started && (cursor >= slots.length || poolEnded);
   const setup = screen === "room" && !started;
   const sheetPlayer = selected;
 
@@ -898,10 +924,16 @@ export function App() {
               <p className="kicker">{openDraft.teamName}</p>
               <h2>{openDraft.letter} ({openDraft.score})</h2>
               <p className="muted">{openDraft.rounds === 1 ? "1 Round" : `${openDraft.rounds} Rounds`} · {new Date(openDraft.savedAt).toLocaleString()}</p>
-              <p className="share-link">{SHARE_BASE}/d/{openDraft.code}</p>
-              <p className="muted">This link opens the same recap.</p>
               <div className="row">
                 <button className="primary" onClick={() => { window.location.href = `${window.location.pathname}?d=${openDraft.code}`; }}>Open recap</button>
+                <button className="ghost" onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(`${SHARE_BASE}/d/${openDraft.code}`);
+                    setToast("Share link copied.");
+                  } catch {
+                    setToast("The share link could not be copied.");
+                  }
+                }}>Copy share link</button>
                 <button className="ghost" onClick={() => setOpenDraft(null)}>Back to list</button>
               </div>
             </div>
@@ -920,11 +952,11 @@ export function App() {
         <section className="stack">
           <div className="panel">
             <p className="kicker">Aggregated rank</p>
-            <p>Average of public boards that listed the player. Spread is the gap between the highest and lowest rank. A player on one board is not given an aggregated rank.</p>
-            <p className="muted">Updated {new Date(board.updatedAt).toLocaleString()}.</p>
-            <p className="muted">{board.eligibilityNote || "The board lists seniors and declared underclassmen only."}</p>
             <details className="source-notes">
               <summary>Board sources</summary>
+              <p>Average of public boards that listed the player. Spread is the gap between the highest and lowest rank. A player on one board is not given an aggregated rank.</p>
+              <p className="muted">Updated {new Date(board.updatedAt).toLocaleString()}.</p>
+              <p className="muted">{board.eligibilityNote || "The board lists projected draftable players who are eligible by class. Undeclared underclassmen stay until a deadline or a return removes them."}</p>
               {board.sources.map((source) => (
                 <p className="muted" key={source.id}>{source.label}{source.ok ? "" : " unavailable"}{source.note ? `. ${source.note}` : ""}</p>
               ))}
@@ -937,7 +969,7 @@ export function App() {
                 {board.players.filter((p) => p.aggregatedRank).slice(0, 120).map((player) => (
                   <button className="player board-row" key={player.id} aria-selected={player.id === selectedId} onClick={() => openPlayer(player.id)}>
                     <b>{player.aggregatedRank}</b>
-                    <span className="player-copy"><span className="player-name">{player.name}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
+                    <span className="player-copy"><span className="player-name">{player.name}{player.undeclared ? <span className="undeclared">Undeclared</span> : null}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
                     <span className="muted pos-school">{player.position} · {player.college}</span>
                   </button>
                 ))}
@@ -1011,9 +1043,12 @@ export function App() {
               </label>
               <label className="field">Rounds
                 <select value={rounds} onChange={(e) => setRounds(Number(e.target.value))}>
-                  {[1, 2, 3, 4, 5, 6, 7].map((count) => <option key={count} value={count}>{count}</option>)}
+                  {[1, 2, 3, 4, 5, 6, 7].map((count) => {
+                    const supported = order ? count <= supportedRoundCount(order.picks, board.players.length) : true;
+                    return <option key={count} value={count}>{supported ? count : `${count}, board may run out`}</option>;
+                  })}
                 </select>
-                <span className="hint">How many rounds to draft. The sim stops after the last pick of that round.</span>
+                <span className="hint">The current board supports {order ? supportedRoundCount(order.picks, board.players.length) : 7} rounds. A longer draft ends if the board runs out.</span>
               </label>
             </div>
             <details className="advanced">
@@ -1071,9 +1106,18 @@ export function App() {
             <div className="clock-team">
               {onClock && <TeamLogo team={onClock.team} size={40} />}
               <div>
-                <div className="kicker">Pick {onClock?.overall} · Round {onClock?.round}</div>
+                <div className="kicker">Pick {onClock?.overall} · Round {onClock?.round}{onClock && onClock.originalTeam !== onClock.team ? ` · via ${onClock.originalTeam}` : ""}</div>
                 <b>{TEAM_BY_ID[onClock?.team || ""]?.name || "Complete"}</b>
-                <div className="muted">{onClock && onClock.originalTeam !== onClock.team ? `Originally ${onClock.originalTeam}` : "Own pick"}</div>
+                <div className="timer" aria-live="polite">
+                  {mine ? (
+                    <>
+                      <span className="timer-value">{seconds}</span>
+                      <span className="muted">{paused ? "Paused" : "seconds left"}</span>
+                    </>
+                  ) : (
+                    <span className="muted">{paused ? "Paused" : "CPU on the clock"}</span>
+                  )}
+                </div>
               </div>
             </div>
             <div className="clock-actions">
@@ -1081,20 +1125,13 @@ export function App() {
               <button className="ghost" onClick={() => { setTradeOpen(true); window.setTimeout(() => tradeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 0); }}>Trade desk</button>
               <button className="ghost" onClick={undo}>Undo</button>
             </div>
-            <div className="timer" aria-live="polite">
-              {mine ? (
-                <>
-                  <span className="timer-value">{seconds}</span>
-                  <span className="muted">{paused ? "Paused" : "seconds left on your pick"}</span>
-                </>
-              ) : (
-                <span className="muted">{paused ? "Paused" : "CPU on the clock"}</span>
-              )}
-            </div>
             {onClock && (
               <div className="need-list clock-needs">
-                {(needRows.find((row) => row.team === onClock.team)?.ranked || []).slice(0, 4).map((row) => (
-                  <span key={row.pos}><b style={{ color: posColor(row.pos) }}>{row.pos}</b> {needLabel(needsFor(onClock.team)[row.pos] || 0)}</span>
+                {(needRows.find((row) => row.team === onClock.team)?.ranked || []).slice(0, 3).map((row) => (
+                  <span className="need-chip" key={row.pos}>
+                    <span className="pos-chip" style={{ background: posColor(row.pos), color: chipInk(posColor(row.pos)) }}>{row.pos}</span>
+                    {needLabel(needsFor(onClock.team)[row.pos] || 0)}
+                  </span>
                 ))}
               </div>
             )}
@@ -1106,7 +1143,7 @@ export function App() {
                 <button className="ghost" onClick={() => setTradeOpen(false)}>Close</button>
               </div>
               {premiumNote && <p className="muted">{premiumNote}</p>}
-              <label className="field">Call
+              <label className="field">Propose trade
                 <span className="partner-pick">
                   <TeamLogo team={partner} size={28} />
                   <select value={partner} onChange={(e) => setPartner(e.target.value)}>
@@ -1173,7 +1210,7 @@ export function App() {
                       }}
                     >
                       <b>{player.aggregatedRank ?? "·"}</b>
-                      <span className="player-copy"><span className="player-name">{player.name}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
+                      <span className="player-copy"><span className="player-name">{player.name}{player.undeclared ? <span className="undeclared">Undeclared</span> : null}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
                       <span className="muted pos-school">{player.position} · {player.college}</span>
                       {mine && active ? (
                         <button className="primary draft-inline" onClick={(event) => { event.stopPropagation(); draftPlayer(player); }}>Draft</button>
@@ -1190,7 +1227,7 @@ export function App() {
                   <p className="kicker">Roster gaps</p>
                   <ol className="need-rank">
                     {(needRows.find((row) => row.team === onClock.team)?.ranked || []).map((row) => (
-                      <li key={row.pos}><b style={{ color: posColor(row.pos) }}>{row.pos}</b> {needLabel(needsFor(onClock.team)[row.pos] || 0)}</li>
+                      <li key={row.pos}><span className="pos-chip" style={{ background: posColor(row.pos), color: chipInk(posColor(row.pos)) }}>{row.pos}</span> {needLabel(needsFor(onClock.team)[row.pos] || 0)}</li>
                     ))}
                   </ol>
                   <p className="muted">{needsSource}</p>
@@ -1208,6 +1245,7 @@ export function App() {
               <p className="kicker report-team"><TeamLogo team={primary} size={36} /> {TEAM_BY_ID[primary]?.name}</p>
               <h1>Class report</h1>
               <p className="muted">{roundsLabel}</p>
+              {poolEnded && <p className="muted">The draft ended because the board had no players left.</p>}
               <p className="muted">Pick grades weigh board value, roster fit, position value, and historical starter rates. Trades use the selected chart.</p>
             </div>
             <div>

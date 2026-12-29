@@ -52,6 +52,16 @@ function normSchool(school) {
   return String(school || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
 }
 
+function historicalGroup(row, meas) {
+  const combinePos = String(meas?.pos || "").toUpperCase();
+  const historyPos = String(row.position || row.category || "").toUpperCase();
+  if (!combinePos || combinePos === "DB") {
+    if (historyPos === "S" || historyPos === "FS" || historyPos === "SS") return "S";
+    if (historyPos === "CB") return "CB";
+  }
+  return posGroup(combinePos || historyPos);
+}
+
 function posGroup(position) {
   const pos = String(position || "").toUpperCase();
   if (pos === "QB") return "QB";
@@ -72,26 +82,151 @@ function posGroup(position) {
 
 const POWER = new Set(["SEC", "Big Ten", "Big 12", "ACC", "Pac-12"]);
 
+function letter(score) {
+  if (score == null) return null;
+  if (score >= 93) return "A";
+  if (score >= 87) return "A-";
+  if (score >= 80) return "B+";
+  if (score >= 73) return "B";
+  if (score >= 67) return "B-";
+  if (score >= 60) return "C+";
+  if (score >= 53) return "C";
+  if (score >= 47) return "C-";
+  if (score >= 40) return "D";
+  return "F";
+}
+
+function percentileRank(values, value) {
+  if (value == null || !values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  let below = 0;
+  for (const item of sorted) if (item < value) below++;
+  return Math.round((below / sorted.length) * 1000) / 10;
+}
+
+function bmi(height, weight) {
+  if (height == null || weight == null || height <= 0) return null;
+  return (weight / (height * height)) * 703;
+}
+
+function perGame(total, games) {
+  if (total == null) return null;
+  return total / Math.max(games || 0, 1);
+}
+
 function archetype(player) {
   const group = player.posGroup;
   const height = player.heightIn;
   const weight = player.weightLbs;
-  if (group === "QB") return player.productionScore != null && player.productionScore >= 80 ? "Productive passer" : "Quarterback";
-  if (group === "RB") return weight != null && weight >= 220 ? "Power back" : "Running back";
+  const games = player.games;
+  if (group === "QB") {
+    const rushYpg = perGame(player.rushYds, games);
+    const rushApg = player.rushAtt != null ? perGame(player.rushAtt, games) : null;
+    const rushTd = player.rushTd || 0;
+    const rushShare = player.rushYds != null && player.passYds != null
+      ? player.rushYds / Math.max(player.passYds + Math.max(player.rushYds, 0), 1)
+      : null;
+    const ypa = player.passAtt ? (player.passYds || 0) / player.passAtt : null;
+    if ((rushYpg != null && rushYpg >= 30) || rushTd >= 6 || (rushApg != null && rushApg >= 8) || (rushShare != null && rushShare >= 0.12)) {
+      return "Dual-threat quarterback";
+    }
+    if ((rushYpg != null && rushYpg >= 12) || (rushApg != null && rushApg >= 4) || (rushShare != null && rushShare >= 0.05)) {
+      return "Mobile passer";
+    }
+    if (rushYpg != null || ypa != null) return "Pocket passer";
+    if (weight != null && weight <= 212) return "Mobile passer";
+    return "Pocket passer";
+  }
+  if (group === "RB") {
+    const recShare = player.receptions != null && player.rushAtt
+      ? player.receptions / Math.max(player.receptions + player.rushAtt, 1)
+      : null;
+    if ((player.receptions || 0) >= 30 || (recShare != null && recShare >= 0.18)) return "Receiving back";
+    if (weight != null && weight >= 220) return "Power back";
+    return "Early-down back";
+  }
   if (group === "WR") {
-    if (height != null && height >= 75 && (weight == null || weight >= 205)) return "Outside receiver";
-    if (weight != null && weight <= 190) return "Slot receiver";
+    const ypr = player.receptions ? (player.recYds || 0) / player.receptions : null;
+    if (height != null && height <= 71) return "Slot receiver";
+    if (ypr != null && ypr >= 16) return "Deep threat";
+    if ((player.receptions || 0) >= 70) return "Volume receiver";
+    if (height != null && height >= 75) return "Deep threat";
     return "Receiver";
   }
-  if (group === "TE") return weight != null && weight >= 250 ? "Inline tight end" : "Move tight end";
-  if (group === "OT") return "Offensive tackle";
-  if (group === "IOL") return "Interior offensive line";
-  if (group === "EDGE") return "Edge rusher";
-  if (group === "DL") return weight != null && weight >= 310 ? "Interior defensive line" : "Defensive lineman";
-  if (group === "LB") return "Linebacker";
-  if (group === "CB") return "Cornerback";
-  if (group === "S") return "Safety";
+  if (group === "TE") {
+    if ((player.receptions || 0) >= 35) return "Receiving tight end";
+    if (weight != null && weight >= 255) return "Inline tight end";
+    return "Move tight end";
+  }
+  if (group === "OT") return weight != null && weight >= 320 ? "Power tackle" : "Pass-protection tackle";
+  if (group === "IOL") return weight != null && weight >= 320 ? "Power interior lineman" : "Interior offensive line";
+  if (group === "EDGE") {
+    if (weight != null && weight >= 265) return "Power edge rusher";
+    if ((player.defSacks || 0) >= 8 || (weight != null && weight <= 255)) return "Speed edge rusher";
+    return "Edge rusher";
+  }
+  if (group === "DL") {
+    if (weight != null && weight >= 315) return "Nose tackle";
+    if ((player.defSacks || 0) >= 5 || (player.defTfl || 0) >= 10 || (weight != null && weight <= 295)) return "Penetrating defensive lineman";
+    return "Defensive lineman";
+  }
+  if (group === "LB") {
+    if ((player.defInt || 0) >= 2) return "Coverage linebacker";
+    if ((player.defSacks || 0) >= 4 || (player.defTfl || 0) >= 12) return "Pressure linebacker";
+    return "Off-ball linebacker";
+  }
+  if (group === "CB") return height != null && height <= 71 ? "Slot corner" : "Boundary corner";
+  if (group === "S") return weight != null && weight >= 210 ? "Box safety" : "Free safety";
   return player.position || "Prospect";
+}
+
+function historicalArchetype(comp) {
+  const group = comp.pos;
+  if (group === "QB") {
+    if (comp.forty != null && comp.forty <= 4.62) return "Dual-threat quarterback";
+    if (comp.forty != null && comp.forty <= 4.74) return "Mobile passer";
+    if (comp.weight != null && comp.weight <= 212 && (comp.forty == null || comp.forty <= 4.78)) return "Mobile passer";
+    return "Pocket passer";
+  }
+  if (group === "RB") {
+    if (comp.weight != null && comp.weight >= 220) return "Power back";
+    if (comp.weight != null && comp.weight <= 208) return "Receiving back";
+    return "Early-down back";
+  }
+  if (group === "WR") {
+    if (comp.height != null && comp.height <= 71) return "Slot receiver";
+    if (comp.height != null && comp.height >= 75) return "Deep threat";
+    return "Receiver";
+  }
+  if (group === "TE") return comp.weight != null && comp.weight >= 255 ? "Inline tight end" : "Receiving tight end";
+  if (group === "OT") return comp.weight != null && comp.weight >= 320 ? "Power tackle" : "Pass-protection tackle";
+  if (group === "IOL") return comp.weight != null && comp.weight >= 320 ? "Power interior lineman" : "Interior offensive line";
+  if (group === "EDGE") {
+    if (comp.weight != null && comp.weight >= 265) return "Power edge rusher";
+    if (comp.weight != null && comp.weight <= 255) return "Speed edge rusher";
+    return "Edge rusher";
+  }
+  if (group === "DL") {
+    if (comp.weight != null && comp.weight >= 315) return "Nose tackle";
+    if (comp.weight != null && comp.weight <= 295) return "Penetrating defensive lineman";
+    return "Defensive lineman";
+  }
+  if (group === "LB") {
+    if (comp.forty != null && comp.forty <= 4.55 && (comp.weight == null || comp.weight <= 236)) return "Coverage linebacker";
+    if (comp.weight != null && comp.weight >= 240) return "Pressure linebacker";
+    return "Off-ball linebacker";
+  }
+  if (group === "CB") return comp.height != null && comp.height <= 71 ? "Slot corner" : "Boundary corner";
+  if (group === "S") return comp.weight != null && comp.weight >= 210 ? "Box safety" : "Free safety";
+  return group;
+}
+
+function styleFamily(label) {
+  if (label === "Deep threat" || label === "Outside receiver") return "Deep threat";
+  if (label === "Volume receiver") return "Receiver";
+  if (label === "Move tight end") return "Receiving tight end";
+  if (label === "Edge rusher") return "Speed edge rusher";
+  return label || "";
 }
 
 function outcome(row) {
@@ -108,17 +243,20 @@ function expectedProduction(pick) {
 
 function similarity(player, comp) {
   let score = 0;
+  if (player.archetype && comp.archetype && styleFamily(player.archetype) !== styleFamily(comp.archetype)) score += 18;
   const rank = player.aggregatedRank ?? player.averageRank ?? 180;
-  score += Math.min(90, Math.abs(rank - (comp.pick || 180))) * 0.7;
-  if (player.heightIn != null && comp.height != null) score += Math.abs(player.heightIn - comp.height) * 2.4;
+  score += Math.min(90, Math.abs(rank - (comp.pick || 180))) * 0.45;
+  if (player.heightIn != null && comp.height != null) score += Math.abs(player.heightIn - comp.height) * 2.6;
   else score += 5;
-  if (player.weightLbs != null && comp.weight != null) score += Math.abs(player.weightLbs - comp.weight) * 0.2;
+  if (player.weightLbs != null && comp.weight != null) score += Math.abs(player.weightLbs - comp.weight) * 0.28;
   else score += 4;
-  if (player.ras != null && comp.ras != null) score += Math.abs(player.ras - comp.ras) * 2.8;
-  else if (player.athleticismScore != null && comp.ras != null) score += Math.abs(player.athleticismScore / 10 - comp.ras) * 1.4;
-  if (player.productionScore != null) score += Math.abs(player.productionScore - expectedProduction(comp.pick || 180)) * 0.28;
-  if (player.conference && POWER.has(player.conference) && (comp.pick || 180) > 120) score += 4;
-  if (player.pedigreeScore != null) score += Math.abs(player.pedigreeScore - ((comp.pick || 180) <= 32 ? 72 : 48)) * 0.08;
+  const playerBmi = bmi(player.heightIn, player.weightLbs);
+  const compBmi = bmi(comp.height, comp.weight);
+  if (playerBmi != null && compBmi != null) score += Math.abs(playerBmi - compBmi) * 1.8;
+  if (player.forty != null && comp.forty != null) score += Math.abs(player.forty - comp.forty) * 8;
+  if (player.ras != null && comp.ras != null) score += Math.abs(player.ras - comp.ras) * 2.2;
+  if (player.productionScore != null) score += Math.abs(player.productionScore - expectedProduction(comp.pick || 180)) * 0.22;
+  if (player.conference && POWER.has(player.conference) && (comp.pick || 180) > 120) score += 3;
   return score;
 }
 
@@ -127,18 +265,42 @@ function compLabel(comp) {
 }
 
 function closeComps(player, groupPool) {
-  const scored = groupPool
-    .filter((comp) => player.heightIn == null || comp.height == null || Math.abs(player.heightIn - comp.height) <= 3)
+  const family = styleFamily(player.archetype);
+  const sameStyle = groupPool.filter((comp) => !family || !comp.archetype || styleFamily(comp.archetype) === family);
+  const sources = sameStyle.length >= 4 ? [sameStyle, groupPool] : [groupPool];
+  const windows = [[2, 16], [3, 22], [4, 32]];
+  for (const source of sources) {
+    for (const [heightTol, weightTol] of windows) {
+      const scored = source
+        .filter((comp) => player.heightIn == null || comp.height == null || Math.abs(player.heightIn - comp.height) <= heightTol)
+        .filter((comp) => player.weightLbs == null || comp.weight == null || Math.abs(player.weightLbs - comp.weight) <= weightTol)
+        .map((comp) => ({ comp, score: similarity(player, comp) }))
+        .sort((a, b) => a.score - b.score);
+      if (scored.length < 4) continue;
+      const best = scored[0]?.score ?? 0;
+      const band = scored.filter((item) => item.score <= best + 10).slice(0, 10);
+      return (band.length >= 4 ? band : scored.slice(0, 8)).map((item) => item.comp);
+    }
+  }
+  return groupPool
     .map((comp) => ({ comp, score: similarity(player, comp) }))
-    .sort((a, b) => a.score - b.score);
-  const best = scored[0]?.score ?? 0;
-  const band = scored.filter((item) => item.score <= best + 12).slice(0, 10);
-  return (band.length >= 4 ? band : scored.slice(0, 8)).map((item) => item.comp);
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 8)
+    .map((item) => item.comp);
+}
+
+function readOptionalCsv(path) {
+  try {
+    return readCsv(path);
+  } catch {
+    return [];
+  }
 }
 
 const board = JSON.parse(readFileSync(join(dataDir, "board.json"), "utf8"));
 const eligibility = JSON.parse(readFileSync(join(dataDir, "eligibility.json"), "utf8"));
 const candidates = readCsv(join(dataDir, "current", "prospect_candidates_2027.csv"));
+const snapshot = readOptionalCsv(join(dataDir, "current", "prospect_snapshot.csv"));
 const history = readCsv(join(dataDir, "current", "draft_picks_history.csv"));
 const combine = readCsv(join(dataDir, "current", "combine_pro_day.csv"));
 
@@ -149,9 +311,16 @@ for (const row of candidates) {
   if (!candidateByName.has(key)) candidateByName.set(key, []);
   candidateByName.get(key).push(row);
 }
+const snapshotByName = new Map();
+for (const row of snapshot) {
+  if (!row.player_name) continue;
+  snapshotByName.set(normName(row.player_name), row);
+}
 
 const declared = new Set((eligibility.declared || []).map((row) => normName(row.name)));
 const returners = new Set((eligibility.returners || []).map((row) => normName(typeof row === "string" ? row : row.name)));
+const deadline = eligibility.deadlines?.application || "2027-01-19";
+const afterDeadline = new Date().toISOString().slice(0, 10) > deadline;
 
 function candidateFor(player) {
   const rows = candidateByName.get(normName(player.name)) || [];
@@ -163,9 +332,43 @@ function eligible(player) {
   if (returners.has(name)) return false;
   const row = candidateFor(player);
   const classYear = num(row?.class_year);
+  const isDeclared = declared.has(name);
   if (classYear != null && classYear >= 4) return true;
-  if (declared.has(name)) return true;
-  return false;
+  if (isDeclared) return true;
+  if (classYear != null && classYear <= 2) return false;
+  if (afterDeadline && classYear != null && classYear < 4 && !isDeclared) return false;
+  return true;
+}
+
+function rawProduction(group, row) {
+  const games = Math.max(num(row.games) || 0, 1);
+  if (group === "QB") return (num(row.pass_yds) || 0) / games + (num(row.pass_td) || 0) * 8;
+  if (group === "RB") return ((num(row.rush_yds) || 0) + (num(row.rec_yds) || 0)) / games + ((num(row.rush_td) || 0) + (num(row.rec_td) || 0)) * 6;
+  if (group === "WR" || group === "TE") return (num(row.rec_yds) || 0) / games + (num(row.rec_td) || 0) * 7;
+  if (group === "OT" || group === "IOL" || group === "K" || group === "P") return null;
+  return (num(row.def_tackles) || 0) / games + (num(row.def_sacks) || 0) * 3 + (num(row.def_int) || 0) * 4;
+}
+
+const productionRows = [];
+for (const row of [...candidates, ...snapshot]) {
+  if (!row.player_name || row.player_name === "Team") continue;
+  const group = posGroup(row.position);
+  const raw = rawProduction(group, row);
+  if (raw == null) continue;
+  productionRows.push({ name: normName(row.player_name), group, raw });
+}
+const rawByGroup = new Map();
+for (const item of productionRows) {
+  if (!rawByGroup.has(item.group)) rawByGroup.set(item.group, []);
+  rawByGroup.get(item.group).push(item.raw);
+}
+
+const sizeByGroup = new Map();
+for (const player of board.players) {
+  if (player.heightIn == null || player.weightLbs == null) continue;
+  const group = posGroup(player.posGroup || player.position);
+  if (!sizeByGroup.has(group)) sizeByGroup.set(group, []);
+  sizeByGroup.get(group).push(bmi(player.heightIn, player.weightLbs));
 }
 
 const combineByMaster = new Map();
@@ -180,17 +383,20 @@ const pool = history
   })
   .map((row) => {
     const meas = combineByMaster.get(row.master_player_id);
-    return {
+    const comp = {
       name: row.player_name,
       year: num(row.season),
       college: row.college,
-      pos: posGroup((row.position === "DB" || row.position === "OL" || row.position === "DL") && meas?.pos ? meas.pos : (row.position || row.category)),
+      pos: historicalGroup(row, meas),
       pick: num(row.pick) || 260,
       height: meas ? num(meas.ht_in) : null,
       weight: meas ? num(meas.wt_lbs) : null,
+      forty: meas ? num(meas.forty) : null,
       ras: meas ? num(meas.ras_composite) : null,
       outcome: outcome(row),
     };
+    comp.archetype = historicalArchetype(comp);
+    return comp;
   })
   .filter((row) => (row.outcome > 0 || row.pick <= 100) && row.height != null && row.weight != null);
 
@@ -198,30 +404,69 @@ const kept = [];
 for (const player of board.players) {
   if (!eligible(player)) continue;
   const row = candidateFor(player);
+  const extra = snapshotByName.get(normName(player.name)) || null;
+  const stats = extra || row;
+  const group = posGroup(player.posGroup || player.position);
+  const classYear = num(row?.class_year);
+  const isDeclared = declared.has(normName(player.name));
+  const underclass = classYear != null && classYear < 4;
   const next = {
     ...player,
-    classYear: num(row?.class_year),
-    conference: row?.conference || null,
-    eligibility: declared.has(normName(player.name)) ? "Declared underclassman" : "Senior",
+    classYear,
+    conference: row?.conference || extra?.conference || null,
+    games: num(stats?.games),
+    passYds: num(stats?.pass_yds),
+    passAtt: num(stats?.pass_att),
+    rushYds: num(stats?.rush_yds),
+    rushTd: num(stats?.rush_td),
+    rushAtt: num(stats?.rush_att),
+    receptions: num(stats?.receptions),
+    recYds: num(stats?.rec_yds),
+    recTd: num(stats?.rec_td),
+    defSacks: num(stats?.def_sacks),
+    defTfl: num(stats?.def_tfl),
+    defInt: num(stats?.def_int),
+    eligibility: isDeclared ? "Declared underclassman" : underclass ? "Undeclared underclassman" : classYear != null && classYear >= 4 ? "Senior" : "Projected draftable",
+    undeclared: Boolean(underclass && !isDeclared),
   };
-  const group = posGroup(next.posGroup || next.position);
+  if (next.age == null && num(extra?.age_at_draft) != null) next.age = num(extra.age_at_draft);
+  if (next.productionScore == null && stats) {
+    const raw = rawProduction(group, stats);
+    const score = percentileRank(rawByGroup.get(group) || [], raw);
+    if (score != null) {
+      next.productionScore = score;
+      next.productionGrade = letter(score);
+    }
+  }
+  if (extra?.production_grade && !next.productionGrade) next.productionGrade = extra.production_grade;
+  if (next.ras == null && num(extra?.athletic_composite) != null) next.ras = num(extra.athletic_composite);
+  if (next.ras != null && next.athleticismScore == null) {
+    next.athleticismScore = next.ras;
+    next.athleticismGrade = letter(Math.min(99, next.ras * 10));
+  }
+  next.archetype = archetype(next);
   const groupPool = pool.filter((comp) => comp.pos === group);
   const ranked = closeComps(next, groupPool);
   const byOutcome = [...ranked].sort((a, b) => a.outcome - b.outcome || a.pick - b.pick);
   const floor = byOutcome[0] || null;
   const ceiling = byOutcome[byOutcome.length - 1] || null;
-  next.archetype = archetype(next);
   next.floorComp = floor ? compLabel(floor) : null;
   next.ceilingComp = ceiling && floor && ceiling.name !== floor.name ? compLabel(ceiling) : null;
-  const rankBit = next.aggregatedRank ? `aggregated rank ${next.aggregatedRank}` : "listed on one public board";
-  const prod = next.productionGrade ? `college production ${next.productionGrade}` : "college production pending";
-  const sizeBit = next.heightIn != null && next.weightLbs != null ? `${next.heightIn} inches and ${next.weightLbs} pounds` : "size pending";
-  next.bio = `${next.name} is a ${next.eligibility.toLowerCase()} ${next.position} from ${next.college}. The snapshot lists ${rankBit}, ${prod}, and ${sizeBit}.`;
-  next.accolades = [];
-  if (next.productionGrade === "A" || next.productionGrade === "A-") next.accolades.push(`College production is in the top band for ${next.posGroup}.`);
-  next.schools = [next.college];
-  next.transfers = [];
-  next.blurb = `${next.college} ${next.position}, ${rankBit}, ${prod}, ${next.ras != null ? `athletic test ${next.ras}` : "testing pending"}.`;
+  const schools = extra?.schools ? extra.schools.split("|").map((item) => item.trim()).filter(Boolean) : [next.college];
+  next.schools = schools.length ? schools : [next.college];
+  next.transfers = extra?.transfers ? extra.transfers.split("|").map((item) => item.trim()).filter(Boolean) : [];
+  next.accolades = extra?.awards ? extra.awards.split("|").map((item) => item.trim()).filter(Boolean) : [];
+  if ((next.productionGrade === "A" || next.productionGrade === "A-") && !next.accolades.length) {
+    next.accolades.push(`College production is in the top band for ${next.posGroup}.`);
+  }
+  const bioBits = [];
+  if (next.transfers.length) bioBits.push(`${next.name} moved from ${next.transfers.join("; ")}.`);
+  else if (next.schools.length > 1) bioBits.push(`${next.name} has played at ${next.schools.join(" and ")}.`);
+  if (group === "QB" && next.passYds != null) bioBits.push(`The latest college season lists ${next.passYds} passing yards and ${next.rushYds ?? 0} rushing yards.`);
+  if ((group === "WR" || group === "TE") && next.recYds != null) bioBits.push(`The latest college season lists ${next.receptions ?? 0} catches for ${next.recYds} yards.`);
+  if (group === "RB" && next.rushYds != null) bioBits.push(`The latest college season lists ${next.rushYds} rushing yards and ${next.receptions ?? 0} catches.`);
+  next.bio = bioBits.join(" ");
+  next.blurb = next.bio || `${next.college} ${next.position}.`;
   kept.push(next);
 }
 
@@ -246,4 +491,4 @@ meta.eligibilityUpdatedAt = eligibility.updatedAt;
 meta.eligibilityNote = eligibility.note;
 writeFileSync(join(dataDir, "meta.json"), JSON.stringify(meta, null, 2));
 
-console.log(`profiles: ${kept.length} eligible players, ${aggregated.length} aggregated`);
+console.log(`profiles: ${kept.length} eligible players, ${aggregated.length} aggregated, deadline passed ${afterDeadline}`);

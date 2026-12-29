@@ -1,7 +1,7 @@
 {
   "updatedAt": "2027-01-01T18:54:05.078Z",
-  "boardPlayers": 151,
-  "aggregatedPlayers": 80,
+  "boardPlayers": 308,
+  "aggregatedPlayers": 154,
   "orderPicks": 257,
   "sources": [
     {
@@ -45,6 +45,6 @@
       "note": "The public board could not be read on this refresh."
     }
   ],
-  "eligibilityUpdatedAt": "2027-01-02T01:29:17.461Z",
-  "eligibilityNote": "The board lists seniors and underclassmen on the public NFL declaration tracker. Refresh after the January 19 deadline, the January 28 championship deadline, and the January 29 league list."
+  "eligibilityUpdatedAt": "2027-01-02T01:45:08.759Z",
+  "eligibilityNote": "The board keeps projected draftable seniors, redshirt juniors, and juniors. Undeclared underclassmen stay marked until the January 19 deadline, a return to school, or the official early-entry list removes them."
 }

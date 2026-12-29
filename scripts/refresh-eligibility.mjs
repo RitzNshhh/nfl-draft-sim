@@ -68,7 +68,7 @@ try {
   if (parsed.length < 10) throw new Error("list too short");
   declared = parsed;
   live = true;
-  note = "The board lists seniors and underclassmen on the public NFL declaration tracker. Refresh after the January 19 deadline, the January 28 championship deadline, and the January 29 league list.";
+  note = "The board keeps projected draftable seniors, redshirt juniors, and juniors. Undeclared underclassmen stay marked until the January 19 deadline, a return to school, or the official early-entry list removes them.";
 } catch (error) {
   if (!declared.length) throw new Error(`Could not refresh eligibility: ${error.message || error}`);
   note = `The public declaration page could not be read. ${note}`;
@@ -91,4 +91,36 @@ const payload = {
 };
 
 writeFileSync(outPath, JSON.stringify(payload, null, 2));
+
+const today = new Date().toISOString().slice(0, 10);
+const boardPath = join(root, "data", "board.json");
+const candidatePath = join(root, "data", "current", "prospect_candidates_2027.csv");
+if (today > payload.deadlines.application && existsSync(boardPath) && existsSync(candidatePath)) {
+  const board = JSON.parse(readFileSync(boardPath, "utf8"));
+  const declaredNames = new Set(declared.map((row) => String(row.name || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim()));
+  const returnerNames = new Set((payload.returners || []).map((row) => String(typeof row === "string" ? row : row.name || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim()));
+  const classByName = new Map();
+  for (const line of readFileSync(candidatePath, "utf8").split(/\r?\n/).slice(1)) {
+    if (!line.trim()) continue;
+    const cells = line.split(",");
+    const name = String(cells[1] || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim();
+    const classYear = Number(cells[5]);
+    if (name && Number.isFinite(classYear) && !classByName.has(name)) classByName.set(name, classYear);
+  }
+  const before = board.players.length;
+  board.players = board.players.filter((player) => {
+    const name = String(player.name || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim();
+    if (returnerNames.has(name)) return false;
+    const classYear = classByName.get(name);
+    if (classYear != null && classYear >= 4) return true;
+    if (declaredNames.has(name)) return true;
+    if (classYear != null && classYear < 4) return false;
+    return true;
+  });
+  writeFileSync(boardPath, JSON.stringify(board));
+  payload.note = "The January underclass deadline has passed. Undeclared underclassmen who are absent from the official early-entry list, and players who returned to school, are off the board.";
+  writeFileSync(outPath, JSON.stringify(payload, null, 2));
+  console.log(`eligibility removals: ${before - board.players.length} players ruled out after the deadline`);
+}
+
 console.log(`eligibility: ${declared.length} declared underclassmen, live ${live}`);
