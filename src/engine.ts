@@ -79,6 +79,44 @@ export function packageValue(charts: ModelPayload["charts"], name: ChartName, pi
   return picks.reduce((sum, pick) => sum + chartValue(charts, name, pick), 0);
 }
 
+const TRADE_UP_PREMIUM: Record<string, number> = {
+  QB: 1.22,
+  EDGE: 1.14,
+  OT: 1.11,
+  WR: 1.08,
+  CB: 1.06,
+};
+
+export function tradeUpPremium(posGroup: string) {
+  return TRADE_UP_PREMIUM[posGroup] || 1;
+}
+
+export function earliestPick(picks: DraftPickSlot[]) {
+  const current = picks.filter((pick) => pick.year === 2027);
+  if (!current.length) return null;
+  return current.reduce((best, pick) => (pick.overall < best.overall ? pick : best));
+}
+
+export function tradesUp(received: DraftPickSlot[], sent: DraftPickSlot[]) {
+  const got = earliestPick(received);
+  const gave = earliestPick(sent);
+  return Boolean(got && gave && got.overall < gave.overall);
+}
+
+export function pricedPackage(
+  charts: ModelPayload["charts"],
+  name: ChartName,
+  picks: DraftPickSlot[],
+  premiumPick: DraftPickSlot | null,
+  premium: number,
+) {
+  return picks.reduce((sum, pick) => {
+    const value = chartValue(charts, name, pick);
+    const taxed = premiumPick && pick.year === premiumPick.year && pick.overall === premiumPick.overall;
+    return sum + (taxed ? Math.round(value * premium) : value);
+  }, 0);
+}
+
 function hitRate(model: ModelPayload, overall: number, pos: string) {
   const specific = model.hitRates.byPosSlot.find((row) => row.pos === pos && overall >= row.lo && overall <= row.hi);
   const slot = model.hitRates.bySlot.find((row) => overall >= row.lo && overall <= row.hi);

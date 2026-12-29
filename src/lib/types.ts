@@ -27,6 +27,16 @@ export type BoardPlayer = {
   athleticismGrade: string | null;
   blurb: string;
   pedigreeScore: number | null;
+  classYear?: number | null;
+  conference?: string | null;
+  eligibility?: string;
+  archetype?: string;
+  floorComp?: string | null;
+  ceilingComp?: string | null;
+  bio?: string;
+  accolades?: string[];
+  schools?: string[];
+  transfers?: string[];
 };
 
 export type BoardSource = {
@@ -42,6 +52,8 @@ export type BoardPayload = {
   updatedAt: string;
   sources: BoardSource[];
   players: BoardPlayer[];
+  eligibilityNote?: string;
+  eligibilityUpdatedAt?: string;
 };
 
 export type DraftPickSlot = {

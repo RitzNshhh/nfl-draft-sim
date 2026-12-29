@@ -3,12 +3,16 @@ import {
   chartValue,
   cpuSelect,
   cpuWouldAccept,
+  earliestPick,
   formatTradeLine,
   gradePick,
   gradeTrade,
   packageValue,
+  pricedPackage,
   teamGrade,
   tradeChance,
+  tradeUpPremium,
+  tradesUp,
   type ChartName,
   type MadePick,
   type MadeTrade,
@@ -23,6 +27,16 @@ import type { BoardPayload, BoardPlayer, DraftPickSlot, ModelPayload, NeedsPaylo
 
 const DRAFT_COUNT_KEY = "nfl-draft-sim-completed";
 const FOLLOW_KEY = "nfl-draft-sim-following";
+const DRAFTS_KEY = "nfl-draft-sim-drafts";
+
+function readDrafts(): SavedDraft[] {
+  try {
+    const rows = JSON.parse(localStorage.getItem(DRAFTS_KEY) || "[]");
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
 const FOLLOW_URL = "https://x.com/intent/follow?screen_name=RitzNshhh";
 const PROFILE_URL = "https://x.com/RitzNshhh";
 const FAIR_BAND = 40;
@@ -33,7 +47,17 @@ function readCount() {
 }
 
 type Pace = "slow" | "normal" | "quick" | "skip";
-type Screen = "room" | "board" | "order" | "report";
+type Screen = "room" | "board" | "order" | "report" | "drafts";
+type SavedDraft = {
+  id: string;
+  savedAt: string;
+  team: string;
+  teamName: string;
+  rounds: number;
+  letter: string;
+  score: number;
+  code: string;
+};
 type RecapFormat = "feed" | "story";
 
 const PACE_MS: Record<Pace, number> = { slow: 1400, normal: 650, quick: 220, skip: 40 };
@@ -146,6 +170,22 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
         </div>
       )}
       {testingMissing && <p className="muted">Combine testing pending</p>}
+      {(player.archetype || player.floorComp || player.ceilingComp) && (
+        <dl className="glance">
+          <div><dt>Archetype</dt><dd>{player.archetype || "Pending"}</dd></div>
+          <div><dt>Floor</dt><dd>{player.floorComp || "Pending"}</dd></div>
+          <div><dt>Ceiling</dt><dd>{player.ceilingComp || "Pending"}</dd></div>
+        </dl>
+      )}
+      <details className="profile-more">
+        <summary>Profile</summary>
+        {player.bio && <p>{player.bio}</p>}
+        <p className="muted">{player.eligibility || "Eligibility pending"}{player.conference ? ` · ${player.conference}` : ""}</p>
+        <p><b>Accolades and awards.</b> {player.accolades?.length ? player.accolades.join(" ") : "No awards are listed in this snapshot."}</p>
+        <p><b>Schools.</b> {(player.schools && player.schools.length ? player.schools : [player.college]).join(", ")}</p>
+        <p><b>Transfer history.</b> {player.transfers?.length ? player.transfers.join(", ") : "No earlier school is listed in this snapshot."}</p>
+        <p className="muted">Floor and ceiling are historical draftees with a similar position, size, consensus range, and college production. The floor is the weaker NFL outcome in that group. The ceiling is the stronger outcome.</p>
+      </details>
       <p className="note">{player.blurb}</p>
     </article>
   );
@@ -191,6 +231,8 @@ export function App() {
   const [shared, setShared] = useState<SharedDraft | null>(null);
   const [shareError, setShareError] = useState(false);
   const [toast, setToast] = useState("");
+  const [savedDrafts, setSavedDrafts] = useState<SavedDraft[]>(() => readDrafts());
+  const [openDraft, setOpenDraft] = useState<SavedDraft | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const tradeRef = useRef<HTMLElement>(null);
   const pickClock = clock > 0 ? clock : PACE_CLOCK[pace];
@@ -367,8 +409,11 @@ export function App() {
         if (later && sweetener) {
           const moverSends = [later, sweetener];
           const moverGets = [current];
+          const targetPos = now.available[0]?.posGroup || "";
+          const premium = tradeUpPremium(targetPos);
+          const moverUp = tradesUp(moverGets, moverSends);
           const sendValue = packageValue(now.model.charts, now.chart, moverSends);
-          const getValue = packageValue(now.model.charts, now.chart, moverGets);
+          const getValue = pricedPackage(now.model.charts, now.chart, moverGets, moverUp ? earliestPick(moverGets) : null, moverUp ? premium : 1);
           if (cpuWouldAccept(getValue, sendValue, false) && cpuWouldAccept(sendValue, getValue, true)) {
             const swap = (pick: DraftPickSlot) => {
               if (pick.year === current.year && pick.overall === current.overall) return { ...pick, team: later.team };
@@ -455,9 +500,17 @@ export function App() {
 
   const sentPicks = myAssets.filter((pick) => offerMine.includes(pickKey(pick)));
   const receivedPicks = theirAssets.filter((pick) => offerTheirs.includes(pickKey(pick)));
-  const sentValue = model ? packageValue(model.charts, chart, sentPicks) : 0;
-  const receivedValue = model ? packageValue(model.charts, chart, receivedPicks) : 0;
+  const targetPlayer = selected || [...available].sort((a, b) => (a.aggregatedRank ?? a.sortRank) - (b.aggregatedRank ?? b.sortRank))[0];
+  const targetPos = targetPlayer?.posGroup || "";
+  const premium = tradeUpPremium(targetPos);
+  const userUp = tradesUp(receivedPicks, sentPicks);
+  const partnerUp = tradesUp(sentPicks, receivedPicks);
+  const sentValue = model ? pricedPackage(model.charts, chart, sentPicks, partnerUp ? earliestPick(sentPicks) : null, partnerUp ? premium : 1) : 0;
+  const receivedValue = model ? pricedPackage(model.charts, chart, receivedPicks, userUp ? earliestPick(receivedPicks) : null, userUp ? premium : 1) : 0;
   const balance = tradeBalance(sentValue, receivedValue);
+  const premiumNote = premium > 1 && (userUp || partnerUp)
+    ? `The earlier pick is priced for ${targetPos}, a ${Math.round((premium - 1) * 100)}% trade-up premium.`
+    : "";
 
   function proposeTrade() {
     if (!model) return;
@@ -510,6 +563,26 @@ export function App() {
   const myTrades = trades.filter((trade) => trade.accepted && (reportTeams.includes(trade.from) || reportTeams.includes(trade.to)));
   const doneTrades = trades.filter((trade) => trade.accepted);
   const cardUrl = publicSiteUrl();
+
+  useEffect(() => {
+    if (!started || cursor < slots.length || slots.length === 0 || !made.length) return;
+    const code = currentShareCode();
+    const row: SavedDraft = {
+      id: code,
+      savedAt: new Date().toISOString(),
+      team: primary,
+      teamName: TEAM_BY_ID[primary]?.name || primary,
+      rounds,
+      letter: primaryGrade.letter,
+      score: primaryGrade.score,
+      code,
+    };
+    setSavedDrafts((rows) => {
+      const next = [row, ...rows.filter((item) => item.id !== code)].slice(0, 20);
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, [started, cursor, slots.length]);
   const oneClub = reportTeams.length === 1;
   const clubSummary = controlled.length === 0
     ? "No clubs selected."
@@ -766,9 +839,9 @@ export function App() {
           <a className="built-by" href={PROFILE_URL} target="_blank" rel="noreferrer">Built by @RitzNshhh</a>
         </div>
         <nav className="nav">
-          {(["room", "board", "order", "report"] as Screen[]).map((item) => (
-            <button key={item} aria-current={screen === item ? "page" : undefined} onClick={() => setScreen(item)}>
-              {item === "room" ? "Room" : item === "board" ? "Board" : item === "order" ? "Order" : "Report"}
+          {(["room", "board", "order", "report", "drafts"] as Screen[]).map((item) => (
+            <button key={item} aria-current={screen === item ? "page" : undefined} onClick={() => { setOpenDraft(null); setScreen(item); }}>
+              {item === "room" ? "Room" : item === "board" ? "Board" : item === "order" ? "Order" : item === "report" ? "Report" : "My drafts"}
             </button>
           ))}
         </nav>
@@ -813,15 +886,49 @@ export function App() {
         </section>
       )}
 
+      {!shared && !shareError && screen === "drafts" && (
+        <section className="stack">
+          <div className="panel stack">
+            <p className="kicker">My drafts</p>
+            <h1>Saved on this device.</h1>
+            <p className="muted">Completed drafts stay in this browser. Open a recap or its share link. Nothing is uploaded.</p>
+          </div>
+          {openDraft && (
+            <div className="panel stack">
+              <p className="kicker">{openDraft.teamName}</p>
+              <h2>{openDraft.letter} ({openDraft.score})</h2>
+              <p className="muted">{openDraft.rounds === 1 ? "1 Round" : `${openDraft.rounds} Rounds`} · {new Date(openDraft.savedAt).toLocaleString()}</p>
+              <p className="share-link">{SHARE_BASE}/d/{openDraft.code}</p>
+              <p className="muted">This link opens the same recap.</p>
+              <div className="row">
+                <button className="primary" onClick={() => { window.location.href = `${window.location.pathname}?d=${openDraft.code}`; }}>Open recap</button>
+                <button className="ghost" onClick={() => setOpenDraft(null)}>Back to list</button>
+              </div>
+            </div>
+          )}
+          {!openDraft && savedDrafts.length === 0 && <p className="muted">Finish a draft to save it here.</p>}
+          {!openDraft && savedDrafts.map((draft) => (
+            <button className="panel draft-save" key={draft.id} onClick={() => setOpenDraft(draft)}>
+              <span><b>{draft.teamName}</b><span className="muted"> · {draft.rounds === 1 ? "1 Round" : `${draft.rounds} Rounds`}</span></span>
+              <span className="grade">{draft.letter} {draft.score}</span>
+            </button>
+          ))}
+        </section>
+      )}
+
       {!shared && !shareError && screen === "board" && (
         <section className="stack">
           <div className="panel">
             <p className="kicker">Aggregated rank</p>
             <p>Average of public boards that listed the player. Spread is the gap between the highest and lowest rank. A player on one board is not given an aggregated rank.</p>
             <p className="muted">Updated {new Date(board.updatedAt).toLocaleString()}.</p>
-            {board.sources.map((source) => (
-              <p className="muted" key={source.id}>{source.label}{source.ok ? "" : " unavailable"}{source.note ? `. ${source.note}` : ""}</p>
-            ))}
+            <p className="muted">{board.eligibilityNote || "The board lists seniors and declared underclassmen only."}</p>
+            <details className="source-notes">
+              <summary>Board sources</summary>
+              {board.sources.map((source) => (
+                <p className="muted" key={source.id}>{source.label}{source.ok ? "" : " unavailable"}{source.note ? `. ${source.note}` : ""}</p>
+              ))}
+            </details>
           </div>
           <div className="grid-2">
             <div className="panel">
@@ -998,6 +1105,7 @@ export function App() {
                 <h2>Trade desk</h2>
                 <button className="ghost" onClick={() => setTradeOpen(false)}>Close</button>
               </div>
+              {premiumNote && <p className="muted">{premiumNote}</p>}
               <label className="field">Call
                 <span className="partner-pick">
                   <TeamLogo team={partner} size={28} />
