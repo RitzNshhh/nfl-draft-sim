@@ -24,6 +24,7 @@ const DRAFT_COUNT_KEY = "nfl-draft-sim-completed";
 const FOLLOW_KEY = "nfl-draft-sim-following";
 const FOLLOW_URL = "https://x.com/intent/follow?screen_name=RitzNshhh";
 const PROFILE_URL = "https://x.com/RitzNshhh";
+const FAIR_BAND = 40;
 
 function readCount() {
   const n = Number(localStorage.getItem(DRAFT_COUNT_KEY) || "0");
@@ -32,8 +33,10 @@ function readCount() {
 
 type Pace = "slow" | "normal" | "quick" | "skip";
 type Screen = "room" | "board" | "order" | "report";
+type RecapFormat = "feed" | "story";
 
 const PACE_MS: Record<Pace, number> = { slow: 1400, normal: 650, quick: 220, skip: 40 };
+const PACE_CLOCK: Record<Pace, number> = { slow: 90, normal: 45, quick: 25, skip: 15 };
 const FILTERS = ["All", "QB", "RB", "WR", "TE", "OT", "IOL", "EDGE", "DL", "LB", "CB", "S"];
 
 async function loadJson<T>(file: string): Promise<T> {
@@ -42,23 +45,49 @@ async function loadJson<T>(file: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-function pending(value: string | number | null | undefined) {
-  if (value == null || value === "") return "Testing pending";
-  return String(value);
+function isPhone() {
+  return window.matchMedia("(max-width: 800px)").matches;
 }
 
-function TeamLogo({ team, size = 28 }: { team: string; size?: number }) {
+function roundWord(round: number) {
+  if (round === 1) return "1st";
+  if (round === 2) return "2nd";
+  if (round === 3) return "3rd";
+  return `${round}th`;
+}
+
+function pickLabel(pick: DraftPickSlot) {
+  const base = `${pick.year} ${roundWord(pick.round)} round`;
+  return pick.year === 2027 ? `${base} · #${pick.overall}` : base;
+}
+
+function shortPickNote(pick: MadePick) {
+  const rank = pick.player.aggregatedRank;
+  const board = rank ? `Board #${rank}` : "Unranked";
+  if (pick.note.includes("Big need")) return `${board} · Fills big need`;
+  if (pick.note.includes("Need at")) return `${board} · Fills a need`;
+  return `${board} · Depth`;
+}
+
+function tradeBalance(sent: number, received: number) {
+  const delta = received - sent;
+  if (sent === 0 && received === 0) return { delta, label: "Add picks to compare value", marker: 50 };
+  if (Math.abs(delta) <= FAIR_BAND) return { delta, label: "Even", marker: 50 };
+  const span = Math.max(240, Math.abs(delta) * 1.4);
+  const marker = Math.max(8, Math.min(92, 50 + (delta / span) * 42));
+  if (delta > 0) return { delta, label: `You win by ${delta} pts`, marker };
+  return { delta, label: `They win by ${Math.abs(delta)} pts`, marker };
+}
+
+function TeamLogo({ team, size = 28, well = false }: { team: string; size?: number; well?: boolean }) {
   const info = TEAM_BY_ID[team];
   const [failed, setFailed] = useState(false);
   const color = info?.color || "#013369";
-  if (!info || failed || !logoUrl(team)) {
-    return (
-      <span className="team-badge" style={{ width: size, height: size, background: color, color: chipInk(color) }}>
-        {info?.abbr || team}
-      </span>
-    );
-  }
-  return (
+  const mark = !info || failed || !logoUrl(team) ? (
+    <span className="team-badge" style={{ width: size, height: size, background: color, color: chipInk(color) }}>
+      {info?.abbr || team}
+    </span>
+  ) : (
     <img
       className="team-logo"
       src={logoUrl(team)}
@@ -69,9 +98,11 @@ function TeamLogo({ team, size = 28 }: { team: string; size?: number }) {
       onError={() => setFailed(true)}
     />
   );
+  if (!well) return mark;
+  return <span className="logo-well">{mark}</span>;
 }
 
-function ProspectSheet({ player }: { player: BoardPlayer }) {
+function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () => void }) {
   const drills = [
     ["40", player.forty],
     ["10-yd", player.tenSplit],
@@ -81,31 +112,39 @@ function ProspectSheet({ player }: { player: BoardPlayer }) {
     ["Shuttle", player.shuttle],
     ["Bench", player.bench],
   ] as const;
+  const knownDrills = drills.filter(([, value]) => value != null);
+  const testingMissing = knownDrills.length < drills.length;
   const size = player.heightIn || player.weightLbs
     ? `${player.heightIn ? formatHeight(player.heightIn) : "Height pending"} · ${player.weightLbs ? `${player.weightLbs} lb` : "Weight pending"}`
     : "Size pending";
   return (
     <article className="panel card-sheet">
-      <div>
-        <div className="kicker">
-          <span className="pos-chip" style={{ background: posColor(player.posGroup), color: chipInk(posColor(player.posGroup)) }}>{player.position}</span>
-          {player.college}
+      <div className="prospect-top">
+        <div>
+          <div className="kicker">
+            <span className="pos-chip" style={{ background: posColor(player.posGroup), color: chipInk(posColor(player.posGroup)) }}>{player.position}</span>
+            {player.college}
+          </div>
+          <h2 className="prospect-name">{player.name}</h2>
         </div>
-        <h2>{player.name}</h2>
+        {onClose && <button className="ghost sheet-close" onClick={onClose}>Close</button>}
       </div>
       <div className="stats">
-        <div className="stat"><span className="muted">Aggregated rank</span><b>{player.aggregatedRank ?? "Not aggregated"}</b></div>
+        <div className="stat"><span className="muted">Aggregated rank</span><b className="rank-focal">{player.aggregatedRank ?? "NA"}</b></div>
         <div className="stat"><span className="muted">Age</span><b>{player.age ?? "Age pending"}</b></div>
         <div className="stat"><span className="muted">Ht / wt</span><b>{size}</b></div>
-        <div className="stat"><span className="muted">Production grade</span><b>{player.productionGrade ?? "Grade pending"}{player.productionScore != null ? ` ${Math.round(player.productionScore)}` : ""}</b></div>
-        <div className="stat"><span className="muted">Athleticism grade</span><b>{player.athleticismGrade ?? "Testing pending"}{player.athleticismScore != null ? ` ${Math.round(player.athleticismScore)}` : ""}</b></div>
-        <div className="stat"><span className="muted">Athletic composite</span><b>{pending(player.ras)}</b></div>
+        <div className="stat"><span className="muted">Production grade</span><b>{player.productionGrade ? `${player.productionGrade}${player.productionScore != null ? ` ${Math.round(player.productionScore)}` : ""}` : "Grade pending"}</b></div>
+        <div className="stat"><span className="muted">Athleticism grade</span><b>{player.athleticismGrade ? `${player.athleticismGrade}${player.athleticismScore != null ? ` ${Math.round(player.athleticismScore)}` : ""}` : "Grade pending"}</b></div>
+        <div className="stat"><span className="muted">Athletic composite</span><b>{player.ras ?? "Testing pending"}</b></div>
       </div>
-      <div className="drills">
-        {drills.map(([label, value]) => (
-          <div className="drill" key={label}><span className="muted">{label}</span><b className={value == null ? "pending" : undefined}>{pending(value)}</b></div>
-        ))}
-      </div>
+      {knownDrills.length > 0 && (
+        <div className="drills">
+          {knownDrills.map(([label, value]) => (
+            <div className="drill" key={label}><span className="muted">{label}</span><b>{value}</b></div>
+          ))}
+        </div>
+      )}
+      {testingMissing && <p className="muted">Combine testing pending</p>}
       <p className="note">{player.blurb}</p>
     </article>
   );
@@ -126,8 +165,8 @@ export function App() {
   const [swing, setSwing] = useState(35);
   const [needWeight, setNeedWeight] = useState(55);
   const [chart, setChart] = useState<ChartName>("jimmyJohnson");
-  const [clock, setClock] = useState(0);
-  const [seconds, setSeconds] = useState(0);
+  const [clock, setClock] = useState(45);
+  const [seconds, setSeconds] = useState(45);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
   const [cursor, setCursor] = useState(0);
@@ -137,17 +176,21 @@ export function App() {
   const [made, setMade] = useState<MadePick[]>([]);
   const [trades, setTrades] = useState<MadeTrade[]>([]);
   const [selectedId, setSelectedId] = useState("");
+  const [hoverId, setHoverId] = useState("");
   const [filter, setFilter] = useState("All");
   const [tradeOpen, setTradeOpen] = useState(false);
+  const [tradeTab, setTradeTab] = useState<"send" | "receive">("send");
   const [partner, setPartner] = useState("MIA");
   const [offerMine, setOfferMine] = useState<string[]>([]);
   const [offerTheirs, setOfferTheirs] = useState<string[]>([]);
   const [tradeNote, setTradeNote] = useState("");
+  const [tradeError, setTradeError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const tradeRef = useRef<HTMLElement>(null);
-  const boardCardRef = useRef<HTMLDivElement>(null);
-  const live = useRef({ slots, available, cursor, paused, started, controlled, swing, needWeight, chart, model, futures });
-  live.current = { slots, available, cursor, paused, started, controlled, swing, needWeight, chart, model, futures };
+  const pickClock = clock > 0 ? clock : PACE_CLOCK[pace];
+  const live = useRef({ slots, available, cursor, paused, started, controlled, swing, needWeight, chart, model, futures, pickClock });
+  live.current = { slots, available, cursor, paused, started, controlled, swing, needWeight, chart, model, futures, pickClock };
 
   useEffect(() => {
     Promise.all([
@@ -179,14 +222,29 @@ export function App() {
   };
   const onClock = slots[cursor];
   const mine = onClock ? controlled.includes(onClock.team) : false;
-  const selected = available.find((p) => p.id === selectedId) || available[0];
+  const selected = available.find((p) => p.id === selectedId) || board?.players.find((p) => p.id === selectedId) || available[0];
   const shown = available.filter((p) => filter === "All" || p.posGroup === filter);
+  const ticker = [...made].reverse();
+
+  function cpuContext(team: string, round: number) {
+    const drafted: Record<string, number> = {};
+    for (const pick of made) {
+      if (pick.slot.team !== team || pick.slot.round > 3) continue;
+      drafted[pick.player.posGroup] = (drafted[pick.player.posGroup] || 0) + 1;
+    }
+    return {
+      round,
+      drafted,
+      qbLocked: Boolean(needRows.find((row) => row.team === team)?.qbLocked),
+    };
+  }
 
   function resetToSetup() {
     setStarted(false);
     setScreen("room");
     setTradeOpen(false);
     setFollowOpen(false);
+    setSheetOpen(false);
   }
 
   function unlockDrafting() {
@@ -212,8 +270,10 @@ export function App() {
     setStarted(true);
     setPaused(false);
     setScreen("room");
-    setSeconds(clock);
+    setSeconds(pickClock);
     setTradeNote("");
+    setTradeError("");
+    setSheetOpen(false);
   }
 
   function recordPick(slot: DraftPickSlot, player: BoardPlayer, auto: boolean) {
@@ -222,7 +282,18 @@ export function App() {
     setMade((rows) => [...rows, { slot, player, auto, ...graded }]);
     setAvailable((rows) => rows.filter((row) => row.id !== player.id));
     setCursor((n) => n + 1);
-    setSeconds(clock);
+    setSeconds(pickClock);
+    setSheetOpen(false);
+  }
+
+  function openPlayer(id: string) {
+    setSelectedId(id);
+    if (isPhone()) setSheetOpen(true);
+  }
+
+  function draftPlayer(player: BoardPlayer) {
+    if (!mine || !onClock) return;
+    recordPick(onClock, player, false);
   }
 
   useEffect(() => {
@@ -245,9 +316,7 @@ export function App() {
           const moverGets = [current];
           const sendValue = packageValue(now.model.charts, now.chart, moverSends);
           const getValue = packageValue(now.model.charts, now.chart, moverGets);
-          const holderGets = sendValue;
-          const holderGives = getValue;
-          if (cpuWouldAccept(holderGives, holderGets, false) && cpuWouldAccept(sendValue, getValue, true)) {
+          if (cpuWouldAccept(getValue, sendValue, false) && cpuWouldAccept(sendValue, getValue, true)) {
             const swap = (pick: DraftPickSlot) => {
               if (pick.year === current.year && pick.overall === current.overall) return { ...pick, team: later.team };
               if (pick.year === later.year && pick.overall === later.overall) return { ...pick, team: current.team };
@@ -268,7 +337,7 @@ export function App() {
       }
       const owner = nextSlots[now.cursor];
       if (now.controlled.includes(owner.team)) {
-        setPaused(true);
+        setSeconds(now.pickClock);
         return;
       }
       const drafted: Record<string, number> = {};
@@ -276,11 +345,10 @@ export function App() {
         if (pick.slot.team !== owner.team || pick.slot.round > 3) continue;
         drafted[pick.player.posGroup] = (drafted[pick.player.posGroup] || 0) + 1;
       }
-      const qbLocked = Boolean(needRows.find((row) => row.team === owner.team)?.qbLocked);
       const player = cpuSelect(now.available, owner.team, needsFor(owner.team), now.needWeight, now.swing, {
         round: owner.round,
         drafted,
-        qbLocked,
+        qbLocked: Boolean(needRows.find((row) => row.team === owner.team)?.qbLocked),
       });
       if (player) recordPick(owner, player, false);
     }, wait);
@@ -288,15 +356,20 @@ export function App() {
   }, [started, paused, cursor, slots, pace, controlled, model, made, needRows]);
 
   useEffect(() => {
-    if (!started || !mine || clock === 0 || paused) return;
+    if (!started || !mine || paused) return;
     if (seconds <= 0) {
-      const player = shown[0];
-      if (onClock && player) recordPick(onClock, player, true);
+      if (!onClock || !model) return;
+      const player = cpuSelect(available, onClock.team, needsFor(onClock.team), needWeight, 0, cpuContext(onClock.team, onClock.round));
+      if (player) recordPick(onClock, player, true);
       return;
     }
     const id = window.setTimeout(() => setSeconds((n) => n - 1), 1000);
     return () => window.clearTimeout(id);
-  }, [started, mine, clock, seconds, paused, shown, onClock]);
+  }, [started, mine, seconds, paused, available, onClock, model, needWeight]);
+
+  useEffect(() => {
+    if (started && mine && !paused) setSeconds(pickClock);
+  }, [cursor, started]);
 
   useEffect(() => {
     if (started && cursor >= slots.length && slots.length > 0) {
@@ -327,18 +400,22 @@ export function App() {
     setList(list.includes(key) ? list.filter((item) => item !== key) : [...list, key]);
   }
 
+  const sentPicks = myAssets.filter((pick) => offerMine.includes(pickKey(pick)));
+  const receivedPicks = theirAssets.filter((pick) => offerTheirs.includes(pickKey(pick)));
+  const sentValue = model ? packageValue(model.charts, chart, sentPicks) : 0;
+  const receivedValue = model ? packageValue(model.charts, chart, receivedPicks) : 0;
+  const balance = tradeBalance(sentValue, receivedValue);
+
   function proposeTrade() {
     if (!model) return;
-    const minePicks = myAssets.filter((pick) => offerMine.includes(pickKey(pick)));
-    const theirPicks = theirAssets.filter((pick) => offerTheirs.includes(pickKey(pick)));
-    if (!minePicks.length || !theirPicks.length) {
-      setTradeNote("Add at least one pick on each side.");
+    if (!sentPicks.length || !receivedPicks.length) {
+      setTradeError("Add at least one pick on each side.");
+      setTradeNote("");
       return;
     }
-    const sent = packageValue(model.charts, chart, minePicks);
-    const received = packageValue(model.charts, chart, theirPicks);
-    const accepted = cpuWouldAccept(received, sent, false);
-    const graded = gradeTrade(sent, received);
+    setTradeError("");
+    const accepted = cpuWouldAccept(receivedValue, sentValue, false);
+    const graded = gradeTrade(sentValue, receivedValue);
     if (accepted) {
       const move = (pick: DraftPickSlot) => {
         if (offerMine.includes(pickKey(pick)) && controlled.includes(pick.team)) return { ...pick, team: partner };
@@ -356,8 +433,8 @@ export function App() {
       setTradeNote(`${TEAM_BY_ID[partner]?.short || partner} declines. Their side would be short on the ${chart === "jimmyJohnson" ? "Jimmy Johnson" : "Rich Hill"} chart.`);
     }
     setTrades((rows) => [...rows, {
-      from: controlled[0], to: partner, sent: minePicks, received: theirPicks, chart,
-      sentValue: sent, receivedValue: received, surplus: graded.surplus, letter: graded.letter, accepted, cpu: false,
+      from: controlled[0], to: partner, sent: sentPicks, received: receivedPicks, chart,
+      sentValue, receivedValue, surplus: graded.surplus, letter: graded.letter, accepted, cpu: false,
     }]);
     setOfferMine([]);
     setOfferTheirs([]);
@@ -370,6 +447,7 @@ export function App() {
     setAvailable((rows) => [last.player, ...rows.filter((p) => p.id !== last.player.id)]);
     setCursor((n) => Math.max(0, n - 1));
     setPaused(true);
+    setSeconds(pickClock);
   }
 
   const reportTeams = controlled.length ? controlled : ["TEN"];
@@ -380,19 +458,23 @@ export function App() {
   const myTrades = trades.filter((trade) => trade.accepted && (reportTeams.includes(trade.from) || reportTeams.includes(trade.to)));
   const doneTrades = trades.filter((trade) => trade.accepted);
   const cardUrl = publicSiteUrl();
+  const oneClub = reportTeams.length === 1;
+  const clubSummary = controlled.length === 0
+    ? "No clubs selected."
+    : `${controlled.length} club${controlled.length === 1 ? "" : "s"} selected: ${controlled.map((id) => TEAM_BY_ID[id]?.short || id).join(", ")}.`;
 
   function roundChip(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, label: string, ink: string) {
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, 8);
     ctx.fill();
     ctx.fillStyle = ink;
-    ctx.font = "16px sans-serif";
-    ctx.fillText(label, x + 10, y + 20);
+    ctx.font = "700 22px 'Source Sans 3', sans-serif";
+    ctx.fillText(label, x + 10, y + 24);
   }
 
   function chipWidth(ctx: CanvasRenderingContext2D, label: string) {
-    ctx.font = "16px sans-serif";
-    return Math.max(52, Math.ceil(ctx.measureText(label).width) + 20);
+    ctx.font = "700 22px 'Source Sans 3', sans-serif";
+    return Math.max(64, Math.ceil(ctx.measureText(label).width) + 20);
   }
 
   function fitText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
@@ -402,19 +484,18 @@ export function App() {
     return `${clipped}...`;
   }
 
-  async function renderRecap(useLogos = true): Promise<Blob | null> {
+  async function renderRecap(format: RecapFormat = "feed", useLogos = true): Promise<Blob | null> {
+    await document.fonts?.load("700 36px 'Source Sans 3'");
+    await document.fonts?.load("700 64px 'Barlow Condensed'");
     const pickRows = myPicks;
     const tradeRows = myTrades;
-    const tall = pickRows.length > 10 || tradeRows.length > 3;
-    const height = tall ? 1920 : 1350;
+    const height = format === "story" ? 1920 : 1350;
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
     canvas.height = height;
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
     const team = TEAM_BY_ID[primary];
-    const accent = team?.color || "#013369";
-    const secondary = team?.alt || "#ffffff";
     const logos = new Map<string, HTMLImageElement | null>();
     if (useLogos) {
       const ids = new Set<string>([primary, ...tradeRows.flatMap((trade) => [trade.from, trade.to])]);
@@ -431,110 +512,122 @@ export function App() {
       ctx.fillStyle = fill;
       ctx.fillRect(x, y, size, size);
       ctx.fillStyle = chipInk(fill);
-      ctx.font = "16px sans-serif";
-      ctx.fillText(info?.abbr || id, x + 6, y + size / 2 + 5);
+      ctx.font = "700 18px 'Source Sans 3', sans-serif";
+      ctx.fillText(info?.abbr || id, x + 8, y + size / 2 + 6);
     };
     ctx.fillStyle = "#0e1116";
     ctx.fillRect(0, 0, 1080, height);
     ctx.fillStyle = "#013369";
     ctx.fillRect(28, 28, 1024, height - 56);
-    ctx.fillStyle = accent;
-    ctx.fillRect(72, 132, 168, 8);
-    ctx.fillStyle = secondary;
-    ctx.fillRect(248, 132, 56, 8);
+    ctx.fillStyle = "#8eb6e8";
+    ctx.fillRect(72, 148, 220, 8);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "26px sans-serif";
-    ctx.fillText("NFL DRAFT SIM", 72, 96);
-    drawMark(primary, 72, 156, 64);
+    ctx.font = "700 30px 'Barlow Condensed', sans-serif";
+    ctx.fillText("2027 MOCK DRAFT", 72, 96);
+    drawMark(primary, 72, 172, 96);
     ctx.fillStyle = "#ffffff";
-    ctx.font = "48px sans-serif";
-    ctx.fillText(fitText(ctx, team?.name || "Class report", 560), 152, 204);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "132px sans-serif";
-    ctx.fillText(primaryGrade.letter, 800, 214);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "28px sans-serif";
-    ctx.fillText(`Overall team draft grade ${primaryGrade.score}`, 152, 258);
-    let y = 310;
+    ctx.font = "700 48px 'Barlow Condensed', sans-serif";
+    ctx.fillText(fitText(ctx, team?.name || "Class report", 520), 188, 214);
+    ctx.font = "700 28px 'Source Sans 3', sans-serif";
+    ctx.fillText(`Overall team draft grade ${primaryGrade.score}`, 188, 254);
+    ctx.font = "700 120px 'Barlow Condensed', sans-serif";
+    ctx.fillText(primaryGrade.letter, 790, 230);
+    ctx.font = "700 36px 'Barlow Condensed', sans-serif";
+    ctx.fillText(String(primaryGrade.score), 930, 230);
+    let y = 300;
     if (reportTeams.length > 1) {
-      ctx.fillStyle = "#9eb0c6";
-      ctx.font = "24px sans-serif";
-      ctx.fillText(fitText(ctx, reportTeams.slice(1).map((team) => `${team} ${teamGrade(made, trades, team).letter}`).join("   "), 920), 72, y);
+      ctx.fillStyle = "#d5e4f5";
+      ctx.font = "600 24px 'Source Sans 3', sans-serif";
+      ctx.fillText(fitText(ctx, reportTeams.slice(1).map((id) => `${id} ${teamGrade(made, trades, id).letter} ${teamGrade(made, trades, id).score}`).join("   "), 920), 72, y);
       y += 36;
     }
-    ctx.fillStyle = "#d5dde6";
-    ctx.font = "22px sans-serif";
+    ctx.fillStyle = "#d5e4f5";
+    ctx.font = "700 24px 'Source Sans 3', sans-serif";
     ctx.fillText("EVERY PICK", 72, y);
-    y += 28;
-    const footer = 78;
-    const tradeBlock = 48 + Math.max(1, tradeRows.length) * 40;
-    const pickSpace = height - footer - tradeBlock - y;
-    const columns = pickRows.length > 12 ? 2 : 1;
-    const rowsPerCol = Math.max(1, Math.ceil(pickRows.length / columns));
-    const rowH = Math.max(42, Math.floor(pickSpace / rowsPerCol));
+    y += 18;
+    const footer = 88;
+    const tradeBlock = tradeRows.length ? 36 + tradeRows.length * 40 : 0;
+    const pickSpace = height - footer - tradeBlock - y - 12;
+    const twoCol = pickRows.length > 10;
+    const columns = twoCol ? 2 : 1;
+    const maxRows = twoCol ? Math.max(1, Math.floor(pickSpace / 52) * 2) : Math.max(1, Math.floor(pickSpace / 56));
+    const visible = pickRows.slice(0, maxRows);
+    const hidden = pickRows.length - visible.length;
+    const rowsPerCol = Math.max(1, Math.ceil(visible.length / columns));
+    const rowH = Math.max(format === "story" ? 58 : 52, Math.floor(pickSpace / rowsPerCol));
     const colW = columns === 2 ? 460 : 920;
-    pickRows.forEach((pick, index) => {
+    const nameSize = columns === 2 ? 32 : 34;
+    visible.forEach((pick, index) => {
       const col = Math.floor(index / rowsPerCol);
       const row = index % rowsPerCol;
       const x = 72 + col * 480;
       const rowY = y + row * rowH;
       const mid = rowY + Math.floor(rowH / 2);
-      ctx.fillStyle = "#9eb0c6";
-      ctx.font = "24px sans-serif";
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.beginPath();
+      ctx.moveTo(x, rowY + rowH - 1);
+      ctx.lineTo(x + colW - 16, rowY + rowH - 1);
+      ctx.stroke();
+      ctx.fillStyle = "#d5e4f5";
+      ctx.font = "700 24px 'Source Sans 3', sans-serif";
       ctx.fillText(String(pick.slot.overall), x, mid + 8);
       const chipW = chipWidth(ctx, pick.player.position);
-      const chipY = mid - 15;
       const chipColor = posColor(pick.player.posGroup);
       ctx.fillStyle = chipColor;
-      roundChip(ctx, x + 56, chipY, chipW, 30, pick.player.position, chipInk(chipColor));
-      ctx.fillStyle = "#f4f7fb";
-      ctx.font = "26px sans-serif";
-      ctx.fillText(fitText(ctx, pick.player.name, colW - chipW - 160), x + 68 + chipW, mid + 8);
+      roundChip(ctx, x + 56, mid - 16, chipW, 32, pick.player.position, chipInk(chipColor));
       ctx.fillStyle = "#ffffff";
-      ctx.font = "28px sans-serif";
-      ctx.fillText(pick.letter, x + colW - 52, mid + 8);
+      ctx.font = `700 ${nameSize}px 'Source Sans 3', sans-serif`;
+      ctx.fillText(fitText(ctx, pick.player.name, colW - chipW - 170), x + 68 + chipW, mid + 10);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 32px 'Barlow Condensed', sans-serif";
+      const grade = pick.letter;
+      ctx.fillText(grade, x + colW - 16 - ctx.measureText(grade).width, mid + 10);
     });
-    y += rowsPerCol * rowH + 28;
-    ctx.fillStyle = "#d5dde6";
-    ctx.font = "22px sans-serif";
-    ctx.fillText("TRADES", 72, y);
-    y += 36;
-    ctx.font = "22px sans-serif";
-    if (!tradeRows.length) {
-      ctx.fillStyle = "#9eb0c6";
-      ctx.fillText("No completed trades.", 72, y);
+    y += rowsPerCol * rowH + 16;
+    if (hidden > 0) {
+      ctx.fillStyle = "#d5e4f5";
+      ctx.font = "600 24px 'Source Sans 3', sans-serif";
+      ctx.fillText(`+${hidden} more`, 72, y + 8);
+      y += 32;
     }
-    for (const trade of tradeRows) {
-      const partner = trade.from === primary ? trade.to : trade.from;
-      drawMark(partner, 72, y - 24, 28);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText(fitText(ctx, formatTradeLine(trade, primary), 880), 110, y);
-      y += 36;
+    if (tradeRows.length) {
+      ctx.fillStyle = "#d5e4f5";
+      ctx.font = "700 24px 'Source Sans 3', sans-serif";
+      ctx.fillText("TRADES", 72, y + 8);
+      y += 40;
+      ctx.font = "600 22px 'Source Sans 3', sans-serif";
+      for (const trade of tradeRows) {
+        const other = trade.from === primary ? trade.to : trade.from;
+        drawMark(other, 72, y - 24, 28);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(fitText(ctx, formatTradeLine(trade, primary), 880), 110, y);
+        y += 36;
+      }
     }
-    ctx.fillStyle = "#b7c0ca";
-    ctx.font = "22px sans-serif";
-    ctx.fillText(fitText(ctx, cardUrl, 620), 72, height - 64);
+    ctx.fillStyle = "#d5e4f5";
+    ctx.font = "600 28px 'Source Sans 3', sans-serif";
+    ctx.fillText(fitText(ctx, cardUrl, 600), 72, height - 64);
     ctx.fillStyle = "#ffffff";
-    ctx.fillText("Built by @RitzNshhh", 700, height - 64);
+    ctx.fillText("Built by @RitzNshhh", 680, height - 64);
     try {
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((next) => resolve(next), "image/png"));
-      if (!blob && useLogos) return renderRecap(false);
+      if (!blob && useLogos) return renderRecap(format, false);
       return blob;
     } catch {
-      if (useLogos) return renderRecap(false);
+      if (useLogos) return renderRecap(format, false);
       return null;
     }
   }
 
-  async function downloadImage() {
+  async function downloadImage(format: RecapFormat = "feed") {
     setBusy(true);
     try {
-      const blob = await renderRecap();
+      const blob = await renderRecap(format);
       if (!blob) return;
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "nfl-draft-sim.png";
+      link.download = format === "story" ? "nfl-draft-sim-story.png" : "nfl-draft-sim.png";
       link.click();
       URL.revokeObjectURL(url);
     } finally {
@@ -545,7 +638,7 @@ export function App() {
   async function shareToX() {
     const pageUrl = cardUrl;
     const text = `${TEAM_BY_ID[primary]?.name || primary} class grade ${primaryGrade.letter} (${primaryGrade.score}). Top picks: ${topPicks.map((pick) => `${pick.player.name} (${pick.letter})`).join(", ") || "none yet"}. Built by @RitzNshhh ${pageUrl}`;
-    const blob = await renderRecap();
+    const blob = await renderRecap("feed");
     const file = blob ? new File([blob], "nfl-draft-sim.png", { type: "image/png" }) : null;
     const mobile = window.matchMedia("(max-width: 800px), (pointer: coarse)").matches;
     if (mobile && file && navigator.canShare?.({ files: [file] })) {
@@ -560,17 +653,45 @@ export function App() {
     window.open(intent, "_blank", "noopener,noreferrer");
   }
 
+  function groupedPicks(picks: DraftPickSlot[]) {
+    const years = [...new Set(picks.map((pick) => pick.year))].sort((a, b) => a - b);
+    return years.map((year) => ({ year, picks: picks.filter((pick) => pick.year === year) }));
+  }
+
+  function renderTradeSide(title: string, team: string, picks: DraftPickSlot[], selectedKeys: string[], setKeys: (next: string[]) => void, side: "send" | "receive") {
+    if (!model) return null;
+    return (
+      <div className={`trade-list ${side === "send" ? "send-side" : "receive-side"}`}>
+        <h3 className="trade-side"><TeamLogo team={team} size={24} /> {title}</h3>
+        {groupedPicks(picks).map((group) => (
+          <div key={group.year}>
+            <p className="trade-year">{group.year}</p>
+            {group.picks.map((pick) => (
+              <label className="check" key={pickKey(pick)}>
+                <input type="checkbox" checked={selectedKeys.includes(pickKey(pick))} onChange={() => toggle(selectedKeys, pickKey(pick), setKeys)} />
+                <span>{pickLabel(pick)}</span>
+                <span className="trade-pts">{chartValue(model.charts, chart, pick)} pts</span>
+              </label>
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   if (error) return <main className="app"><p>{error}</p></main>;
   if (!board || !order || !model) return <main className="app"><p>Loading the draft room.</p></main>;
 
   const done = started && cursor >= slots.length;
+  const setup = screen === "room" && !started;
+  const sheetPlayer = selected;
 
   return (
     <main className="app">
-      <header className="top">
+      <header className={setup ? "top setup" : "top"}>
         <div className="brand">
           <strong>NFL Draft Sim</strong>
-          <span>2027 class · public boards · no account</span>
+          <span className="tagline">2027 class · public boards · no account</span>
           <a className="built-by" href={PROFILE_URL} target="_blank" rel="noreferrer">Built by @RitzNshhh</a>
         </div>
         <nav className="nav">
@@ -593,23 +714,21 @@ export function App() {
             ))}
           </div>
           <div className="grid-2">
-            <div className="panel list">
-              {board.players.filter((p) => p.aggregatedRank).slice(0, 120).map((player) => (
-                <button className="player" key={player.id} aria-pressed={player.id === selectedId} onClick={() => {
-                  setSelectedId(player.id);
-                  if (window.matchMedia("(max-width: 800px)").matches) {
-                    window.setTimeout(() => boardCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 0);
-                  }
-                }}>
-                  <b>{player.aggregatedRank}</b>
-                  <span>{player.name}<br /><span className="muted">{player.position} · {player.college}</span></span>
-                  <span className="muted">spread {player.spread ?? 0}</span>
-                </button>
-              ))}
+            <div className="panel">
+              <div className="list-head board-row"><span>Rank</span><span>Player</span><span>Position / school</span></div>
+              <div className="list">
+                {board.players.filter((p) => p.aggregatedRank).slice(0, 120).map((player) => (
+                  <button className="player board-row" key={player.id} aria-selected={player.id === selectedId} onClick={() => openPlayer(player.id)}>
+                    <b>{player.aggregatedRank}</b>
+                    <span className="player-copy"><span className="player-name">{player.name}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
+                    <span className="muted pos-school">{player.position} · {player.college}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-            {board.players.find((player) => player.id === selectedId) && (
-              <div className="board-card" ref={boardCardRef}>
-                <ProspectSheet player={board.players.find((player) => player.id === selectedId)!} />
+            {sheetPlayer && !isPhoneSafe() && (
+              <div className="board-card">
+                <ProspectSheet player={sheetPlayer} />
               </div>
             )}
           </div>
@@ -635,83 +754,120 @@ export function App() {
         </section>
       )}
 
-      {screen === "room" && !started && (
+      {setup && (
         <section className="stack">
           <div className="panel stack">
             <p className="kicker">Your clubs</p>
             <h1>Pick who you run.</h1>
             <p className="muted">Tennessee starts selected. Add any other clubs you want on the clock.</p>
+            <p className="club-summary">{clubSummary}</p>
             <div className="teams">
-              {TEAMS.map((team) => (
-                <button
-                  key={team.id}
-                  className="team-chip"
-                  style={{ background: team.color, color: chipInk(team.color), borderColor: team.alt }}
-                  aria-pressed={controlled.includes(team.id)}
-                  onClick={() => setControlled((rows) => rows.includes(team.id) ? rows.filter((id) => id !== team.id) : [...rows, team.id])}
-                >
-                  <TeamLogo team={team.id} size={22} />
-                  {team.abbr}
-                </button>
-              ))}
+              {TEAMS.map((team) => {
+                const on = controlled.includes(team.id);
+                return (
+                  <button
+                    key={team.id}
+                    className="team-chip"
+                    style={{ ["--team-accent" as string]: team.color }}
+                    aria-pressed={on}
+                    onClick={() => setControlled((rows) => on ? rows.filter((id) => id !== team.id) : [...rows, team.id])}
+                  >
+                    <TeamLogo team={team.id} size={22} well />
+                    {team.abbr}
+                    {on && <span className="team-check" aria-hidden="true">✓</span>}
+                  </button>
+                );
+              })}
             </div>
           </div>
-          <div className="grid-2">
-            <div className="panel stack">
-              <label className="field">Pace
-                <select value={pace} onChange={(e) => setPace(e.target.value as Pace)}>
-                  <option value="slow">Slow</option>
-                  <option value="normal">Normal</option>
-                  <option value="quick">Quick</option>
-                  <option value="skip">Skip to my pick</option>
-                </select>
-              </label>
-              <label className="field">Board swing {swing}
-                <input type="range" min={0} max={100} value={swing} onChange={(e) => setSwing(Number(e.target.value))} />
-              </label>
-              <label className="field">Roster need weight {needWeight}
-                <input type="range" min={0} max={100} value={needWeight} onChange={(e) => setNeedWeight(Number(e.target.value))} />
-              </label>
-            </div>
-            <div className="panel stack">
-              <label className="field">Trade chart
-                <select value={chart} onChange={(e) => setChart(e.target.value as ChartName)}>
-                  <option value="jimmyJohnson">Jimmy Johnson</option>
-                  <option value="richHill">Rich Hill</option>
-                </select>
-              </label>
-              <label className="field">Your clock
-                <select value={clock} onChange={(e) => setClock(Number(e.target.value))}>
-                  <option value={0}>Off</option>
-                  <option value={45}>45 seconds</option>
-                  <option value={90}>90 seconds</option>
-                </select>
-              </label>
+          <div className="panel stack">
+            <label className="field">Pace
+              <select value={pace} onChange={(e) => setPace(e.target.value as Pace)}>
+                <option value="slow">Slow</option>
+                <option value="normal">Normal</option>
+                <option value="quick">Quick</option>
+                <option value="skip">Skip to my pick</option>
+              </select>
+              <span className="hint">Pace sets how quickly CPU clubs make their picks.</span>
+            </label>
+            <details className="advanced">
+              <summary>Advanced settings</summary>
+              <div className="stack">
+                <label className="field">Board swing {swing}
+                  <input type="range" min={0} max={100} value={swing} onChange={(e) => setSwing(Number(e.target.value))} />
+                  <span className="hint">Board swing adds randomness so CPU clubs do not always take the same player.</span>
+                </label>
+                <label className="field">Roster need weight {needWeight}
+                  <input type="range" min={0} max={100} value={needWeight} onChange={(e) => setNeedWeight(Number(e.target.value))} />
+                  <span className="hint">Roster need weight raises the chance a club drafts for its roster gaps.</span>
+                </label>
+                <label className="field">Trade chart
+                  <select value={chart} onChange={(e) => setChart(e.target.value as ChartName)}>
+                    <option value="jimmyJohnson">Jimmy Johnson</option>
+                    <option value="richHill">Rich Hill</option>
+                  </select>
+                  <span className="hint">Trade chart sets the point values used to judge trade offers.</span>
+                </label>
+                <label className="field">Your clock
+                  <select value={clock} onChange={(e) => setClock(Number(e.target.value))}>
+                    <option value={0}>Off</option>
+                    <option value={45}>45 seconds</option>
+                    <option value={90}>90 seconds</option>
+                  </select>
+                  <span className="hint">Your clock sets the countdown on each of your picks. Off uses the pace setting instead.</span>
+                </label>
+              </div>
+            </details>
+            <div className="setup-actions">
               <button className="primary" onClick={startDraft} disabled={controlled.length === 0}>Open the draft</button>
             </div>
+          </div>
+          <div className="sticky-open">
+            <button className="primary" onClick={startDraft} disabled={controlled.length === 0}>Open the draft</button>
           </div>
         </section>
       )}
 
       {screen === "room" && started && !done && (
         <section className="stack">
+          <div className="ticker" aria-label="Players drafted so far">
+            {ticker.length === 0 && <span className="ticker-empty">No picks yet.</span>}
+            {ticker.map((pick) => (
+              <span className="ticker-item" key={`${pick.slot.year}-${pick.slot.overall}`}>
+                <b>{pick.slot.overall}</b>
+                <TeamLogo team={pick.slot.team} size={20} />
+                <span>{pick.player.name}</span>
+                <span className="pos-chip" style={{ background: posColor(pick.player.posGroup), color: chipInk(posColor(pick.player.posGroup)) }}>{pick.player.position}</span>
+              </span>
+            ))}
+          </div>
           <div className="clock" style={{ ["--team-accent" as string]: TEAM_BY_ID[onClock?.team || "TEN"]?.color || "#ffffff" }}>
             <div className="clock-team">
               {onClock && <TeamLogo team={onClock.team} size={40} />}
               <div>
                 <div className="kicker">Pick {onClock?.overall} · Round {onClock?.round}</div>
                 <b>{TEAM_BY_ID[onClock?.team || ""]?.name || "Complete"}</b>
-                <div className="muted">{onClock && onClock.originalTeam !== onClock.team ? `Originally ${onClock.originalTeam}` : "Own pick"}{mine && clock ? ` · ${seconds}s` : ""}</div>
+                <div className="muted">{onClock && onClock.originalTeam !== onClock.team ? `Originally ${onClock.originalTeam}` : "Own pick"}</div>
               </div>
             </div>
-            <div className="row">
-              <button className="ghost" onClick={() => setPaused((v) => !v)}>{paused ? "Resume" : "Pause"}</button>
+            <div className="clock-actions">
+              <button className="pause-btn" onClick={() => setPaused((v) => !v)}>{paused ? "Resume" : "Pause"}</button>
               <button className="ghost" onClick={() => { setTradeOpen(true); window.setTimeout(() => tradeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 0); }}>Trade desk</button>
-              <button className="ghost" onClick={undo}>Undo my pick</button>
+              <button className="ghost" onClick={undo}>Undo</button>
+            </div>
+            <div className="timer" aria-live="polite">
+              {mine ? (
+                <>
+                  <span className="timer-value">{seconds}</span>
+                  <span className="muted">{paused ? "Paused" : "seconds left on your pick"}</span>
+                </>
+              ) : (
+                <span className="muted">{paused ? "Paused" : "CPU on the clock"}</span>
+              )}
             </div>
             {onClock && (
               <div className="need-list clock-needs">
-                {(needRows.find((row) => row.team === onClock.team)?.ranked || needRows.find((row) => row.team === onClock.team)?.top.map((pos) => ({ pos })) || []).slice(0, 4).map((row) => (
+                {(needRows.find((row) => row.team === onClock.team)?.ranked || []).slice(0, 4).map((row) => (
                   <span key={row.pos}><b style={{ color: posColor(row.pos) }}>{row.pos}</b> {needLabel(needsFor(onClock.team)[row.pos] || 0)}</span>
                 ))}
               </div>
@@ -731,53 +887,77 @@ export function App() {
                   </select>
                 </span>
               </label>
-              <div className="trade-grid">
-                <div className="trade-list">
-                  <h3 className="trade-side"><TeamLogo team={onClock && controlled.includes(onClock.team) ? onClock.team : primary} size={24} /> You send</h3>
-                  {myAssets.map((pick) => (
-                    <label className="check" key={pickKey(pick)}>
-                      <input type="checkbox" checked={offerMine.includes(pickKey(pick))} onChange={() => toggle(offerMine, pickKey(pick), setOfferMine)} />
-                      {pick.year} R{pick.round} #{pick.year === 2027 ? pick.overall : "future"} ({chartValue(model.charts, chart, pick)})
-                    </label>
-                  ))}
-                </div>
-                <div className="trade-list">
-                  <h3 className="trade-side"><TeamLogo team={partner} size={24} /> You receive</h3>
-                  {theirAssets.map((pick) => (
-                    <label className="check" key={pickKey(pick)}>
-                      <input type="checkbox" checked={offerTheirs.includes(pickKey(pick))} onChange={() => toggle(offerTheirs, pickKey(pick), setOfferTheirs)} />
-                      {pick.year} R{pick.round} #{pick.year === 2027 ? pick.overall : "future"} ({chartValue(model.charts, chart, pick)})
-                    </label>
-                  ))}
-                </div>
+              <div className="trade-tabs">
+                <button className="chip" aria-pressed={tradeTab === "send"} onClick={() => setTradeTab("send")}>You send</button>
+                <button className="chip" aria-pressed={tradeTab === "receive"} onClick={() => setTradeTab("receive")}>You receive</button>
               </div>
-              <p>Your side {packageValue(model.charts, chart, myAssets.filter((p) => offerMine.includes(pickKey(p))))}. Their side {packageValue(model.charts, chart, theirAssets.filter((p) => offerTheirs.includes(pickKey(p))))}.</p>
-              {tradeNote && <p className="banner">{tradeNote}</p>}
+              <div className={`trade-grid ${tradeTab === "send" ? "mobile-send" : "mobile-receive"}`}>
+                {renderTradeSide("You send", onClock && controlled.includes(onClock.team) ? onClock.team : primary, myAssets, offerMine, setOfferMine, "send")}
+                {renderTradeSide("You receive", partner, theirAssets, offerTheirs, setOfferTheirs, "receive")}
+              </div>
+              <div className="trade-totals">
+                <p><span>You send</span><b>{sentValue} pts</b></p>
+                <p><span>You receive</span><b>{receivedValue} pts</b></p>
+                <p><span>Difference</span><b>{balance.delta > 0 ? "+" : ""}{balance.delta} pts</b></p>
+              </div>
+              <div className="value-bar">
+                <div className="value-track" aria-hidden="true">
+                  <span className="value-fair" />
+                  <span className="value-marker" style={{ left: `${balance.marker}%` }} />
+                </div>
+                <p className="value-label">{balance.label}</p>
+                <p className="sr-only" aria-live="polite">{balance.label}. You send {sentValue} points. You receive {receivedValue} points.</p>
+              </div>
+              {tradeError && <p className="banner" role="alert">{tradeError}</p>}
+              {tradeNote && <p className="trade-note">{tradeNote}</p>}
               <button className="primary" onClick={proposeTrade}>Send offer</button>
             </section>
           )}
-          <div className="filters">
-            {FILTERS.map((item) => (
-              <button key={item} className="chip" aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>
-            ))}
+          <div className="filters-wrap">
+            <div className="filters">
+              {FILTERS.map((item) => (
+                <button key={item} className="chip" aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>
+              ))}
+            </div>
           </div>
           <div className="grid-2">
             <div className="panel">
-              <div className="row" style={{ justifyContent: "space-between" }}>
-                <h2>Available</h2>
-                {mine && selected && <button className="primary" onClick={() => onClock && recordPick(onClock, selected, false)}>Select {selected.name}</button>}
-              </div>
+              <h2>Available</h2>
+              <div className="list-head"><span>Rank</span><span>Player</span><span>Position / school</span><span></span></div>
               <div className="list">
-                {shown.slice(0, 80).map((player) => (
-                  <button key={player.id} className="player" aria-pressed={player.id === selected?.id} onClick={() => setSelectedId(player.id)}>
-                    <b>{player.aggregatedRank ?? "·"}</b>
-                    <span>{player.name}<br /><span className="muted">{player.position} · {player.college}</span></span>
-                    <span className="muted">{player.productionGrade || "Pending"}</span>
-                  </button>
-                ))}
+                {shown.slice(0, 80).map((player) => {
+                  const active = hoverId === player.id || selectedId === player.id;
+                  return (
+                    <div
+                      key={player.id}
+                      className="player"
+                      role="button"
+                      tabIndex={0}
+                      aria-selected={player.id === selected?.id}
+                      onMouseEnter={() => setHoverId(player.id)}
+                      onMouseLeave={() => setHoverId((current) => current === player.id ? "" : current)}
+                      onFocus={() => { setSelectedId(player.id); setHoverId(player.id); }}
+                      onClick={() => openPlayer(player.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          openPlayer(player.id);
+                        }
+                      }}
+                    >
+                      <b>{player.aggregatedRank ?? "·"}</b>
+                      <span className="player-copy"><span className="player-name">{player.name}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
+                      <span className="muted pos-school">{player.position} · {player.college}</span>
+                      {mine && active ? (
+                        <button className="primary draft-inline" onClick={(event) => { event.stopPropagation(); draftPlayer(player); }}>Draft</button>
+                      ) : <span />}
+                    </div>
+                  );
+                })}
               </div>
             </div>
-            <div className="stack">
+            <div className="stack board-card">
+              {selected && !isPhoneSafe() && <ProspectSheet player={selected} />}
               {onClock && (
                 <div className="panel">
                   <p className="kicker">Roster gaps</p>
@@ -789,7 +969,6 @@ export function App() {
                   <p className="muted">{needsSource}</p>
                 </div>
               )}
-              {selected && <ProspectSheet player={selected} />}
             </div>
           </div>
         </section>
@@ -797,88 +976,105 @@ export function App() {
 
       {(screen === "report" || (screen === "room" && done)) && (
         <section className="stack">
-          <div className="panel report-hero" style={{ ["--team-accent" as string]: TEAM_BY_ID[primary]?.color || "#d50a0a" }}>
+          <div className="panel report-hero">
             <div>
-              <p className="kicker report-team"><TeamLogo team={primary} size={28} /> {TEAM_BY_ID[primary]?.name}</p>
+              <p className="kicker report-team"><TeamLogo team={primary} size={36} /> {TEAM_BY_ID[primary]?.name}</p>
               <h1>Class report</h1>
               <p className="muted">Pick grades weigh board value, roster fit, position value, and historical starter rates. Trades use the selected chart.</p>
             </div>
-            <div className="big-grade">{made.length ? primaryGrade.letter : ""}</div>
+            <div>
+              <div className="big-grade">{made.length ? primaryGrade.letter : ""}</div>
+              {made.length > 0 && <div className="hero-score">{primaryGrade.score}</div>}
+            </div>
           </div>
           {made.length === 0 && <p className="muted">Finish a draft to see pick grades, trade grades, and the team draft grade.</p>}
           {made.length > 0 && (
             <>
               <div className="row">
-                <button className="primary" onClick={downloadImage} disabled={busy}>Download image</button>
+                <button className="primary" onClick={() => downloadImage("feed")} disabled={busy}>Download image</button>
+                <button className="ghost" onClick={() => downloadImage("story")} disabled={busy}>Download story image</button>
                 <button className="ghost" onClick={shareToX}>Share to X</button>
                 <button className="ghost" onClick={resetToSetup}>Start another draft</button>
               </div>
-              <div className="panel stack">
-                <h2>Overall team draft grade</h2>
-                {reportTeams.map((team) => {
-                  const grade = teamGrade(made, trades, team);
-                  return (
-                    <p className="recap-grade" key={team}>
-                      <span className="team-line"><TeamLogo team={team} size={24} /><b>{TEAM_BY_ID[team]?.name || team}</b> <span className="muted">{grade.score}</span></span>
-                      <span className="grade">{grade.letter}</span>
-                    </p>
-                  );
-                })}
-              </div>
+              {!oneClub && (
+                <div className="panel stack">
+                  <h2>Overall team draft grade</h2>
+                  {reportTeams.map((team) => {
+                    const grade = teamGrade(made, trades, team);
+                    return (
+                      <p className="recap-grade" key={team}>
+                        <span className="team-line"><TeamLogo team={team} size={24} /><b>{TEAM_BY_ID[team]?.name || team}</b> <span className="muted">{grade.score}</span></span>
+                        <span className="grade">{grade.letter}</span>
+                      </p>
+                    );
+                  })}
+                </div>
+              )}
               <div className="panel log">
                 <h2>Your picks</h2>
                 {myPicks.map((pick) => (
-                  <div className="pick-row" key={`mine-${pick.slot.year}-${pick.slot.overall}`} style={{ ["--team-accent" as string]: TEAM_BY_ID[pick.slot.team]?.color || "transparent" }}>
-                    <TeamLogo team={pick.slot.team} size={24} />
+                  <div className={oneClub ? "pick-row" : "pick-row with-team"} key={`mine-${pick.slot.year}-${pick.slot.overall}`}>
+                    {!oneClub && <TeamLogo team={pick.slot.team} size={24} />}
                     <b>{pick.slot.overall}</b>
-                    <span>{pick.slot.team}</span>
+                    {!oneClub && <span>{pick.slot.team}</span>}
                     <span><span className="pos-chip" style={{ background: posColor(pick.player.posGroup), color: chipInk(posColor(pick.player.posGroup)) }}>{pick.player.position}</span> {pick.player.name}</span>
                     <span className="grade">{pick.letter}</span>
-                    <span className="muted pick-note">{pick.note}</span>
+                    <span className="muted pick-note">{shortPickNote(pick)}</span>
                   </div>
                 ))}
               </div>
-              <div className="panel stack">
-                <h2>Trade grades</h2>
-                {myTrades.length === 0 && <p className="muted">No completed trades for your clubs.</p>}
-                {myTrades.map((trade, index) => (
-                  <p className="team-line" key={index}><TeamLogo team={trade.from === primary ? trade.to : trade.from} size={22} />{formatTradeLine(trade, reportTeams.includes(trade.from) ? trade.from : trade.to)}</p>
-                ))}
-              </div>
-              <div className="grid-2">
-                <div className="panel">
-                  <h2>League grades</h2>
-                  <div className="league-grades">
-                    {TEAMS.filter((team) => made.some((pick) => pick.slot.team === team.id)).map((team) => {
-                      const grade = teamGrade(made, trades, team.id);
-                      return <p className="team-line" key={team.id}><TeamLogo team={team.id} size={22} /><b>{team.abbr}</b> {grade.letter} <span className="muted">{grade.score}</span></p>;
-                    })}
-                  </div>
+              {myTrades.length > 0 && (
+                <div className="panel stack">
+                  <h2>Trade grades</h2>
+                  {myTrades.map((trade, index) => (
+                    <p className="team-line" key={index}><TeamLogo team={trade.from === primary ? trade.to : trade.from} size={22} />{formatTradeLine(trade, reportTeams.includes(trade.from) ? trade.from : trade.to)}</p>
+                  ))}
                 </div>
-                <div className="panel">
-                  <h2>All trades</h2>
-                  {doneTrades.length === 0 && <p className="muted">No completed trades.</p>}
+              )}
+              <div className="panel">
+                <h2>League grades</h2>
+                <div className="league-grades">
+                  {TEAMS.filter((team) => made.some((pick) => pick.slot.team === team.id)).map((team) => {
+                    const grade = teamGrade(made, trades, team.id);
+                    return <p className="team-line" key={team.id}><TeamLogo team={team.id} size={22} /><b>{team.abbr}</b> {grade.letter} <span className="muted">{grade.score}</span></p>;
+                  })}
+                </div>
+              </div>
+              {doneTrades.length > 0 && (
+                <details className="panel fold">
+                  <summary>All trades</summary>
                   {doneTrades.map((trade, index) => (
                     <p className="team-line" key={index}><TeamLogo team={trade.from} size={22} />{formatTradeLine(trade, trade.from)}</p>
                   ))}
-                </div>
-              </div>
-              <div className="panel log">
-                <h2>Every pick</h2>
+                </details>
+              )}
+              <details className="panel fold log">
+                <summary>Every pick</summary>
                 {made.map((pick) => (
-                  <div className="pick-row" key={`${pick.slot.year}-${pick.slot.overall}`} style={{ ["--team-accent" as string]: TEAM_BY_ID[pick.slot.team]?.color || "transparent" }}>
+                  <div className="pick-row with-team" key={`${pick.slot.year}-${pick.slot.overall}`}>
                     <TeamLogo team={pick.slot.team} size={24} />
                     <b>{pick.slot.overall}</b>
                     <span>{pick.slot.team}</span>
                     <span><span className="pos-chip" style={{ background: posColor(pick.player.posGroup), color: chipInk(posColor(pick.player.posGroup)) }}>{pick.player.position}</span> {pick.player.name}</span>
                     <span className="grade">{pick.letter}</span>
-                    <span className="muted pick-note">{pick.note}</span>
+                    <span className="muted pick-note">{shortPickNote(pick)}</span>
                   </div>
                 ))}
-              </div>
+              </details>
             </>
           )}
         </section>
+      )}
+
+      {sheetOpen && sheetPlayer && (
+        <div className="sheet-back" role="presentation" onClick={() => setSheetOpen(false)}>
+          <div className="sheet" role="dialog" aria-label={sheetPlayer.name} onClick={(event) => event.stopPropagation()}>
+            <ProspectSheet player={sheetPlayer} onClose={() => setSheetOpen(false)} />
+            {started && !done && mine && available.some((player) => player.id === sheetPlayer.id) && (
+              <button className="primary sheet-draft" onClick={() => draftPlayer(sheetPlayer)}>Draft {sheetPlayer.name}</button>
+            )}
+          </div>
+        </div>
       )}
 
       <footer className="site-foot">
@@ -898,4 +1094,8 @@ export function App() {
       )}
     </main>
   );
+}
+
+function isPhoneSafe() {
+  return typeof window !== "undefined" && window.matchMedia("(max-width: 800px)").matches;
 }
