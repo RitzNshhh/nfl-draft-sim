@@ -1,4 +1,5 @@
 export const PUBLIC_SITE_URL = "https://ritznshhh.github.io/nfl-draft-sim/";
+export const SHARE_BASE = "https://nfl-draft-sim-share.ritznshhh.workers.dev";
 
 export function publicSiteUrl() {
   const configured = PUBLIC_SITE_URL.trim();

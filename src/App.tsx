@@ -13,7 +13,8 @@ import {
   type MadePick,
   type MadeTrade,
 } from "./engine";
-import { publicSiteUrl } from "./config";
+import { publicSiteUrl, SHARE_BASE } from "./config";
+import { decodeShare, encodeShare, type SharedDraft } from "./lib/shareCode";
 import { TEAMS, TEAM_BY_ID } from "./lib/teams";
 import { formatHeight } from "./lib/names";
 import { chipInk, needLabel, posColor } from "./lib/positions";
@@ -187,6 +188,9 @@ export function App() {
   const [tradeNote, setTradeNote] = useState("");
   const [tradeError, setTradeError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [shared, setShared] = useState<SharedDraft | null>(null);
+  const [shareError, setShareError] = useState(false);
+  const [toast, setToast] = useState("");
   const [sheetOpen, setSheetOpen] = useState(false);
   const tradeRef = useRef<HTMLElement>(null);
   const pickClock = clock > 0 ? clock : PACE_CLOCK[pace];
@@ -210,6 +214,20 @@ export function App() {
       })
       .catch(() => setError("Draft files did not load. Refresh the page after the data files are in place."));
   }, []);
+
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("d");
+    if (!code) return;
+    const draft = decodeShare(code);
+    if (draft) setShared(draft);
+    else setShareError(true);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(""), 4200);
+    return () => window.clearTimeout(id);
+  }, [toast]);
 
   const needsFor = (team: string) => {
     const base = needRows.find((row) => row.team === team)?.needs || model?.needs.find((row) => row.team === team)?.needs || {};
@@ -248,6 +266,38 @@ export function App() {
     setTradeOpen(false);
     setFollowOpen(false);
     setSheetOpen(false);
+    setShared(null);
+    setShareError(false);
+    if (new URLSearchParams(window.location.search).has("d")) {
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }
+
+  function currentShareCode() {
+    return encodeShare({
+      teams: reportTeams,
+      rounds,
+      letter: primaryGrade.letter,
+      score: primaryGrade.score,
+      picks: myPicks.map((pick) => ({
+        overall: pick.slot.overall,
+        team: pick.slot.team,
+        playerId: pick.player.id,
+        name: pick.player.name,
+        position: pick.player.position,
+        grade: pick.letter,
+      })),
+      trades: myTrades.map((trade) => formatTradeLine(trade, primary)),
+    });
+  }
+
+  function shareLink() {
+    return `${SHARE_BASE}/d/${currentShareCode()}`;
+  }
+
+  function shareText() {
+    const club = TEAM_BY_ID[primary]?.short || primary;
+    return `My ${club} 2027 mock draft: ${primaryGrade.letter} (${primaryGrade.score}) 🏈 Run yours: ${shareLink()}`;
   }
 
   function unlockDrafting() {
@@ -457,7 +507,6 @@ export function App() {
   const primary = reportTeams[0] || "TEN";
   const primaryGrade = teamGrade(made, trades, primary);
   const myPicks = made.filter((pick) => reportTeams.includes(pick.slot.team));
-  const topPicks = [...myPicks].sort((a, b) => b.score - a.score).slice(0, 3);
   const myTrades = trades.filter((trade) => trade.accepted && (reportTeams.includes(trade.from) || reportTeams.includes(trade.to)));
   const doneTrades = trades.filter((trade) => trade.accepted);
   const cardUrl = publicSiteUrl();
@@ -639,8 +688,8 @@ export function App() {
   }
 
   async function shareToX() {
-    const pageUrl = cardUrl;
-    const text = `${TEAM_BY_ID[primary]?.name || primary} class grade ${primaryGrade.letter} (${primaryGrade.score}). Top picks: ${topPicks.map((pick) => `${pick.player.name} (${pick.letter})`).join(", ") || "none yet"}. Built by @RitzNshhh ${pageUrl}`;
+    const text = shareText();
+    const link = shareLink();
     const blob = await renderRecap("feed");
     const file = blob ? new File([blob], "nfl-draft-sim.png", { type: "image/png" }) : null;
     const mobile = window.matchMedia("(max-width: 800px), (pointer: coarse)").matches;
@@ -652,7 +701,26 @@ export function App() {
         if (err instanceof DOMException && err.name === "AbortError") return;
       }
     }
-    const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`;
+    const copiedToast = "Recap image copied. Paste it into your post with Ctrl+V (Cmd+V on Mac).";
+    let copied = false;
+    if (blob && navigator.clipboard && typeof ClipboardItem !== "undefined") {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+    if (!copied && blob) {
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = "nfl-draft-sim.png";
+      anchor.click();
+      URL.revokeObjectURL(url);
+    }
+    setToast(copiedToast);
+    const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`;
     window.open(intent, "_blank", "noopener,noreferrer");
   }
 
@@ -706,7 +774,46 @@ export function App() {
         </nav>
       </header>
 
-      {screen === "board" && (
+      {(shared || shareError) && (
+        <section className="stack">
+          <div className="panel report-hero">
+            <div>
+              <p className="kicker">Shared draft</p>
+              <h1>{shared ? `${TEAM_BY_ID[shared.teams[0]]?.name || shared.teams[0]}` : "Shared draft"}</h1>
+              <p className="muted">{shared ? (shared.rounds === 1 ? "1 Round" : `${shared.rounds} Rounds`) : "That shared draft link could not be read."}</p>
+            </div>
+            {shared && (
+              <div>
+                <div className="big-grade">{shared.letter}</div>
+                <div className="hero-score">{shared.score}</div>
+              </div>
+            )}
+          </div>
+          {shared && (
+            <div className="panel log">
+              <h2>Picks</h2>
+              {shared.picks.map((pick) => (
+                <div className="pick-row" key={`${pick.team}-${pick.overall}`}>
+                  <b>{pick.overall}</b>
+                  <span><span className="pos-chip" style={{ background: posColor(pick.position), color: chipInk(posColor(pick.position)) }}>{pick.position}</span> {pick.name}</span>
+                  <span className="grade">{pick.grade}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {shared && shared.trades.length > 0 && (
+            <div className="panel stack">
+              <h2>Trades</h2>
+              {shared.trades.map((trade) => <p key={trade}>{trade}</p>)}
+            </div>
+          )}
+          <div className="row">
+            <button className="primary" onClick={resetToSetup}>Run your own draft</button>
+          </div>
+        </section>
+      )}
+
+      {!shared && !shareError && screen === "board" && (
         <section className="stack">
           <div className="panel">
             <p className="kicker">Aggregated rank</p>
@@ -738,7 +845,7 @@ export function App() {
         </section>
       )}
 
-      {screen === "order" && (
+      {!shared && !shareError && screen === "order" && (
         <section className="stack">
           <div className="panel">
             <p>{order.source}</p>
@@ -758,7 +865,7 @@ export function App() {
         </section>
       )}
 
-      {setup && (
+      {!shared && !shareError && setup && (
         <section className="stack">
           <div className="panel stack">
             <p className="kicker">Your clubs</p>
@@ -840,7 +947,7 @@ export function App() {
         </section>
       )}
 
-      {screen === "room" && started && !done && (
+      {!shared && !shareError && screen === "room" && started && !done && (
         <section className="stack">
           <div className="ticker" aria-label="Players drafted so far">
             {ticker.length === 0 && <span className="ticker-empty">No picks yet.</span>}
@@ -986,7 +1093,7 @@ export function App() {
         </section>
       )}
 
-      {(screen === "report" || (screen === "room" && done)) && (
+      {!shared && !shareError && (screen === "report" || (screen === "room" && done)) && (
         <section className="stack">
           <div className="panel report-hero">
             <div>
@@ -1093,6 +1200,7 @@ export function App() {
       <footer className="site-foot">
         <a className="built-by" href={PROFILE_URL} target="_blank" rel="noreferrer">Built by @RitzNshhh</a>
       </footer>
+      {toast && <div className="toast" role="status">{toast}</div>}
       {followOpen && (
         <div className="modal-back" role="presentation">
           <div className="modal" role="dialog" aria-labelledby="follow-title">

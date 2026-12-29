@@ -4,3 +4,8 @@ public/data
 .DS_Store
 *.log
 data/generated/model.json
+worker/dist
+worker/src/font-data.ts
+worker/src/resvg.wasm
+.wrangler
+worker/.wrangler
