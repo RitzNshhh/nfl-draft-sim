@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T22:54:28.434Z",
+  "updatedAt": "2026-12-31T18:51:19.447Z",
   "boardPlayers": 308,
   "aggregatedPlayers": 154,
   "orderPicks": 257,
@@ -17,7 +17,7 @@
       "label": "Tankathon big board",
       "ok": true,
       "live": true,
-      "count": 710,
+      "count": 709,
       "note": null
     },
     {
