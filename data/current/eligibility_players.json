@@ -405,12 +405,13 @@
    "position": "QB",
    "collegeClass": "RS Junior",
    "hsClass": null,
-   "status": "undeclared",
+   "status": "declared",
    "boardRanked": true,
    "decision": "keep_undeclared",
    "evidence": "PFN/ESPN class: RS Junior",
    "mustDeclare": true,
-   "keep": true
+   "keep": true,
+   "statusSource": "declarations tracker 2027-01-02"
   },
   {
    "id": "tae johnson|notre dame",

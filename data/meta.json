@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T09:40:57.200Z",
+  "updatedAt": "2027-01-02T17:26:32.764Z",
   "boardPlayers": 340,
   "aggregatedPlayers": 134,
   "orderPicks": 257,
@@ -45,6 +45,6 @@
       "note": "The public board could not be read on this refresh."
     }
   ],
-  "eligibilityUpdatedAt": "2027-01-02T09:41:36.407Z",
+  "eligibilityUpdatedAt": "2027-01-02T17:26:35.852Z",
   "eligibilityNote": "The board keeps players who are eligible for the 2027 draft: seniors and players out of eligibility, and underclassmen who have declared. Players who announced a return to school are removed, and players who are not yet three years out of high school are removed. Eligible underclassmen who have not announced stay only while at least one public big board ranks them, tagged Undeclared, and drop off after the January 28 championship deadline if they have not declared."
 }
