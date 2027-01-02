@@ -182,7 +182,6 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
           ))}
         </div>
       )}
-      {player.projectionLine && <p className="projection-line">{player.projectionLine}</p>}
       {player.athleticismLine && <p className="athleticism-line">{player.athleticismLine}</p>}
       {(player.archetype || player.floorComp || player.ceilingComp) && (
         <dl className="glance">
