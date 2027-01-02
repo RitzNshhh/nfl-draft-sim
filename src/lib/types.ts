@@ -20,7 +20,7 @@ export type BoardPlayer = {
   cone: number | null;
   shuttle: number | null;
   bench: number | null;
-  ras: number | null;
+  athleticScore: number | null;
   productionScore: number | null;
   productionGrade: string | null;
   athleticismScore: number | null;
@@ -36,6 +36,16 @@ export type BoardPlayer = {
   projectionLine?: string | null;
   athleticismLine?: string | null;
   ceilingComp?: string | null;
+  durability?: { level: "healthy" | "caution" | "warning"; label?: string; why: string } | null;
+  tips?: {
+    rank?: string | null;
+    production?: string | null;
+    athleticism?: string | null;
+    archetype?: string | null;
+    ceiling?: string | null;
+    floor?: string | null;
+    durability?: string | null;
+  };
   bio?: string;
   accolades?: string[];
   schools?: string[];

@@ -302,7 +302,7 @@ for (const d of all("SELECT * FROM draft_picks WHERE season BETWEEN 1999 AND 202
   if (f) coverage[group].college++;
   history.push({
     name: d.player_name, year: d.season, college: d.college, pos: group, pick: d.pick, round: d.round,
-    ht: ht ?? null, wt: wt ?? null, forty: c ? c.forty : null, ras: c ? r2(c.ras_composite) : null,
+    ht: ht ?? null, wt: wt ?? null, forty: c ? c.forty : null, athleticScore: c ? r2(c.athletic_score) : null,
     ...(c ? { test: Object.fromEntries(Object.entries({ ten: c.ten_split, cone: c.cone, shuttle: c.shuttle, vertical: c.vertical, broad: c.broad_jump, bench: c.bench, speed: r2(c.speed_score) }).filter(([, v]) => v != null)) } : {}),
     wav: d.w_av ?? 0, pb: d.probowls ?? 0, ap: d.allpro ?? 0, starts: d.seasons_started ?? 0, seasons,
     hof: d.hof ?? 0,

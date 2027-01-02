@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { archetypeFor, createComparer, ratingGroup, testForProspect } from "./comparisons.mjs";
+import { athGroup, athleticScore, athleticTip, archetypeTip, productionTip, rankTip, durabilityTip } from "./profile-tips.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = join(root, "data");
@@ -255,7 +256,7 @@ function similarity(player, comp) {
   const compBmi = bmi(comp.height, comp.weight);
   if (playerBmi != null && compBmi != null) score += Math.abs(playerBmi - compBmi) * 1.8;
   if (player.forty != null && comp.forty != null) score += Math.abs(player.forty - comp.forty) * 8;
-  if (player.ras != null && comp.ras != null) score += Math.abs(player.ras - comp.ras) * 2.2;
+  if (player.athleticScore != null && comp.athleticScore != null) score += Math.abs(player.athleticScore - comp.athleticScore) * 2.2;
   if (player.productionScore != null) score += Math.abs(player.productionScore - expectedProduction(comp.pick || 180)) * 0.22;
   if (player.conference && POWER.has(player.conference) && (comp.pick || 180) > 120) score += 3;
   return score;
@@ -426,10 +427,10 @@ for (const player of board.players) {
     }
   }
   if (extra?.production_grade && !next.productionGrade) next.productionGrade = extra.production_grade;
-  if (next.ras == null && num(extra?.athletic_composite) != null) next.ras = num(extra.athletic_composite);
-  if (next.ras != null && next.athleticismScore == null) {
-    next.athleticismScore = next.ras;
-    next.athleticismGrade = letter(Math.min(99, next.ras * 10));
+  if (next.athleticScore == null && num(extra?.athletic_composite) != null) next.athleticScore = num(extra.athletic_composite);
+  if (next.athleticScore != null && next.athleticismScore == null) {
+    next.athleticismScore = next.athleticScore;
+    next.athleticismGrade = letter(Math.min(99, next.athleticScore * 10));
   }
   const collegeEntry = prospectCollege[next.id] || null;
   const measured = prospectSizes[next.id] || {};
@@ -474,68 +475,42 @@ try {
 } catch {
   nflProj = {};
 }
-// Athleticism: predicted from pre-draft size and college production until real combine/pro day testing exists.
-// Auto-swap hook: once a prospect has real testing (forty, vertical, broad jump, cone, shuttle, bench) on the board,
-// the score is recomputed from those results with the same position drill percentiles used for historical draftees.
+// Athleticism: our own athletic score from real combine or pro day testing only (see scripts/profile-tips.mjs).
+// When the daily refresh brings in a prospect's drills, the score appears automatically. Untested prospects show
+// "Not tested yet" and predicted athleticism is not used anywhere.
 let athRef = null;
 try {
   athRef = JSON.parse(readFileSync(join(dataDir, "current", "athleticism_reference.json"), "utf8"));
 } catch {
   athRef = null;
 }
-function athGroup(group) {
-  if (group === "S/CB") return "CB";
-  if (group === "LB/EDGE") return "EDGE";
-  if (group === "OT/IOL") return "IOL";
-  return group;
-}
-function drillPercentile(group, drill, value) {
-  const arr = athRef?.ref?.[group]?.[drill];
-  if (!arr || value == null || !(value > 0)) return null;
-  let lo = 0;
-  let hi = arr.length;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if (arr[mid] < value) lo = mid + 1;
-    else hi = mid;
-  }
-  let pct = (lo / arr.length) * 100;
-  if (athRef.drills[drill] < 0) pct = 100 - pct;
-  return Math.max(0, Math.min(100, pct));
-}
 function testedAthleticism(player) {
-  if (!athRef) return null;
-  const group = athGroup(player.posGroup);
-  const drills = {
-    forty: player.forty,
-    vertical: player.vertical,
-    broad_jump: player.broadJump,
-    cone: player.cone,
-    shuttle: player.shuttle,
-    bench: player.bench,
-  };
-  if (player.forty > 0 && player.weightLbs > 0) drills.speed_score = (player.weightLbs * 200) / player.forty ** 4;
-  const pcts = [];
-  for (const [drill, value] of Object.entries(drills)) {
-    const pct = drillPercentile(group, drill, value == null ? null : Number(value));
-    if (pct != null) pcts.push(pct);
-  }
-  if (pcts.length < (athRef.min_drills || 3)) return null;
-  return Math.round((pcts.reduce((a, b) => a + b, 0) / pcts.length / 10) * 100) / 100;
+  // Real combine or pro day testing only. Nothing is predicted; untested prospects have no score.
+  return athleticScore(athRef, player.posGroup, {
+    forty: player.forty, vertical: player.vertical, broad_jump: player.broadJump,
+    cone: player.cone, shuttle: player.shuttle, bench: player.bench, wt: player.weightLbs,
+  });
 }
 for (const player of kept) {
   const row = nflProj[player.id];
   player.floorComp = row?.floor || null;
   player.ceilingComp = row?.ceiling || null;
-  player.projectionLine = row?.line || null;
+  player.projectionLine = null;
   const tested = testedAthleticism(player);
-  if (tested != null) {
-    player.athleticismLine = `Athleticism: ${tested.toFixed(1)}/10`;
-  } else if (row?.athleticism != null) {
-    player.athleticismLine = `Predicted athleticism: ${Number(row.athleticism).toFixed(1)}/10`;
-  } else {
-    player.athleticismLine = null;
-  }
+  // The older athletic score composite is retired; only our own athletic score is shown.
+  player.athleticScore = null;
+  player.athleticismScore = tested ? tested.score : null;
+  player.athleticismGrade = null;
+  player.athleticismLine = tested ? "Athletic score " + tested.score.toFixed(1) + " of 10" : "Athletic score: Not tested yet";
+  player.durability = row?.durability || null;
+  player.tips = {
+    ceiling: row?.ceilingTip || null,
+    floor: row?.floorTip || null,
+    athleticism: athleticTip(tested),
+    archetype: archetypeTip(player.archetype, player.posGroup),
+    production: productionTip(player),
+    durability: durabilityTip(player.durability),
+  };
   delete player.floorCompYear;
   delete player.ceilingCompYear;
 }
@@ -562,7 +537,7 @@ if (trend) {
     const g = athGroup(player.posGroup);
     const row = nflProj[player.id];
     const tested = testedAthleticism(player);
-    const ath = tested ?? row?.athleticism ?? null;
+    const ath = tested ? tested.score : null;   // predicted athleticism no longer moves anyone
     const values = {
       cons,
       log_cons: Math.log(cons),
@@ -592,6 +567,7 @@ if (trend) {
   });
 }
 for (const player of kept) {
+  if (player.tips) player.tips.rank = rankTip(player);
   delete player.features;
   delete player.compRank;
   delete player.compGroup;

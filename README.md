@@ -40,11 +40,11 @@ Weekly snapshots from the club database belong in `data/snapshots/<date>/` and s
 | File | Purpose |
 | --- | --- |
 | `draft_picks_history.csv` | Draft picks from 1966 onward, with outcomes and chart values |
-| `combine_pro_day.csv` | Combine and Pro Day testing, Speed Score, and RAS-style percentiles |
+| `combine_pro_day.csv` | Combine and Pro Day testing, Speed Score, and athletic score percentiles |
 | `prospect_candidates_2027.csv` | 2027 prospect candidates and college production |
 | `team_seasons_recent.csv` | Recent team seasons |
 | `franchises.csv` | Franchise ids and names |
-| `prospect_measurables.csv` | Optional. Age, height, weight, drills, and RAS-style composite |
+| `prospect_measurables.csv` | Optional. Age, height, weight, drills, and athletic score composite |
 | `player_family.csv` | Optional. Pro-athlete relatives, keyed by player name and college, plus `master_player_id` when present |
 | `prospect_pedigree.csv` | Optional. `pedigree_score` and a short family summary, same keys |
 | `prospect_context.csv` | Optional. College teammates drafted, by round, second contracts, and average teammate NFL experience |

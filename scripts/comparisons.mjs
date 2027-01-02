@@ -91,7 +91,7 @@ export function archetypeFor(group, entry, height, weight, test = {}) {
 
   if (group === "OT" || group === "IOL" || group === "OL" || group === "OT/IOL") {
     const tackle = group === "OT" || (group === "OL" && ge(h, 77));
-    const agile = le(cone, tackle ? 7.65 : 7.6) || le(forty, tackle ? 5.0 : 5.05) || ge(test.ras, 8.7);
+    const agile = le(cone, tackle ? 7.65 : 7.6) || le(forty, tackle ? 5.0 : 5.05) || ge(test.athleticScore, 8.7);
     if (tackle) {
       if (ge(w, 322) || (ge(w, 318) && ge(b, 38))) return "Power tackle";
       if (ge(h, 79)) return "Pass-protection tackle";
@@ -246,10 +246,10 @@ function styleEntry(c) {
 }
 
 function testForHistorical(c) {
-  return { ...(c.test || {}), forty: c.forty, ras: c.ras };
+  return { ...(c.test || {}), forty: c.forty, athleticScore: c.athleticScore };
 }
 export function testForProspect(p) {
-  return { forty: p.forty, ten: p.tenSplit, cone: p.cone, shuttle: p.shuttle, vertical: p.vertical, broad: p.broadJump, bench: p.bench, ras: p.ras };
+  return { forty: p.forty, ten: p.tenSplit, cone: p.cone, shuttle: p.shuttle, vertical: p.vertical, broad: p.broadJump, bench: p.bench, athleticScore: p.athleticScore };
 }
 
 function outcomeScore(c) {
@@ -360,7 +360,7 @@ export function createComparer(history) {
         if (dh > 2 || dw > 20) continue;
       }
 
-      for (const [key, scale, weight] of [["forty", 0.08, 1.2], ["cone", 0.2, 0.6], ["shuttle", 0.15, 0.5], ["ras", 3, 0.6]]) {
+      for (const [key, scale, weight] of [["forty", 0.08, 1.2], ["cone", 0.2, 0.6], ["shuttle", 0.15, 0.5], ["athleticScore", 3, 0.6]]) {
         if (finite(pt[key]) && finite(c.test[key])) score += Math.min(3, Math.abs(pt[key] - c.test[key]) / scale) * weight;
       }
       const pick = c.pick || 220;

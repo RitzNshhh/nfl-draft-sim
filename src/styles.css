@@ -631,3 +631,18 @@ a.follow-btn { display: inline-block; text-align: center; text-decoration: none;
   line-height: 1.35;
   color: #e8eef7;
 }
+
+/* Profile tooltips: hover on desktop, tap on touch. */
+.tip { position: relative; display: inline-flex; max-width: 100%; }
+.tip-trigger { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 24px; cursor: help; border-radius: 6px; color: inherit; font: inherit; }
+.tip-trigger:focus-visible { outline: 2px solid #4b92db; outline-offset: 2px; }
+.tip-icon { flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(197, 206, 216, 0.55); color: var(--muted); font: 600 10px/1 var(--body, inherit); font-style: normal; opacity: 0.8; }
+.tip.is-open .tip-icon, .tip-trigger:hover .tip-icon { opacity: 1; border-color: #c5ced8; color: #fff; }
+.tip-bubble { position: fixed; z-index: 1000; width: max-content; max-width: min(300px, calc(100vw - 32px)); padding: 10px 12px; border-radius: 10px; background: #1c2430; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); color: #e9eef3; font-size: 13px; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; white-space: normal; text-align: left; }
+.stat .tip { margin-bottom: 2px; }
+.stat-unit { font-size: 12px; font-weight: 600; color: var(--muted); }
+.stat b.stat-pending { font-size: 14px; font-weight: 600; color: var(--muted); }
+.dur-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+.dur-healthy { background: rgba(94, 160, 120, 0.18); color: #9fd3b0; border: 1px solid rgba(94, 160, 120, 0.45); }
+.dur-caution { background: rgba(226, 140, 48, 0.16); color: #f2b16b; border: 1px solid rgba(226, 140, 48, 0.5); }
+.dur-warning { background: rgba(200, 60, 60, 0.16); color: #f08a8a; border: 1px solid rgba(200, 60, 60, 0.5); }

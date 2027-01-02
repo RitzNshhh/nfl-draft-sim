@@ -232,20 +232,20 @@ for (const pos of positions) {
   }
 }
 
-const rasBuckets = [
+const athleticScoreBuckets = [
   [0, 4],
   [4, 6],
   [6, 8],
   [8, 10.01],
 ];
-const hitByRas = [];
-for (const [lo, hi] of rasBuckets) {
+const hitByAthleticScore = [];
+for (const [lo, hi] of athleticScoreBuckets) {
   const rows = mature.filter((r) => {
     const c = combineByMaster.get(r.master_player_id);
-    const ras = c ? num(c.ras_composite) : null;
-    return ras != null && ras >= lo && ras < hi;
+    const athleticScore = c ? num(c.athletic_score) : null;
+    return athleticScore != null && athleticScore >= lo && athleticScore < hi;
   });
-  hitByRas.push({ lo, hi, ...rate(rows) });
+  hitByAthleticScore.push({ lo, hi, ...rate(rows) });
 }
 
 const ageBuckets = [
@@ -274,7 +274,7 @@ const comps = mature
       pick: num(r.pick),
       college: r.college,
       age: num(r.age_at_draft),
-      ras: c ? num(c.ras_composite) : null,
+      athleticScore: c ? num(c.athletic_score) : null,
       started: num(r.seasons_started),
       proBowls: num(r.probowls) || 0,
       av: num(r.w_av),
@@ -354,7 +354,7 @@ const prospectIndex = productionRows.map(({ row, group, raw }) => {
     cone: meas ? num(meas.cone) : null,
     shuttle: meas ? num(meas.shuttle) : null,
     bench: meas ? num(meas.bench) : null,
-    ras: meas ? num(meas.ras_composite) : null,
+    athleticScore: meas ? num(meas.athletic_score) : null,
     pedigreeScore: ped ? num(ped.pedigree_score) : null,
     familyCount: (familyByKey.get(row.master_player_id) || familyByKey.get(key) || []).length,
     context: ctx
@@ -367,18 +367,18 @@ const prospectIndex = productionRows.map(({ row, group, raw }) => {
   };
 });
 
-const rasValuesByGroup = new Map();
+const athleticScoreValuesByGroup = new Map();
 for (const p of prospectIndex) {
-  if (p.ras == null) continue;
-  if (!rasValuesByGroup.has(p.posGroup)) rasValuesByGroup.set(p.posGroup, []);
-  rasValuesByGroup.get(p.posGroup).push(p.ras);
+  if (p.athleticScore == null) continue;
+  if (!athleticScoreValuesByGroup.has(p.posGroup)) athleticScoreValuesByGroup.set(p.posGroup, []);
+  athleticScoreValuesByGroup.get(p.posGroup).push(p.athleticScore);
 }
 for (const p of prospectIndex) {
-  if (p.ras == null) {
+  if (p.athleticScore == null) {
     p.athleticismScore = null;
     p.athleticismGrade = null;
   } else {
-    const pct = percentileRank(rasValuesByGroup.get(p.posGroup) || [], p.ras);
+    const pct = percentileRank(athleticScoreValuesByGroup.get(p.posGroup) || [], p.athleticScore);
     p.athleticismScore = pct;
     p.athleticismGrade = letter(pct);
   }
@@ -409,7 +409,7 @@ const model = {
     sample: "Draft classes 2000 through 2019",
     bySlot: hitBySlot,
     byPosSlot: hitByPosSlot,
-    byRas: hitByRas,
+    byAthleticScore: hitByAthleticScore,
     byAge: hitByAge,
   },
   comps,

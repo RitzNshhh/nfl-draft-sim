@@ -283,7 +283,7 @@ function blurb(player) {
   const prod = player.productionGrade
     ? `college production ${player.productionGrade}`
     : "college production pending";
-  const ath = player.ras != null ? `athletic test ${player.ras}` : "testing pending";
+  const ath = player.athleticScore != null ? `athletic test ${player.athleticScore}` : "testing pending";
   return `${player.college} ${player.position}, ${rankBit}, ${prod}, ${ath}.`;
 }
 
@@ -311,7 +311,7 @@ function mergeBoards(sources, prospectsByKey) {
           cone: hit?.cone ?? null,
           shuttle: hit?.shuttle ?? null,
           bench: hit?.bench ?? null,
-          ras: hit?.ras ?? null,
+          athleticScore: hit?.athleticScore ?? null,
           productionScore: hit?.productionScore ?? null,
           productionGrade: hit?.productionGrade ?? null,
           athleticismScore: hit?.athleticismScore ?? null,

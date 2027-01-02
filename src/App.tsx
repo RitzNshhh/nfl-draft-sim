@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   chartValue,
   cpuSelect,
@@ -143,7 +143,81 @@ function compName(value: string): string {
   return value.replace(/, (?:19|20)\d{2}, .*$/, "");
 }
 
+// Hover (desktop) or tap (touch) explanation for one profile element. Plain sentences only.
+function Tip({ text, label, children }: { text?: string | null; label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
+  const id = useId();
+  const wrap = useRef<HTMLSpanElement>(null);
+  const bubble = useRef<HTMLSpanElement>(null);
+  const canHover = typeof window !== "undefined" && window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  useEffect(() => {
+    if (!open) return;
+    const away = (event: Event) => {
+      if (wrap.current && !wrap.current.contains(event.target as Node)) setOpen(false);
+    };
+    const esc = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const hide = () => setOpen(false);
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("resize", hide);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", esc);
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("resize", hide);
+    };
+  }, [open]);
+  useLayoutEffect(() => {
+    if (!open || !bubble.current || !wrap.current) {
+      setPos(null);
+      return;
+    }
+    // Fixed position so scrolling panels never clip it; keep it inside the screen, above the trigger if there is no room below.
+    const anchor = wrap.current.getBoundingClientRect();
+    const box = bubble.current.getBoundingClientRect();
+    const margin = 10;
+    const left = Math.max(margin, Math.min(anchor.left, window.innerWidth - box.width - margin));
+    const below = anchor.bottom + 6;
+    const top = below + box.height > window.innerHeight - margin ? Math.max(margin, anchor.top - box.height - 6) : below;
+    setPos({ top, left });
+  }, [open]);
+  if (!text) return <>{children}</>;
+  return (
+    <span
+      className={"tip" + (open ? " is-open" : "")}
+      ref={wrap}
+      onMouseEnter={canHover ? () => setOpen(true) : undefined}
+      onMouseLeave={canHover ? () => setOpen(false) : undefined}
+    >
+      <button
+        type="button"
+        className="tip-trigger"
+        aria-expanded={open}
+        aria-describedby={open ? id : undefined}
+        aria-label={label + ". More info"}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {children}
+        <span className="tip-icon" aria-hidden="true">i</span>
+      </button>
+      {open && (
+        <span role="tooltip" id={id} ref={bubble} className="tip-bubble" style={pos ? { top: pos.top, left: pos.left } : { top: 0, left: 0, visibility: "hidden" }}>
+          {text}
+        </span>
+      )}
+    </span>
+  );
+}
+
+const DURABILITY_LABEL = { healthy: "Healthy", caution: "Caution", warning: "Injury concern" } as const;
+
 function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () => void }) {
+  const tips = player.tips || {};
+  const athTested = player.athleticismScore != null;
   const drills = [
     ["40", player.forty],
     ["10-yd", player.tenSplit],
@@ -168,12 +242,11 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
         {onClose && <button className="ghost sheet-close" onClick={onClose}>Close</button>}
       </div>
       <div className="stats">
-        {player.aggregatedRank != null && <div className="stat"><span className="muted">Aggregated rank</span><b className="rank-focal">{player.aggregatedRank}</b></div>}
+        {player.aggregatedRank != null && <div className="stat"><Tip text={tips.rank} label="Aggregated rank"><span className="muted">Aggregated rank</span></Tip><b className="rank-focal">{player.aggregatedRank}</b></div>}
         {player.age != null && <div className="stat"><span className="muted">Age</span><b>{player.age}</b></div>}
         {player.heightIn != null && player.weightLbs != null && <div className="stat"><span className="muted">Ht / wt</span><b>{formatHeight(player.heightIn)} · {player.weightLbs} lb</b></div>}
-        {player.productionGrade && <div className="stat"><span className="muted">Production grade</span><b>{player.productionGrade}{player.productionScore != null ? ` ${Math.round(player.productionScore)}` : ""}</b></div>}
-        {player.athleticismGrade && <div className="stat"><span className="muted">Athleticism grade</span><b>{player.athleticismGrade}</b></div>}
-        {player.ras != null && <div className="stat"><span className="muted">Athletic composite</span><b>{player.ras}</b></div>}
+        {player.productionGrade && <div className="stat"><Tip text={tips.production} label="Production grade"><span className="muted">Production grade</span></Tip><b>{player.productionGrade}{player.productionScore != null ? ` ${Math.round(player.productionScore)}` : ""}</b></div>}
+        <div className="stat"><Tip text={tips.athleticism} label="Athletic score"><span className="muted">Athletic score</span></Tip>{athTested ? <b>{player.athleticismScore!.toFixed(1)}<span className="stat-unit"> / 10</span></b> : <b className="stat-pending">Not tested yet</b>}</div>
       </div>
       {knownDrills.length > 0 && (
         <div className="drills">
@@ -182,12 +255,21 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
           ))}
         </div>
       )}
-      {player.athleticismLine && <p className="athleticism-line">{player.athleticismLine}</p>}
-      {(player.archetype || player.floorComp || player.ceilingComp) && (
+      {(player.archetype || player.floorComp || player.ceilingComp || player.durability) && (
         <dl className="glance">
-          {player.archetype && <div><dt>Archetype</dt><dd>{player.archetype}</dd></div>}
-          {player.ceilingComp && <div><dt>Ceiling</dt><dd>{compName(player.ceilingComp)}</dd></div>}
-          {player.floorComp && <div><dt>Floor</dt><dd>{compName(player.floorComp)}</dd></div>}
+          {player.archetype && <div><dt>Archetype</dt><dd><Tip text={tips.archetype} label={"Archetype, " + player.archetype}>{player.archetype}</Tip></dd></div>}
+          {player.ceilingComp && <div><dt>Ceiling</dt><dd><Tip text={tips.ceiling} label={"Ceiling comparison, " + compName(player.ceilingComp)}>{compName(player.ceilingComp)}</Tip></dd></div>}
+          {player.floorComp && <div><dt>Floor</dt><dd><Tip text={tips.floor} label={"Floor comparison, " + compName(player.floorComp)}>{compName(player.floorComp)}</Tip></dd></div>}
+          {player.durability && (
+            <div>
+              <dt>Durability</dt>
+              <dd>
+                <Tip text={tips.durability} label={"Durability, " + (player.durability.label || DURABILITY_LABEL[player.durability.level])}>
+                  <span className={"dur-badge dur-" + player.durability.level}>{player.durability.label || DURABILITY_LABEL[player.durability.level]}</span>
+                </Tip>
+              </dd>
+            </div>
+          )}
         </dl>
       )}
       {(player.bio || player.eligibility || player.conference || player.accolades?.length || player.schools?.length || player.college || player.transfers?.length || player.floorComp || player.ceilingComp) && <details className="profile-more">
@@ -198,7 +280,7 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
         {player.accolades?.some((item) => item !== "Top-tier college production at his position.") && <p><b>Accolades and awards.</b> {player.accolades.filter((item) => item !== "Top-tier college production at his position.").join(" ")}</p>}
         {(player.schools?.length || player.college) ? <p><b>Schools.</b> {(player.schools && player.schools.length ? player.schools : [player.college]).filter(Boolean).join(", ")}</p> : null}
         {player.transfers?.length ? <p><b>Transfer history.</b> {player.transfers.join(", ")}</p> : null}
-        {(player.floorComp || player.ceilingComp) && <p className="muted">Floor and ceiling are former NFL players whose pro careers match his projected range.</p>}
+        {(player.floorComp || player.ceilingComp) && <p className="muted">Ceiling and floor are former NFL players matched to his projected range: the best case is about the top 8 percent of outcomes for prospects like him, the downside case about the bottom 20 percent. Tap or hover a name to see why.</p>}
       </details>}
     </article>
   );

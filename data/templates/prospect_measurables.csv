@@ -1,1 +1,1 @@
-master_player_id,player_name,college,age,ht_in,wt_lbs,forty,ten_split,vertical,broad_jump,cone,shuttle,bench,ras_composite,pct_forty,pct_vertical,pct_broad_jump,pct_cone,pct_shuttle,pct_bench
+master_player_id,player_name,college,age,ht_in,wt_lbs,forty,ten_split,vertical,broad_jump,cone,shuttle,bench,athletic_score,pct_forty,pct_vertical,pct_broad_jump,pct_cone,pct_shuttle,pct_bench

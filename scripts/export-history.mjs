@@ -79,7 +79,7 @@ for (const row of source) {
     pick(merged, ["def_int", "interceptions"]),
     pick(merged, ["def_tfl", "tfl"]),
     pick(merged, ["production_grade"]),
-    pick(merged, ["athletic_composite", "ras_composite", "ras"]),
+    pick(merged, ["athletic_score", "athletic_composite"]),
     pick(merged, ["schools", "school_history"]),
     pick(merged, ["transfers", "transfer_history"]),
     pick(merged, ["awards", "accolades"]),
