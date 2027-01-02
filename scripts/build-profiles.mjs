@@ -467,7 +467,21 @@ aggregated.forEach((player, index) => {
 for (const player of kept) {
   if (player.sourceCount < 2) player.aggregatedRank = null;
 }
-comparer.assignAll(kept);
+// NFL projections and NFL-only floor/ceiling comparisons, precomputed from nfl_history.db.
+let nflProj = {};
+try {
+  nflProj = JSON.parse(readFileSync(join(dataDir, "current", "nfl_projections.json"), "utf8")).prospects || {};
+} catch {
+  nflProj = {};
+}
+for (const player of kept) {
+  const row = nflProj[player.id];
+  player.floorComp = row?.floor || null;
+  player.ceilingComp = row?.ceiling || null;
+  player.projectionLine = row?.line || null;
+  delete player.floorCompYear;
+  delete player.ceilingCompYear;
+}
 for (const player of kept) {
   delete player.features;
   delete player.compRank;

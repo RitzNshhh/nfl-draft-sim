@@ -618,3 +618,10 @@ a.follow-btn { display: inline-block; text-align: center; text-decoration: none;
 @media (prefers-reduced-motion: reduce) {
   .value-marker { transition: none; }
 }
+
+.projection-line {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: #e8eef7;
+}

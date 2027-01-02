@@ -33,6 +33,7 @@ export type BoardPlayer = {
   undeclared?: boolean;
   archetype?: string;
   floorComp?: string | null;
+  projectionLine?: string | null;
   ceilingComp?: string | null;
   bio?: string;
   accolades?: string[];

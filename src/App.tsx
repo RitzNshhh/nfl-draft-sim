@@ -182,6 +182,7 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
           ))}
         </div>
       )}
+      {player.projectionLine && <p className="projection-line">{player.projectionLine}</p>}
       {(player.archetype || player.floorComp || player.ceilingComp) && (
         <dl className="glance">
           {player.archetype && <div><dt>Archetype</dt><dd>{player.archetype}</dd></div>}
@@ -197,7 +198,7 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
         {player.accolades?.some((item) => item !== "Top-tier college production at his position.") && <p><b>Accolades and awards.</b> {player.accolades.filter((item) => item !== "Top-tier college production at his position.").join(" ")}</p>}
         {(player.schools?.length || player.college) ? <p><b>Schools.</b> {(player.schools && player.schools.length ? player.schools : [player.college]).filter(Boolean).join(", ")}</p> : null}
         {player.transfers?.length ? <p><b>Transfer history.</b> {player.transfers.join(", ")}</p> : null}
-        {(player.floorComp || player.ceilingComp) && <p className="muted">Floor and ceiling comparisons are former NFL prospects with a similar style and build.</p>}
+        {(player.floorComp || player.ceilingComp) && <p className="muted">Floor and ceiling are former NFL players whose pro careers match his projected range.</p>}
       </details>}
     </article>
   );
