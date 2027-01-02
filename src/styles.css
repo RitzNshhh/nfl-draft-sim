@@ -646,3 +646,16 @@ a.follow-btn { display: inline-block; text-align: center; text-decoration: none;
 .dur-healthy { background: rgba(94, 160, 120, 0.18); color: #9fd3b0; border: 1px solid rgba(94, 160, 120, 0.45); }
 .dur-caution { background: rgba(226, 140, 48, 0.16); color: #f2b16b; border: 1px solid rgba(226, 140, 48, 0.5); }
 .dur-warning { background: rgba(200, 60, 60, 0.16); color: #f08a8a; border: 1px solid rgba(200, 60, 60, 0.5); }
+
+
+/* Ranking sources: continuation numbers from our model, and Ritz Algorithm vs consensus arrows. */
+.rank-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.1; }
+.rank-cont { color: #8b95a3; font-weight: 600; }
+.rank-cont sup, .rank-cont-mark { font-size: 0.62em; margin-left: 1px; color: #8b95a3; }
+.rank-focal.rank-cont { color: #a3acb8; }
+.rank-gap-tip { margin-top: 1px; }
+.rank-gap { display: inline-flex; align-items: center; gap: 1px; font-family: var(--body, inherit); font-size: 11px; font-weight: 600; letter-spacing: 0; color: #8b95a3; white-space: nowrap; }
+.rank-gap span[aria-hidden] { font-size: 9px; }
+.rank-focal .rank-gap-tip { margin-left: 8px; vertical-align: middle; }
+.rank-focal .rank-gap { font-size: 13px; }
+.tip-plain .tip-trigger { cursor: help; min-height: 0; }

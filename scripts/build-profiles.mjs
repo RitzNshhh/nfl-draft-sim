@@ -536,6 +536,25 @@ try {
 } catch {
   nflProj = {};
 }
+// Real 2027 combine or pro day testing loaded with scripts/apply-testing.mjs.
+// It is stored separately so the daily refresh, which rebuilds the board, keeps it.
+let testing2027 = {};
+try {
+  testing2027 = JSON.parse(readFileSync(join(dataDir, "current", "testing_2027.json"), "utf8")).players || {};
+} catch {
+  testing2027 = {};
+}
+for (const player of kept) {
+  const originalId = additionalStats.get(player.id)?.originalId;
+  const t = testing2027[player.id] || testing2027[legacyId(player.id)] || (originalId ? testing2027[originalId] : null);
+  if (!t) continue;
+  if (t.heightIn != null) player.heightIn = t.heightIn;
+  if (t.weightLbs != null) player.weightLbs = t.weightLbs;
+  for (const key of ["forty", "tenSplit", "vertical", "broadJump", "cone", "shuttle", "bench"]) {
+    if (t[key] != null) player[key] = t[key];
+  }
+}
+
 // Athleticism: our own athletic score from real combine or pro day testing only (see scripts/profile-tips.mjs).
 // When the daily refresh brings in a prospect's drills, the score appears automatically. Untested prospects show
 // "Not tested yet" and predicted athleticism is not used anywhere.

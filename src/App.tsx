@@ -19,6 +19,7 @@ import {
 } from "./engine";
 import { publicSiteUrl, SHARE_BASE } from "./config";
 import { decodeShare, encodeShare, type SharedDraft } from "./lib/shareCode";
+import { applyRankingSource, parseRankingSource, RANKING_SOURCES, type RankingSource, type RankingsPayload } from "./lib/rankings";
 import { TEAMS, TEAM_BY_ID } from "./lib/teams";
 import { formatHeight } from "./lib/names";
 import { chipInk, needLabel, posColor } from "./lib/positions";
@@ -28,6 +29,17 @@ import type { BoardPayload, BoardPlayer, DraftPickSlot, ModelPayload, NeedsPaylo
 const DRAFT_COUNT_KEY = "nfl-draft-sim-completed";
 const FOLLOW_KEY = "nfl-draft-sim-following";
 const DRAFTS_KEY = "nfl-draft-sim-drafts";
+const RANKING_KEY = "nfl-draft-sim-rankings";
+
+function readRankingSource(): RankingSource {
+  try {
+    const fromUrl = parseRankingSource(new URLSearchParams(window.location.search).get("rk"));
+    if (fromUrl) return fromUrl;
+    return parseRankingSource(localStorage.getItem(RANKING_KEY)) || "consensus";
+  } catch {
+    return "consensus";
+  }
+}
 
 function readDrafts(): SavedDraft[] {
   try {
@@ -144,7 +156,7 @@ function compName(value: string): string {
 }
 
 // Hover (desktop) or tap (touch) explanation for one profile element. Plain sentences only.
-function Tip({ text, label, children }: { text?: string | null; label: string; children: ReactNode }) {
+function Tip({ text, label, children, plain = false, className = "" }: { text?: string | null; label: string; children: ReactNode; plain?: boolean; className?: string }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
   const id = useId();
@@ -188,7 +200,7 @@ function Tip({ text, label, children }: { text?: string | null; label: string; c
   if (!text) return <>{children}</>;
   return (
     <span
-      className={"tip" + (open ? " is-open" : "")}
+      className={"tip" + (open ? " is-open" : "") + (plain ? " tip-plain" : "") + (className ? " " + className : "")}
       ref={wrap}
       onMouseEnter={canHover ? () => setOpen(true) : undefined}
       onMouseLeave={canHover ? () => setOpen(false) : undefined}
@@ -199,10 +211,14 @@ function Tip({ text, label, children }: { text?: string | null; label: string; c
         aria-expanded={open}
         aria-describedby={open ? id : undefined}
         aria-label={label + ". More info"}
-        onClick={() => setOpen((value) => !value)}
+        onClick={(event) => {
+          // Rows and cards are clickable themselves; opening a tip should not also select the player.
+          if (plain) event.stopPropagation();
+          setOpen((value) => !value);
+        }}
       >
         {children}
-        <span className="tip-icon" aria-hidden="true">i</span>
+        {!plain && <span className="tip-icon" aria-hidden="true">i</span>}
       </button>
       {open && (
         <span role="tooltip" id={id} ref={bubble} className="tip-bubble" style={pos ? { top: pos.top, left: pos.left } : { top: 0, left: 0, visibility: "hidden" }}>
@@ -214,6 +230,35 @@ function Tip({ text, label, children }: { text?: string | null; label: string; c
 }
 
 const DURABILITY_LABEL = { healthy: "Healthy", caution: "Caution", warning: "Injury concern" } as const;
+
+function RankGap({ player }: { player: BoardPlayer }) {
+  const gap = player.rankGap;
+  if (gap == null || gap === 0) return null;
+  const up = gap > 0;
+  return (
+    <Tip plain text={player.rankGapTip} label={(up ? "Ritz Algorithm ranks him higher" : "Ritz Algorithm ranks him lower") + " than consensus"} className="rank-gap-tip">
+      <span className={"rank-gap " + (up ? "rank-gap-up" : "rank-gap-down")}>
+        <span aria-hidden="true">{up ? "▲" : "▼"}</span>{Math.abs(gap)}
+      </span>
+    </Tip>
+  );
+}
+
+function RankCell({ player }: { player: BoardPlayer }) {
+  const rank = player.displayRank !== undefined ? player.displayRank : player.aggregatedRank;
+  return (
+    <b className="rank-cell">
+      {player.rankContinuation ? (
+        <Tip plain text={player.tips?.rank} label="Rank from our model" className="rank-cont-tip">
+          <span className="rank-cont">{rank}<sup aria-hidden="true">*</sup></span>
+        </Tip>
+      ) : (
+        <span>{rank ?? ""}</span>
+      )}
+      <RankGap player={player} />
+    </b>
+  );
+}
 
 function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () => void }) {
   const tips = player.tips || {};
@@ -242,7 +287,16 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
         {onClose && <button className="ghost sheet-close" onClick={onClose}>Close</button>}
       </div>
       <div className="stats">
-        {player.aggregatedRank != null && <div className="stat"><Tip text={tips.rank} label="Aggregated rank"><span className="muted">Aggregated rank</span></Tip><b className="rank-focal">{player.aggregatedRank}</b></div>}
+        {(player.displayRank !== undefined ? player.displayRank : player.aggregatedRank) != null && (
+          <div className="stat">
+            <Tip text={tips.rank} label={player.rankLabel || "Aggregated rank"}><span className="muted">{player.rankLabel || "Aggregated rank"}</span></Tip>
+            <b className={"rank-focal" + (player.rankContinuation ? " rank-cont" : "")}>
+              {player.displayRank !== undefined ? player.displayRank : player.aggregatedRank}
+              {player.rankContinuation && <sup className="rank-cont-mark" aria-hidden="true">*</sup>}
+              <RankGap player={player} />
+            </b>
+          </div>
+        )}
         {player.age != null && <div className="stat"><span className="muted">Age</span><b>{player.age}</b></div>}
         {player.heightIn != null && player.weightLbs != null && <div className="stat"><span className="muted">Ht / wt</span><b>{formatHeight(player.heightIn)} · {player.weightLbs} lb</b></div>}
         {player.productionGrade && <div className="stat"><Tip text={tips.production} label="Production grade"><span className="muted">Production grade</span></Tip><b>{player.productionGrade}{player.productionScore != null ? ` ${Math.round(player.productionScore)}` : ""}</b></div>}
@@ -288,6 +342,8 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
 
 export function App() {
   const [board, setBoard] = useState<BoardPayload | null>(null);
+  const [rankings, setRankings] = useState<RankingsPayload | null>(null);
+  const [rankSource, setRankSource] = useState<RankingSource>(() => readRankingSource());
   const [order, setOrder] = useState<OrderPayload | null>(null);
   const [model, setModel] = useState<ModelPayload | null>(null);
   const [needRows, setNeedRows] = useState<TeamNeed[]>([]);
@@ -340,13 +396,17 @@ export function App() {
       loadJson<OrderPayload>("order.json"),
       loadJson<ModelPayload>("model.json"),
       loadJson<NeedsPayload>("needs.json").catch(() => null),
+      loadJson<RankingsPayload>("rankings.json").catch(() => null),
     ])
-      .then(([b, o, m, n]) => {
+      .then(([b, o, m, n, rk]) => {
+        setRankings(rk);
         setBoard(b);
         setOrder(o);
         setModel(m);
         setNeedRows(n?.teams?.length ? n.teams : m.needs);
-        setSelectedId(b.players.find((p) => p.aggregatedRank === 1)?.id || b.players[0]?.id || "");
+        const initialSource = rk ? readRankingSource() : "consensus";
+        const first = applyRankingSource(b.players, rk, initialSource)[0];
+        setSelectedId(first?.id || "");
         setRounds(supportedRoundCount(o.picks, b.players.length));
       })
       .catch(() => setError("The draft could not be loaded. Please refresh the page."));
@@ -366,6 +426,24 @@ export function App() {
     return () => window.clearTimeout(id);
   }, [toast]);
 
+  const viewPlayers = useMemo(() => (board ? applyRankingSource(board.players, rankings, rankings ? rankSource : "consensus") : []), [board, rankings, rankSource]);
+  const viewById = useMemo(() => new Map(viewPlayers.map((player) => [player.id, player])), [viewPlayers]);
+
+  function chooseRankingSource(next: RankingSource) {
+    setRankSource(next);
+    try {
+      localStorage.setItem(RANKING_KEY, next);
+    } catch {
+      // Storage can be unavailable in private windows; the URL still carries the choice.
+    }
+    const url = new URL(window.location.href);
+    if (next === "consensus") url.searchParams.delete("rk");
+    else url.searchParams.set("rk", next);
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    const top = applyRankingSource(board?.players || [], rankings, rankings ? next : "consensus")[0];
+    if (top) setSelectedId(top.id);
+  }
+
   const needsFor = (team: string) => {
     const base = needRows.find((row) => row.team === team)?.needs || model?.needs.find((row) => row.team === team)?.needs || {};
     const liveNeeds: Record<string, number> = { ...base };
@@ -378,7 +456,7 @@ export function App() {
   };
   const onClock = slots[cursor];
   const mine = onClock ? controlled.includes(onClock.team) : false;
-  const selected = available.find((p) => p.id === selectedId) || board?.players.find((p) => p.id === selectedId) || available[0];
+  const selected = available.find((p) => p.id === selectedId) || viewById.get(selectedId) || available[0] || viewPlayers[0];
   const shown = available.filter((p) => filter === "All" || p.posGroup === filter);
   const ticker = [...made].filter((pick) => pick.slot.round <= rounds);
   const tickerRef = useRef<HTMLDivElement>(null);
@@ -411,7 +489,8 @@ export function App() {
     setShared(null);
     setShareError(false);
     if (new URLSearchParams(window.location.search).has("d")) {
-      window.history.replaceState({}, "", window.location.pathname);
+      const keep = rankSource !== "consensus" ? `?rk=${rankSource}` : "";
+      window.history.replaceState({}, "", window.location.pathname + keep);
     }
   }
 
@@ -458,7 +537,7 @@ export function App() {
     counted.current = false;
     setSlots(order.picks.filter((pick) => pick.round <= rounds).map((pick) => ({ ...pick })));
     setFutures(order.futurePicks.map((pick) => ({ ...pick })));
-    setAvailable(board.players.map((p) => ({ ...p })));
+    setAvailable(viewPlayers.map((p) => ({ ...p })));
     setMade([]);
     setTrades([]);
     setCursor(0);
@@ -1039,12 +1118,25 @@ export function App() {
             <div className="panel">
               <div className="list-head board-row"><span>Rank</span><span>Player</span><span>Position / school</span></div>
               <div className="list">
-                {board.players.map((player) => (
-                  <button className="player board-row" key={player.id} aria-selected={player.id === selectedId} onClick={() => openPlayer(player.id)}>
-                    <b>{player.aggregatedRank ?? ""}</b>
+                {viewPlayers.map((player) => (
+                  <div
+                    className="player board-row"
+                    role="button"
+                    tabIndex={0}
+                    key={player.id}
+                    aria-selected={player.id === selectedId}
+                    onClick={() => openPlayer(player.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openPlayer(player.id);
+                      }
+                    }}
+                  >
+                    <RankCell player={player} />
                     <span className="player-copy"><span className="player-name">{player.name}{player.undeclared ? <span className="undeclared">Undeclared</span> : null}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
                     <span className="muted pos-school">{player.position} · {player.college}</span>
-                  </button>
+                  </div>
                 ))}
               </div>
             </div>
@@ -1123,6 +1215,12 @@ export function App() {
             <details className="advanced">
               <summary>Advanced settings</summary>
               <div className="stack">
+                <label className="field">Rankings
+                  <select value={rankings ? rankSource : "consensus"} onChange={(e) => chooseRankingSource(e.target.value as RankingSource)} disabled={!rankings}>
+                    {RANKING_SOURCES.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+                  </select>
+                  <span className="hint">{RANKING_SOURCES.find((option) => option.id === (rankings ? rankSource : "consensus"))?.hint} Rankings set the board order, the rank numbers, CPU picks, and player comparisons.</span>
+                </label>
                 <label className="field">Board swing {swing}
                   <input type="range" min={0} max={100} value={swing} onChange={(e) => setSwing(Number(e.target.value))} />
                   <span className="hint">Board swing adds randomness so CPU clubs do not always take the same player.</span>
@@ -1278,7 +1376,7 @@ export function App() {
                         }
                       }}
                     >
-                      <b>{player.aggregatedRank ?? ""}</b>
+                      <RankCell player={player} />
                       <span className="player-copy"><span className="player-name">{player.name}{player.undeclared ? <span className="undeclared">Undeclared</span> : null}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
                       <span className="muted pos-school">{player.position} · {player.college}</span>
                       {mine && active ? (

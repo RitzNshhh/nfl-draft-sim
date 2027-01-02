@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "refresh": "node scripts/export-history.mjs && node scripts/ingest.mjs && node scripts/refresh-data.mjs && node scripts/build-needs.mjs && node scripts/refresh-eligibility.mjs && node scripts/build-profiles.mjs",
-    "test": "node scripts/sim-smoke.mjs && node scripts/mock-seven-rounds.mjs",
+    "refresh": "node scripts/export-history.mjs && node scripts/ingest.mjs && node scripts/refresh-data.mjs && node scripts/build-needs.mjs && node scripts/refresh-eligibility.mjs && node scripts/build-profiles.mjs && node scripts/build-rankings.mjs",
+    "test": "node scripts/sim-smoke.mjs && node scripts/mock-seven-rounds.mjs && node scripts/rankings-check.mjs",
+    "apply-testing": "node scripts/apply-testing.mjs",
     "build:worker": "node worker/build.mjs"
   },
   "dependencies": {

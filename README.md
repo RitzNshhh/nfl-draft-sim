@@ -89,3 +89,29 @@ The Vite base path is `/nfl-draft-sim/`. The live URL is `https://ritznshhh.gith
 The daily refresh also rebuilds `data/needs.json`. CPU picks weigh aggregated board rank, position premium, and those needs, with a small swing. A team with a young starting quarterback under contract through 2027 rarely takes a quarterback in the first two rounds, and no club takes three players from the same position group in the first three rounds.
 
 Team marks load from ESPN's public logo CDN at `https://a.espncdn.com`. The production content security policy allows that host for images. The recap export requests those images with cross-origin anonymous access, and falls back to team-color abbreviation badges if a logo cannot be drawn.
+
+## Ranking sources
+
+Advanced settings on the setup screen has a Rankings dropdown.
+
+- Consensus (default) is the current board. Players that no consensus board ranks show a continuation number from our model, marked with a small gray asterisk.
+- Modified Consensus blends the public baseline with our model. The model share is `modifiedModelWeight` in `data/rankings.json`, currently 0.17 (83% public baseline, 17% our model). Raise this value after combine and pro day testing data arrives, because our model gets more reliable once real testing numbers are in. No confidence weighting is used.
+- Ritz Algorithm uses only our model score. It uses no outside rankings.
+
+The choice is kept in the page address as `?rk=modified` or `?rk=ritz` and in this browser. Consensus leaves the address unchanged. Saved draft share codes store the finished picks, not the ranking source.
+
+Small arrows beside a rank compare the Ritz Algorithm rank with the consensus rank, only where a consensus rank exists.
+
+`data/rankings.json` stores each player's model score, his public baseline position, and the comparisons for Modified Consensus and the Ritz Algorithm where they differ from the published consensus comparisons. For those two sources, the comparison's draft-range input is that source's rank. Because our model already uses college production, the production part of the comparison match is weighted down in proportion to how much our model drives the source rank, so production is not counted twice.
+
+The daily refresh runs `scripts/build-rankings.mjs` after `scripts/build-profiles.mjs`. When players leave the board, it drops them and the remaining players keep their relative order in every source. When a player joins the board, it gives him a baseline position but no model score, so he follows every scored player in the Ritz Algorithm order and uses his consensus comparisons in every source until the offline model scores him. The daily refresh does not rescore players or rebuild comparisons.
+
+## Updating testing data
+
+When combine or pro day results arrive, save them as a CSV with a header. Include a `player` column and, ideally, `school`. The drill columns are `ht_in`, `wt_lbs`, `forty`, `ten_split`, `bench`, `vertical`, `broad_jump`, `shuttle`, and `cone`. Then run:
+
+```bash
+npm run apply-testing -- path/to/testing.csv
+```
+
+The command matches rows to board players, saves the real testing in `data/current/testing_2027.json` so later refreshes keep it, rebuilds the board so athletic scores appear, and reruns the Ritz Algorithm, Modified Consensus, and the comparisons for all three sources. The rerun step needs the offline model files and Python with numpy, scipy, and scikit-learn. Set `DRAFT_MODEL_DIR` to the folder that holds them. If that folder is missing, athletic scores still update and the command says the rankings were not rerun. Add `--dry-run` to see which rows match without writing anything. After testing arrives, review `modifiedModelWeight` as noted above.

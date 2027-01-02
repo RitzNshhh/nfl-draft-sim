@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
 function copyStaticData(): Plugin {
-  const files = ["board.json", "order.json", "model.json", "meta.json", "needs.json"];
+  const files = ["board.json", "order.json", "model.json", "meta.json", "needs.json", "rankings.json"];
   const copy = () => {
     const dest = resolve("public/data");
     mkdirSync(dest, { recursive: true });

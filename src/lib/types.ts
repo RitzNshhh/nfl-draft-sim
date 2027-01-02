@@ -5,6 +5,14 @@ export type BoardPlayer = {
   posGroup: string;
   college: string;
   aggregatedRank: number | null;
+  /** Rank shown for the selected ranking source. */
+  displayRank?: number | null;
+  /** True when the shown rank is a continuation number from our model. */
+  rankContinuation?: boolean;
+  rankLabel?: string;
+  /** Consensus rank minus Ritz Algorithm rank; positive means our model ranks him higher. */
+  rankGap?: number | null;
+  rankGapTip?: string | null;
   averageRank: number | null;
   spread: number | null;
   sourceCount: number;
