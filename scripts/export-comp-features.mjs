@@ -1,6 +1,6 @@
 // Builds the compact, committed comparison data used by build-profiles.mjs.
 // Reads nfl_history.db (never committed) and writes:
-//   data/current/comp_history.json     drafted players 2011-2023 with college style features, size, testing, slot, outcome
+//   data/current/comp_history.json     drafted players 1999-2023 with college style features, size, testing, slot, outcome
 //   data/current/prospect_college.json 2027 board prospects with the same college features (career across schools)
 // Usage: node scripts/export-comp-features.mjs [path/to/nfl_history.db]
 import { existsSync, statSync, readFileSync, writeFileSync } from "node:fs";
@@ -53,6 +53,27 @@ function compat(group, collegePositions) {
 }
 
 const college = all("SELECT * FROM college_stats");
+// College targets are not recorded. Share of the team's catches and receiving share stands in for target share.
+const teamTotals = new Map();
+{
+  const unique = new Map();
+  for (const r of college) {
+    const k = [r.master_player_id, r.season, r.school].join("|");
+    if (!unique.has(k) || (Number(r.receptions) || 0) > (Number(unique.get(k).receptions) || 0)) unique.set(k, r);
+  }
+  for (const r of unique.values()) {
+    const k = r.season + "|" + r.school;
+    const t = teamTotals.get(k) || { rec: 0, yds: 0, td: 0 };
+    t.rec += Number(r.receptions) || 0;
+    t.yds += Number(r.rec_yds) || 0;
+    t.td += Number(r.rec_td) || 0;
+    teamTotals.set(k, t);
+  }
+}
+for (const r of college) {
+  const t = teamTotals.get(r.season + "|" + r.school);
+  if (t && t.rec >= 50 && r.receptions != null) r.catch_share = Math.min(1, r.receptions / t.rec);
+}
 const byId = new Map();
 const byName = new Map();
 for (const r of college) {
@@ -137,6 +158,8 @@ function features(rows, group) {
         ypr: rec ? recy / rec : null, rec_pg: rec / g, recyds_pg: recy / g,
         td_share: rec ? sum(sel, "rec_td") / rec : null,
         mkt: ms.length ? ms.reduce((a, d) => a + d.market_share_yds, 0) / ms.length : null,
+        catch_share: sel.some((d) => d.catch_share != null) ? sum(sel.filter((d) => d.catch_share != null), "receptions") / Math.max(1, sel.filter((d) => d.catch_share != null).reduce((a, d) => a + (d.catch_share > 0 ? d.receptions / d.catch_share : 0), 0)) : null,
+        rush_rec_pg: sum(sel, "rush_att") / g,
         mkt_td: mt.length ? mt.reduce((a, d) => a + d.market_share_td, 0) / mt.length : null,
         rec, recy, td: sum(sel, "rec_td"),
       });
@@ -175,7 +198,26 @@ for (const c of all("SELECT * FROM combine_pro_day")) {
   const prev = combine.get(c.master_player_id);
   if (!prev || (prev.ht_in == null && c.ht_in != null)) combine.set(c.master_player_id, c);
 }
-const master = new Map(all("SELECT master_player_id, height_in, weight_lbs FROM player_master").map((r) => [r.master_player_id, r]));
+const master = new Map(all("SELECT master_player_id, height_in, weight_lbs, last_season FROM player_master").map((r) => [r.master_player_id, r]));
+
+// Early NFL production describes style when a drafted player's college seasons are missing.
+const nfl = new Map(all(`
+  SELECT d.draft_pick_id, COUNT(*) AS games,
+    SUM(COALESCE(p.attempts,0)) AS pass_att, SUM(COALESCE(p.completions,0)) AS pass_cmp,
+    SUM(COALESCE(p.passing_yards,0)) AS pass_yds, SUM(COALESCE(p.passing_tds,0)) AS pass_td,
+    SUM(COALESCE(p.interceptions,0)) AS pass_int,
+    SUM(COALESCE(p.carries,0)) AS rush_att, SUM(COALESCE(p.rushing_yards,0)) AS rush_yds,
+    SUM(COALESCE(p.receptions,0)) AS receptions, SUM(COALESCE(p.receiving_yards,0)) AS rec_yds,
+    SUM(COALESCE(p.receiving_tds,0)) AS rec_td, SUM(COALESCE(p.targets,0)) AS targets,
+    AVG(p.target_share) AS target_share,
+    SUM(COALESCE(p.def_tackles_total,0)) AS def_tackles, SUM(COALESCE(p.def_sacks,0)) AS def_sacks,
+    SUM(COALESCE(p.def_tackles_for_loss,0)) AS def_tfl, SUM(COALESCE(p.def_pass_defended,0)) AS def_pd,
+    SUM(COALESCE(p.def_interceptions,0)) AS def_int,
+    (SELECT q.position FROM player_games q WHERE q.player_id=d.gsis_id AND q.season_type='REG' GROUP BY q.position ORDER BY COUNT(*) DESC LIMIT 1) AS nfl_pos
+  FROM draft_picks d JOIN player_games p ON p.player_id=d.gsis_id
+  WHERE d.season BETWEEN 1999 AND 2023 AND p.season_type='REG' AND p.season BETWEEN d.season AND d.season+5
+  GROUP BY d.draft_pick_id
+`).map((r) => [r.draft_pick_id, r]));
 const outcomes = new Map(all("SELECT draft_pick_id, exp_w_av FROM draft_pick_outcomes").map((r) => [r.draft_pick_id, r]));
 
 function dbGroup(draftPos, category, combineRow, rows, wt, ht) {
@@ -213,27 +255,62 @@ function dbGroup(draftPos, category, combineRow, rows, wt, ht) {
 
 const history = [];
 const coverage = {};
-for (const d of all("SELECT * FROM draft_picks WHERE season BETWEEN 2011 AND 2023 AND player_name IS NOT NULL")) {
+for (const d of all("SELECT * FROM draft_picks WHERE season BETWEEN 1999 AND 2023 AND player_name IS NOT NULL")) {
   const c = combine.get(d.master_player_id);
   const prelim = grp(d.position);
   const rows = historyCollege(d.master_player_id, d.player_name, d.college, d.season, prelim === "DB" ? "DB" : prelim);
   const pm = master.get(d.master_player_id) || {};
-  const group = dbGroup(d.position, d.category, c, rows, c && c.wt_lbs != null ? c.wt_lbs : pm.weight_lbs, c && c.ht_in != null ? c.ht_in : pm.height_in);
+  let group = dbGroup(d.position, d.category, c, rows, c && c.wt_lbs != null ? c.wt_lbs : pm.weight_lbs, c && c.ht_in != null ? c.ht_in : pm.height_in);
+  const pro = nfl.get(d.draft_pick_id);
+  const proPos = String(pro?.nfl_pos || "").toUpperCase();
+  if (group === "DB") {
+    if (proPos === "CB") group = "CB";
+    else if (["S", "SS", "FS", "SAF"].includes(proPos)) group = "S";
+  }
+  if (group === "OL") {
+    if (proPos === "OT" || proPos === "T") group = "OT";
+    else if (["G", "OG", "C"].includes(proPos)) group = "IOL";
+  }
   if (["K", "P", "LS", ""].includes(group)) continue;
   const ht = c && c.ht_in != null ? c.ht_in : pm.height_in;
   const wt = c && c.wt_lbs != null ? c.wt_lbs : pm.weight_lbs;
   const featGroup = group === "DB" ? "CB" : group;
   const f = features(rows, featGroup);
-  const seasons = LAST_NFL_SEASON - d.season + 1;
+  let seasons = LAST_NFL_SEASON - d.season + 1;
+  // Retired players should not be penalized for every year after retirement.
+  if (d.season < 2011) {
+    const span = pm.last_season && pm.last_season >= d.season ? pm.last_season - d.season + 1 : 12;
+    seasons = Math.min(seasons, Math.max(10, span));
+  }
+  let proStyle = null;
+  if (pro && pro.games >= 8 && !["OT", "IOL", "OL"].includes(group) &&
+      (!f || (["EDGE", "DL", "LB", "CB", "S", "DB"].includes(group) && !f.career.def_known))) {
+    const row = { ...pro, season: d.season, school: null };
+    const g = d.season;
+    if (group === "WR" || group === "TE") {
+      row.market_share_yds = pro.target_share ?? null;
+      if (pro.targets >= 10) row.catch_share = null;
+    }
+    const pf = features([row], featGroup);
+    if (pf) {
+      proStyle = pf.career;
+      if ((group === "WR" || group === "TE") && pro.targets >= 10) proStyle.catch_rate = r2(pro.receptions / pro.targets, 3);
+    }
+  }
   coverage[group] = coverage[group] || { total: 0, college: 0 };
   coverage[group].total++;
   if (f) coverage[group].college++;
   history.push({
     name: d.player_name, year: d.season, college: d.college, pos: group, pick: d.pick, round: d.round,
     ht: ht ?? null, wt: wt ?? null, forty: c ? c.forty : null, ras: c ? r2(c.ras_composite) : null,
+    ...(c ? { test: Object.fromEntries(Object.entries({ ten: c.ten_split, cone: c.cone, shuttle: c.shuttle, vertical: c.vertical, broad: c.broad_jump, bench: c.bench, speed: r2(c.speed_score) }).filter(([, v]) => v != null)) } : {}),
     wav: d.w_av ?? 0, pb: d.probowls ?? 0, ap: d.allpro ?? 0, starts: d.seasons_started ?? 0, seasons,
     hof: d.hof ?? 0,
     f: f ? { last: f.last, career: f.career } : null,
+    ...(proStyle ? { pro: proStyle } : {}),
+    ...(pro && group === "EDGE" && pro.games >= 24 &&
+        (["LB", "ILB", "MLB", "OLB"].includes(proPos) && pro.def_sacks / pro.games < 0.23 && pro.def_tackles / pro.games >= 4.2)
+        ? { role: "LB" } : {}),
   });
 }
 
@@ -290,9 +367,20 @@ for (const p of board.players) {
   prospects[p.id] = { name: p.name, pos: group, seasons: rows.map((d) => ({ season: d.season, school: d.school, g: d.games, pa: d.pass_att, py: d.pass_yds, ra: d.rush_att, ry: d.rush_yds, rec: d.receptions, recy: d.rec_yds })), f: { last: f.last, career: f.career }, schools: f.schools };
 }
 
-const outHist = { generatedFrom: "college_stats, draft_picks, combine_pro_day, player_master", draftYears: [2011, 2023], players: history };
-writeFileSync(join(root, "data", "current", "comp_history.json"), JSON.stringify(outHist));
-writeFileSync(join(root, "data", "current", "prospect_college.json"), JSON.stringify({ prospects }));
+const outHist = { generatedFrom: "college_stats, draft_picks, combine_pro_day, player_master", draftYears: [1999, 2023], players: history };
+// Measurements for prospects whose board entry is missing height or weight.
+const sizes = {};
+{
+  const p27 = all("SELECT player_name, school, height_in, weight_lbs FROM prospects_2027");
+  for (const p of board.players) {
+    if (p.heightIn != null && p.weightLbs != null) continue;
+    const hits = p27.filter((r) => normName(r.player_name) === normName(p.name) && schoolMatch(r.school, p.college));
+    if (hits.length === 1) sizes[p.id] = { ht: hits[0].height_in ?? null, wt: hits[0].weight_lbs ?? null };
+  }
+}
+const compact = (k, v) => (v === null && !["f", "ht", "wt"].includes(k) ? undefined : v);
+writeFileSync(join(root, "data", "current", "comp_history.json"), JSON.stringify(outHist, compact));
+writeFileSync(join(root, "data", "current", "prospect_college.json"), JSON.stringify({ prospects, sizes }, compact));
 console.log("history players", history.length, JSON.stringify(coverage));
 console.log("prospects with college features", Object.keys(prospects).length, "missing", prospectMiss.length);
 console.log(prospectMiss.join("; "));
