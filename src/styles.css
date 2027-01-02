@@ -339,6 +339,7 @@ select { background: #222833; border: 1px solid var(--line); border-radius: 8px;
   outline: none;
 }
 .player-name { font-weight: 700; }
+.board-row { content-visibility: auto; contain-intrinsic-size: auto 52px; }
 .draft-inline {
   min-height: 44px;
   min-width: 72px;
@@ -570,7 +571,9 @@ a.follow-btn { display: inline-block; text-align: center; text-decoration: none;
   .timer-value { font-size: 22px; }
   .list { max-height: none; }
   .list-head { display: none; }
-  .player, .board-row { grid-template-columns: 40px minmax(0, 1fr) 76px; }
+  .player { grid-template-columns: 40px minmax(0, 1fr) 76px; }
+  .board-row { grid-template-columns: 36px minmax(0, 1fr); }
+  .board-row .player-name { overflow-wrap: normal; word-break: normal; }
   .player .pos-school, .board-row .pos-school { display: none; }
   .player-copy .pos-school-inline { display: block; }
   .drills { grid-template-columns: repeat(2, 1fr); }

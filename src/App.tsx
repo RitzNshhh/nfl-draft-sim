@@ -966,9 +966,9 @@ export function App() {
             <div className="panel">
               <div className="list-head board-row"><span>Rank</span><span>Player</span><span>Position / school</span></div>
               <div className="list">
-                {board.players.filter((p) => p.aggregatedRank).slice(0, 120).map((player) => (
+                {board.players.map((player) => (
                   <button className="player board-row" key={player.id} aria-selected={player.id === selectedId} onClick={() => openPlayer(player.id)}>
-                    <b>{player.aggregatedRank}</b>
+                    <b>{player.aggregatedRank ?? "–"}</b>
                     <span className="player-copy"><span className="player-name">{player.name}{player.undeclared ? <span className="undeclared">Undeclared</span> : null}</span><span className="muted pos-school-inline">{player.position} · {player.college}</span></span>
                     <span className="muted pos-school">{player.position} · {player.college}</span>
                   </button>
