@@ -28,7 +28,8 @@ if (rankings.modifiedModelWeight !== 0.17) console.log("rankings: modified model
 
 function check(players, label) {
   const consensus = lib.applyRankingSource(players, rankings, "consensus");
-  if (consensus.some((p, i) => p.id !== players[i].id)) throw new Error(label + ": Consensus changed the board order");
+  if (consensus.length !== players.length || new Set(consensus.map((p) => p.id)).size !== players.length) throw new Error(label + ": Consensus lost players");
+  if (consensus.some((p, i) => i > 0 && p.displayRank < consensus[i - 1].displayRank)) throw new Error(label + ": Consensus board is not in numeric order");
   for (const p of consensus) {
     if (p.aggregatedRank != null && p.displayRank !== p.aggregatedRank) throw new Error(label + ": Consensus rank changed for " + p.name);
     if (p.aggregatedRank == null && !(p.rankContinuation && p.displayRank > 0)) throw new Error(label + ": missing continuation rank for " + p.name);

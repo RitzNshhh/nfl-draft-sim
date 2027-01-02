@@ -94,7 +94,7 @@ Team marks load from ESPN's public logo CDN at `https://a.espncdn.com`. The prod
 
 Advanced settings on the setup screen has a Rankings dropdown.
 
-- Consensus (default) is the current board. Players that no consensus board ranks show a continuation number from our model, marked with a small gray asterisk.
+- Consensus (default) is the current board. Players that no consensus board ranks show a gray continuation number marked with a small asterisk. A player who sits between consensus-ranked players takes the number of the consensus-ranked player just above him, and players after the last consensus-ranked player continue the numbering in board order, so the Consensus list always reads in numeric order.
 - Modified Consensus blends the public baseline with our model. The model share is `modifiedModelWeight` in `data/rankings.json`, currently 0.17 (83% public baseline, 17% our model). Raise this value after combine and pro day testing data arrives, because our model gets more reliable once real testing numbers are in. No confidence weighting is used.
 - Ritz Algorithm uses only our model score. It uses no outside rankings.
 

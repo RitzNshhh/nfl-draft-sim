@@ -74,26 +74,43 @@ export function computeSourceRanks(players: Rankable[], data: RankingsPayload | 
   const modifiedOrder = [...players].sort((a, b) => blend(a) - blend(b) || (baseline.get(a.id) || 0) - (baseline.get(b.id) || 0) || byName(a, b));
   const modified = new Map(modifiedOrder.map((p, i) => [p.id, i + 1]));
 
+  // Consensus view. Players with a consensus rank keep it. A player with no consensus rank who sits
+  // between consensus-ranked players on the board takes the consensus rank of the nearest
+  // consensus-ranked player above him, so the gray continuation number reads in order with its neighbors.
+  // Players after the last consensus-ranked player continue the numbering in board order.
   const consensus = new Map<string, number>();
   const continuation = new Set<string>();
-  let last = 0;
-  for (const p of players) {
+  let lastConsensusIndex = -1;
+  players.forEach((p, i) => {
+    if (p.aggregatedRank != null) lastConsensusIndex = i;
+  });
+  let above = 0;
+  let tail = 0;
+  for (const p of players) if (p.aggregatedRank != null) tail = Math.max(tail, p.aggregatedRank);
+  players.forEach((p, i) => {
     if (p.aggregatedRank != null) {
       consensus.set(p.id, p.aggregatedRank);
-      last = Math.max(last, p.aggregatedRank);
+      above = p.aggregatedRank;
+      return;
     }
-  }
-  for (const p of modelOrder) {
-    if (p.aggregatedRank != null) continue;
-    last += 1;
-    consensus.set(p.id, last);
     continuation.add(p.id);
-  }
+    if (i > lastConsensusIndex) {
+      tail += 1;
+      consensus.set(p.id, tail);
+    } else {
+      consensus.set(p.id, above);
+    }
+  });
   return { ritz, modified, consensus, continuation, unscored };
 }
 
 export function sourceOrder<T extends Rankable>(players: T[], ranks: SourceRanks, source: RankingSource): T[] {
-  if (source === "consensus") return players;
+  if (source === "consensus") {
+    // Read in numeric order. Ties keep the current board order, so a continuation player stays
+    // right after the consensus-ranked player whose number he shares.
+    const index = new Map(players.map((p, i) => [p.id, i]));
+    return [...players].sort((a, b) => (ranks.consensus.get(a.id) || 0) - (ranks.consensus.get(b.id) || 0) || (index.get(a.id) || 0) - (index.get(b.id) || 0));
+  }
   const map = source === "modified" ? ranks.modified : ranks.ritz;
   return [...players].sort((a, b) => (map.get(a.id) || 9999) - (map.get(b.id) || 9999));
 }
@@ -123,7 +140,7 @@ export function gapTip(player: Rankable, ranks: SourceRanks): string | null {
 
 export function continuationTip(player: Rankable, ranks: SourceRanks): string {
   const n = ranks.consensus.get(player.id);
-  return "No consensus board ranks him. This number, " + (n != null ? ordinal(n) : "shown") + ", comes from our model, which continues the order after the last consensus-ranked player.";
+  return "No consensus board ranks him. This gray number, " + (n != null ? ordinal(n) : "shown") + ", shows where he sits on the consensus board, beside the consensus-ranked players around him.";
 }
 
 export function sourceRankTip(player: Rankable, ranks: SourceRanks, source: RankingSource): string | null {
