@@ -34,6 +34,7 @@ export type BoardPlayer = {
   archetype?: string;
   floorComp?: string | null;
   projectionLine?: string | null;
+  athleticismLine?: string | null;
   ceilingComp?: string | null;
   bio?: string;
   accolades?: string[];

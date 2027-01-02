@@ -619,6 +619,12 @@ a.follow-btn { display: inline-block; text-align: center; text-decoration: none;
   .value-marker { transition: none; }
 }
 
+.athleticism-line {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
 .projection-line {
   margin: 10px 0 0;
   font-size: 0.95rem;

@@ -474,13 +474,122 @@ try {
 } catch {
   nflProj = {};
 }
+// Athleticism: predicted from pre-draft size and college production until real combine/pro day testing exists.
+// Auto-swap hook: once a prospect has real testing (forty, vertical, broad jump, cone, shuttle, bench) on the board,
+// the score is recomputed from those results with the same position drill percentiles used for historical draftees.
+let athRef = null;
+try {
+  athRef = JSON.parse(readFileSync(join(dataDir, "current", "athleticism_reference.json"), "utf8"));
+} catch {
+  athRef = null;
+}
+function athGroup(group) {
+  if (group === "S/CB") return "CB";
+  if (group === "LB/EDGE") return "EDGE";
+  if (group === "OT/IOL") return "IOL";
+  return group;
+}
+function drillPercentile(group, drill, value) {
+  const arr = athRef?.ref?.[group]?.[drill];
+  if (!arr || value == null || !(value > 0)) return null;
+  let lo = 0;
+  let hi = arr.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (arr[mid] < value) lo = mid + 1;
+    else hi = mid;
+  }
+  let pct = (lo / arr.length) * 100;
+  if (athRef.drills[drill] < 0) pct = 100 - pct;
+  return Math.max(0, Math.min(100, pct));
+}
+function testedAthleticism(player) {
+  if (!athRef) return null;
+  const group = athGroup(player.posGroup);
+  const drills = {
+    forty: player.forty,
+    vertical: player.vertical,
+    broad_jump: player.broadJump,
+    cone: player.cone,
+    shuttle: player.shuttle,
+    bench: player.bench,
+  };
+  if (player.forty > 0 && player.weightLbs > 0) drills.speed_score = (player.weightLbs * 200) / player.forty ** 4;
+  const pcts = [];
+  for (const [drill, value] of Object.entries(drills)) {
+    const pct = drillPercentile(group, drill, value == null ? null : Number(value));
+    if (pct != null) pcts.push(pct);
+  }
+  if (pcts.length < (athRef.min_drills || 3)) return null;
+  return Math.round((pcts.reduce((a, b) => a + b, 0) / pcts.length / 10) * 100) / 100;
+}
 for (const player of kept) {
   const row = nflProj[player.id];
   player.floorComp = row?.floor || null;
   player.ceilingComp = row?.ceiling || null;
   player.projectionLine = row?.line || null;
+  const tested = testedAthleticism(player);
+  if (tested != null) {
+    player.athleticismLine = `Athleticism: ${tested.toFixed(1)}/10`;
+  } else if (row?.athleticism != null) {
+    player.athleticismLine = `Predicted athleticism: ${Number(row.athleticism).toFixed(1)}/10`;
+  } else {
+    player.athleticismLine = null;
+  }
   delete player.floorCompYear;
   delete player.ceilingCompYear;
+}
+
+// Draft trend adjustment: consensus stays the base; a small learned adjustment from 2018-2025 history
+// (positional value, size and athleticism of similar draftees, age, class depth) moves players modestly.
+let trend = null;
+try {
+  trend = JSON.parse(readFileSync(join(dataDir, "current", "rank_trend_model.json"), "utf8"));
+} catch {
+  trend = null;
+}
+if (trend) {
+  const rankedPlayers = kept.filter((player) => player.aggregatedRank != null);
+  const depth = {};
+  for (const player of rankedPlayers) {
+    if (player.aggregatedRank <= 64) {
+      const g = athGroup(player.posGroup);
+      depth[g] = (depth[g] || 0) + 1;
+    }
+  }
+  const scored = rankedPlayers.map((player) => {
+    const cons = player.aggregatedRank;
+    const g = athGroup(player.posGroup);
+    const row = nflProj[player.id];
+    const tested = testedAthleticism(player);
+    const ath = tested ?? row?.athleticism ?? null;
+    const values = {
+      cons,
+      log_cons: Math.log(cons),
+      ht: player.heightIn || 0,
+      wt: player.weightLbs || 0,
+      ath: ath ?? 5.0,
+      ath_missing: ath == null ? 1 : 0,
+      age: player.age ?? trend.mean[trend.names.indexOf("age")],
+      depth: depth[g] || 0,
+    };
+    for (const pos of trend.positions) values[`pos_${pos}`] = pos === g ? 1 : 0;
+    let model = trend.beta[0];
+    trend.names.forEach((name, i) => {
+      model += trend.beta[i + 1] * (((values[name] ?? 0) - trend.mean[i]) / trend.sd[i]);
+    });
+    const adj = Math.max(-trend.cap, Math.min(trend.cap, trend.weight * (model - cons)));
+    player.consensusRank = cons;
+    player.trendAdjustment = Math.round(adj * 100) / 100;
+    return { player, score: cons + adj };
+  });
+  // Keep the sort slots the ranked players already held, so single-source prospects stay interleaved as before.
+  const slots = rankedPlayers.map((player) => player.sortRank).sort((a, b) => a - b);
+  scored.sort((a, b) => a.score - b.score || a.player.consensusRank - b.player.consensusRank || a.player.name.localeCompare(b.player.name));
+  scored.forEach((entry, index) => {
+    entry.player.aggregatedRank = index + 1;
+    entry.player.sortRank = slots[index];
+  });
 }
 for (const player of kept) {
   delete player.features;

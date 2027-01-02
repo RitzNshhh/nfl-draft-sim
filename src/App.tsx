@@ -183,11 +183,12 @@ function ProspectSheet({ player, onClose }: { player: BoardPlayer; onClose?: () 
         </div>
       )}
       {player.projectionLine && <p className="projection-line">{player.projectionLine}</p>}
+      {player.athleticismLine && <p className="athleticism-line">{player.athleticismLine}</p>}
       {(player.archetype || player.floorComp || player.ceilingComp) && (
         <dl className="glance">
           {player.archetype && <div><dt>Archetype</dt><dd>{player.archetype}</dd></div>}
-          {player.floorComp && <div><dt>Floor</dt><dd>{compName(player.floorComp)}</dd></div>}
           {player.ceilingComp && <div><dt>Ceiling</dt><dd>{compName(player.ceilingComp)}</dd></div>}
+          {player.floorComp && <div><dt>Floor</dt><dd>{compName(player.floorComp)}</dd></div>}
         </dl>
       )}
       {(player.bio || player.eligibility || player.conference || player.accolades?.length || player.schools?.length || player.college || player.transfers?.length || player.floorComp || player.ceilingComp) && <details className="profile-more">
@@ -298,7 +299,12 @@ export function App() {
   const mine = onClock ? controlled.includes(onClock.team) : false;
   const selected = available.find((p) => p.id === selectedId) || board?.players.find((p) => p.id === selectedId) || available[0];
   const shown = available.filter((p) => filter === "All" || p.posGroup === filter);
-  const ticker = [...made].filter((pick) => pick.slot.round <= rounds).reverse();
+  const ticker = [...made].filter((pick) => pick.slot.round <= rounds);
+  const tickerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = tickerRef.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, [ticker.length]);
   const orderPicks = order?.picks.filter((pick) => pick.round <= rounds) ?? [];
   const roundsLabel = rounds === 1 ? "1 Round" : `${rounds} Rounds`;
 
@@ -1073,7 +1079,7 @@ export function App() {
 
       {!shared && !shareError && screen === "room" && started && !done && (
         <section className="stack">
-          <div className="ticker" aria-label="Players drafted so far">
+          <div className="ticker" aria-label="Players drafted so far" ref={tickerRef}>
             {ticker.length === 0 && <span className="ticker-empty">No picks yet.</span>}
             {ticker.map((pick) => (
               <span className="ticker-item" key={`${pick.slot.year}-${pick.slot.overall}`}>
