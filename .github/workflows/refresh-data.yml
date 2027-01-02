@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/board.json data/order.json data/model.json data/meta.json data/needs.json data/eligibility.json data/current/prospect_snapshot.csv
+          git add data/board.json data/order.json data/model.json data/meta.json data/needs.json data/eligibility.json data/current/prospect_snapshot.csv data/current/eligibility_players.json
           if git diff --cached --quiet; then
             echo "No data changes"
             exit 0

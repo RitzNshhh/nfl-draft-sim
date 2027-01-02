@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-02T01:45:08.759Z",
+  "updatedAt": "2027-01-02T09:41:36.407Z",
   "draftYear": 2027,
   "source": "https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter",
   "live": true,
-  "note": "The board keeps projected draftable seniors, redshirt juniors, and juniors. Undeclared underclassmen stay marked until the January 19 deadline, a return to school, or the official early-entry list removes them.",
+  "note": "The board keeps players who are eligible for the 2027 draft: seniors and players out of eligibility, and underclassmen who have declared. Players who announced a return to school are removed, and players who are not yet three years out of high school are removed. Eligible underclassmen who have not announced stay only while at least one public big board ranks them, tagged Undeclared, and drop off after the January 28 championship deadline if they have not declared.",
   "deadlines": {
     "earlyApplication": "2027-01-04",
     "application": "2027-01-19",

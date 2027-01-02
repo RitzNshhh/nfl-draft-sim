@@ -92,35 +92,92 @@ const payload = {
 
 writeFileSync(outPath, JSON.stringify(payload, null, 2));
 
-const today = new Date().toISOString().slice(0, 10);
-const boardPath = join(root, "data", "board.json");
-const candidatePath = join(root, "data", "current", "prospect_candidates_2027.csv");
-if (today > payload.deadlines.application && existsSync(boardPath) && existsSync(candidatePath)) {
-  const board = JSON.parse(readFileSync(boardPath, "utf8"));
-  const declaredNames = new Set(declared.map((row) => String(row.name || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim()));
-  const returnerNames = new Set((payload.returners || []).map((row) => String(typeof row === "string" ? row : row.name || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim()));
-  const classByName = new Map();
-  for (const line of readFileSync(candidatePath, "utf8").split(/\r?\n/).slice(1)) {
-    if (!line.trim()) continue;
-    const cells = line.split(",");
-    const name = String(cells[1] || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim();
-    const classYear = Number(cells[5]);
-    if (name && Number.isFinite(classYear) && !classByName.has(name)) classByName.set(name, classYear);
+// PFN declarations tracker: declared, returning, and all-star invite rows with class and date.
+const PFN_TRACKER = "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations";
+const MONTHS = { jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06", jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12" };
+function isoDate(text) {
+  const m = String(text || "").match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),\s*(\d{4})/);
+  if (!m) return null;
+  const month = MONTHS[m[1].toLowerCase()];
+  return month ? `${m[3]}-${month}-${String(m[2]).padStart(2, "0")}` : null;
+}
+function parsePfnTracker(html) {
+  const text = decode(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "").replace(/<[^>]+>/g, "\n"));
+  const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
+  const statuses = new Set(["Declared", "Returning", "All-Star Invite"]);
+  const rows = [];
+  for (let i = 0; i < lines.length - 3; i++) {
+    if (!statuses.has(lines[i + 1]) || lines[i + 2] !== "\u00b7") continue;
+    const date = isoDate(lines[i + 3]);
+    let k = i + 4;
+    let reason = "";
+    if (lines[k] === "Reason:") {
+      reason = lines[k + 1] || "";
+      k += 2;
+    }
+    const status = lines[k];
+    if (!statuses.has(status)) continue;
+    rows.push({ name: lines[i], status, school: lines[k + 2] || "", class: lines[k + 3] || "", date, reason });
+    i = k;
   }
-  const before = board.players.length;
-  board.players = board.players.filter((player) => {
-    const name = String(player.name || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim();
-    if (returnerNames.has(name)) return false;
-    const classYear = classByName.get(name);
-    if (classYear != null && classYear >= 4) return true;
-    if (declaredNames.has(name)) return true;
-    if (classYear != null && classYear < 4) return false;
-    return true;
-  });
-  writeFileSync(boardPath, JSON.stringify(board));
-  payload.note = "The January underclass deadline has passed. Undeclared underclassmen who are absent from the official early-entry list, and players who returned to school, are off the board.";
-  writeFileSync(outPath, JSON.stringify(payload, null, 2));
-  console.log(`eligibility removals: ${before - board.players.length} players ruled out after the deadline`);
+  return rows;
 }
 
-console.log(`eligibility: ${declared.length} declared underclassmen, live ${live}`);
+let tracker = previous?.tracker || null;
+try {
+  const response = await fetch(PFN_TRACKER, { headers: { "user-agent": UA } });
+  if (!response.ok) throw new Error(`status ${response.status}`);
+  const rows = parsePfnTracker(await response.text());
+  if (rows.length < 50) throw new Error("tracker too short");
+  tracker = { source: PFN_TRACKER, updatedAt: new Date().toISOString(), rows };
+} catch (error) {
+  console.log(`eligibility: declarations tracker not refreshed (${error.message || error}); keeping the saved copy`);
+}
+
+// Update the committed per-player eligibility facts with new announcements.
+const factsPath = join(root, "data", "current", "eligibility_players.json");
+if (existsSync(factsPath) && tracker?.rows?.length) {
+  const facts = JSON.parse(readFileSync(factsPath, "utf8"));
+  const norm = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/\s+/g, " ").trim();
+  const SCHOOL_ALIAS = { "ole miss": "mississippi", "miami fl": "miami", "miami florida": "miami", "nc state": "north carolina state", usc: "usc", "southern california": "usc", "pitt": "pittsburgh" };
+  const schoolKey = (school) => {
+    const key = String(school || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\bst\b/g, "state").replace(/\s+/g, " ").trim();
+    return SCHOOL_ALIAS[key] || key;
+  };
+  const schoolMatch = (a, b) => {
+    const x = schoolKey(a), y = schoolKey(b);
+    if (!x || !y) return false;
+    return x === y || x.startsWith(y) || y.startsWith(x) || x.includes(y) || y.includes(x);
+  };
+  const byName = new Map();
+  for (const row of tracker.rows) {
+    const key = norm(row.name);
+    if (!byName.has(key)) byName.set(key, []);
+    byName.get(key).push(row);
+  }
+  const nflDeclared = new Set(declared.map((row) => norm(row.name)));
+  let changes = 0;
+  for (const player of facts.players) {
+    if (player.status === "ineligible") continue;
+    const rows = (byName.get(norm(player.name)) || []).filter((row) => schoolMatch(row.school, player.college));
+    const latest = rows.filter((row) => row.status === "Declared" || row.status === "Returning").sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))[0];
+    let next = null;
+    if (latest) next = latest.status === "Declared" ? "declared" : "returning";
+    else if (nflDeclared.has(norm(player.name))) next = "declared";
+    if (!next || next === player.status) continue;
+    // Seniors who are out of eligibility stay seniors unless they announce a return.
+    if (player.status === "senior" && next === "declared") continue;
+    console.log(`eligibility: ${player.name} (${player.college}) ${player.status} -> ${next}${latest?.date ? ` (${latest.date})` : ""}`);
+    player.status = next;
+    player.statusSource = latest ? `declarations tracker ${latest.date || ""}`.trim() : "NFL.com underclassmen tracker";
+    changes++;
+  }
+  if (changes) writeFileSync(factsPath, JSON.stringify(facts, null, 1));
+  console.log(`eligibility: ${changes} status changes from public trackers`);
+}
+
+// The per-player facts file carries statuses; keep eligibility.json small.
+payload.returners = previous?.returners || [];
+payload.note = "The board keeps players who are eligible for the 2027 draft: seniors and players out of eligibility, and underclassmen who have declared. Players who announced a return to school are removed, and players who are not yet three years out of high school are removed. Eligible underclassmen who have not announced stay only while at least one public big board ranks them, tagged Undeclared, and drop off after the January 28 championship deadline if they have not declared.";
+writeFileSync(outPath, JSON.stringify(payload, null, 2));
+console.log(`eligibility: ${declared.length} declared underclassmen on NFL.com, ${tracker?.rows?.length || 0} tracker rows, live ${live}`);

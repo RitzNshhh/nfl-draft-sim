@@ -58,6 +58,7 @@ const SCHOOL = {
   "mississippi st": "mississippi state", "arizona st": "arizona state", "oklahoma st": "oklahoma state",
   pitt: "pittsburgh", "southern california": "usc", "louisiana state": "lsu",
   "miss state": "mississippi state", "miami fla": "miami",
+  "boise st": "boise state",
 };
 
 const FIRST = {
@@ -160,8 +161,20 @@ async function loadMdd() {
 async function loadTankathon() {
   const label = "Tankathon big board";
   try {
-    const html = await fetchText("https://www.tankathon.com/nfl/big-board");
+    const page = await fetchText("https://www.tankathon.com/nfl/big-board");
+    // The page lists the ranked 2027 big board first, then a by-school section that repeats players,
+    // including players marked NR (not ranked) or labeled with a future draft year (2028, 2029).
+    // Only the ranked board counts as a Tankathon ranking; the by-school copies used to give
+    // unranked players fake ranks in the 200s-700s.
+    const schoolSection = page.indexOf('id="big-board-by-school"');
+    const html = schoolSection > 0 ? page.slice(0, schoolSection) : page;
     const rows = [];
+    const futureNames = new Set();
+    for (const rowHtml of html.split('<div class="mock-row nfl').slice(1)) {
+      const year = rowHtml.match(/pick-number draft-year">(\d{4})</);
+      const rowName = decode(rowHtml.match(/mock-row-name">([^<]+)</)?.[1] || "").trim();
+      if (year && Number(year[1]) > 2027 && rowName) futureNames.add(rowName);
+    }
     const blocks = html.split('class="mock-row-name"');
     for (let i = 1; i < blocks.length; i++) {
       const chunk = blocks[i].slice(0, 900);
@@ -170,6 +183,7 @@ async function loadTankathon() {
       const [position, college] = meta.split("|").map((s) => s.trim());
       const hw = chunk.match(/(\d)&#39;(\d{1,2})&quot;[\s\S]{0,80}?(\d{2,3})\s*<span class="lbs">/);
       if (!name || !position) continue;
+      if (futureNames.has(name)) continue;
       rows.push({
         rank: rows.length + 1,
         name,
@@ -180,7 +194,33 @@ async function loadTankathon() {
       });
     }
     if (rows.length < 20) throw new Error("parse failed");
-    return { id: "tankathon", label, ok: true, live: true, rows };
+    // Players who appear only in the by-school lists (marked NR, or labeled for a future draft) are kept
+    // as unranked candidates with no Tankathon rank. The eligibility filter decides whether they stay.
+    const unranked = [];
+    if (schoolSection > 0) {
+      const seen = new Set(rows.map((row) => `${normName(row.name)}|${normSchool(row.college)}`));
+      for (const rowHtml of page.slice(schoolSection).split('<div class="mock-row nfl').slice(1)) {
+        const name = decode(rowHtml.match(/mock-row-name">([^<]+)</)?.[1] || "").trim();
+        const meta = decode(rowHtml.match(/mock-row-school-position">([^<]+)</)?.[1] || "");
+        const [position, college] = meta.split("|").map((x) => x.trim());
+        if (!name || !position) continue;
+        const key = `${normName(name)}|${normSchool(college || "")}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const year = rowHtml.match(/pick-number draft-year">(\d{4})</);
+        const hw = rowHtml.match(/(\d)&#39;(\d{1,2})&quot;[\s\S]{0,80}?(\d{2,3})\s*<span class="lbs">/);
+        unranked.push({
+          rank: null,
+          name,
+          position,
+          college: college || "",
+          heightIn: hw ? Number(hw[1]) * 12 + Number(hw[2]) : null,
+          weightLbs: hw ? Number(hw[3]) : null,
+          futureDraftYear: year ? Number(year[1]) : null,
+        });
+      }
+    }
+    return { id: "tankathon", label, ok: true, live: true, rows, unranked };
   } catch (error) {
     return { id: "tankathon", label, ok: false, live: false, rows: [], note: String(error.message || error) };
   }
@@ -326,9 +366,31 @@ function mergeBoards(sources, prospectsByKey) {
       if (player.weightLbs == null && row.weightLbs != null) player.weightLbs = row.weightLbs;
     }
   }
+  for (const source of sources.filter((s) => s.ok && Array.isArray(s.unranked))) {
+    for (const row of source.unranked) {
+      const key = playerKey(row.name, row.college);
+      if (map.has(key)) continue;
+      const twinKey = [...map.keys()].find((k) => k.split("|")[1] === normSchool(row.college) && k.split("|")[0] === normName(row.name));
+      if (twinKey) continue;
+      map.set(key, {
+        id: key,
+        name: row.name,
+        position: row.position,
+        posGroup: posGroup(row.position),
+        college: row.college,
+        sourceRanks: {},
+        unrankedCandidate: true,
+        futureDraftYear: row.futureDraftYear ?? null,
+        heightIn: row.heightIn ?? null,
+        weightLbs: row.weightLbs ?? null,
+        age: null, forty: null, tenSplit: null, vertical: null, broadJump: null, cone: null, shuttle: null, bench: null,
+        athleticScore: null, productionScore: null, productionGrade: null, athleticismScore: null, athleticismGrade: null, pedigreeScore: null,
+      });
+    }
+  }
   const players = [...map.values()].map((player) => {
     const ranks = Object.values(player.sourceRanks);
-    const averageRank = Math.round((ranks.reduce((a, b) => a + b, 0) / ranks.length) * 10) / 10;
+    const averageRank = ranks.length ? Math.round((ranks.reduce((a, b) => a + b, 0) / ranks.length) * 10) / 10 : null;
     const sourceCount = ranks.length;
     return {
       ...player,
@@ -369,7 +431,7 @@ function mergeBoards(sources, prospectsByKey) {
   }
   const rescored = collapsed.map((player) => {
     const ranks = Object.values(player.sourceRanks);
-    const averageRank = Math.round((ranks.reduce((a, b) => a + b, 0) / ranks.length) * 10) / 10;
+    const averageRank = ranks.length ? Math.round((ranks.reduce((a, b) => a + b, 0) / ranks.length) * 10) / 10 : null;
     return {
       ...player,
       sourceCount: ranks.length,

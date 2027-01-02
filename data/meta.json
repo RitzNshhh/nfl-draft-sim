@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T18:54:05.078Z",
-  "boardPlayers": 308,
-  "aggregatedPlayers": 154,
+  "updatedAt": "2027-01-02T09:40:57.200Z",
+  "boardPlayers": 233,
+  "aggregatedPlayers": 134,
   "orderPicks": 257,
   "sources": [
     {
@@ -17,7 +17,7 @@
       "label": "Tankathon big board",
       "ok": true,
       "live": true,
-      "count": 706,
+      "count": 171,
       "note": null
     },
     {
@@ -45,6 +45,6 @@
       "note": "The public board could not be read on this refresh."
     }
   ],
-  "eligibilityUpdatedAt": "2027-01-02T01:45:08.759Z",
-  "eligibilityNote": "The board keeps projected draftable seniors, redshirt juniors, and juniors. Undeclared underclassmen stay marked until the January 19 deadline, a return to school, or the official early-entry list removes them."
+  "eligibilityUpdatedAt": "2027-01-02T09:41:36.407Z",
+  "eligibilityNote": "The board keeps players who are eligible for the 2027 draft: seniors and players out of eligibility, and underclassmen who have declared. Players who announced a return to school are removed, and players who are not yet three years out of high school are removed. Eligible underclassmen who have not announced stay only while at least one public big board ranks them, tagged Undeclared, and drop off after the January 28 championship deadline if they have not declared."
 }

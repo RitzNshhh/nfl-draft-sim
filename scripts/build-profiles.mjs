@@ -297,6 +297,8 @@ function readOptionalCsv(path) {
 
 
 // ---------- style-based comparisons (college production + body type + draft range) ----------
+// "Boise St." and "Boise State" used to split into two ids; older derived files still use the short form.
+const legacyId = (id) => String(id || "").replace(/\|boise state$/, "|boise st");
 const compHistory = JSON.parse(readFileSync(join(dataDir, "current", "comp_history.json"), "utf8")).players;
 let prospectCollege = {};
 let prospectSizes = {};
@@ -332,24 +334,72 @@ for (const row of snapshot) {
 const declared = new Set((eligibility.declared || []).map((row) => normName(row.name)));
 const returners = new Set((eligibility.returners || []).map((row) => normName(typeof row === "string" ? row : row.name)));
 const deadline = eligibility.deadlines?.application || "2027-01-19";
-const afterDeadline = new Date().toISOString().slice(0, 10) > deadline;
+const finalDeadline = eligibility.deadlines?.championshipApplication || "2027-01-28";
+const today = new Date().toISOString().slice(0, 10);
+const afterDeadline = today > deadline;
+// After the championship-game deadline (January 28) every undeclared underclassman is out.
+const afterFinalDeadline = today > finalDeadline;
+
+// Per-player eligibility facts (data/current/eligibility_players.json), kept current by refresh-eligibility.mjs.
+let eligibilityFacts = [];
+try {
+  eligibilityFacts = JSON.parse(readFileSync(join(dataDir, "current", "eligibility_players.json"), "utf8")).players || [];
+} catch {
+  eligibilityFacts = [];
+}
+const factsById = new Map(eligibilityFacts.map((row) => [row.id, row]));
+const factsByName = new Map();
+for (const row of eligibilityFacts) {
+  const key = normName(row.name);
+  if (!factsByName.has(key)) factsByName.set(key, []);
+  factsByName.get(key).push(row);
+}
+function factsFor(player) {
+  if (factsById.has(player.id)) return factsById.get(player.id);
+  const rows = factsByName.get(normName(player.name)) || [];
+  return rows.find((row) => normSchool(row.college) === normSchool(player.college)) || (rows.length === 1 ? rows[0] : null);
+}
 
 function candidateFor(player) {
   const rows = candidateByName.get(normName(player.name)) || [];
   return rows.find((row) => normSchool(row.school) === normSchool(player.college)) || rows[0] || null;
 }
 
-function eligible(player) {
+// Eligibility for the 2027 draft:
+//  - ineligible: not three years removed from high school (high school class 2025 or later) -> off the board
+//  - returning: announced a return to school -> off the board
+//  - declared: underclassman who announced for the draft -> on the board
+//  - senior: senior or out of eligibility -> on the board
+//  - undeclared: eligible underclassman with no announcement -> on the board only while at least one public
+//    big board ranks him, tagged Undeclared; dropped after the January 28 deadline if still undeclared.
+const eligibilityRemovals = [];
+function eligibilityFor(player) {
   const name = normName(player.name);
-  if (returners.has(name)) return false;
+  const facts = factsFor(player);
+  const ranked = (player.sourceCount || 0) > 0;
+  if (facts) {
+    const status = facts.status;
+    if (status === "ineligible") return { keep: false, reason: "ineligible", status };
+    if (status === "returning") return { keep: false, reason: "returning", status };
+    if (status === "declared") return { keep: true, status, label: facts.mustDeclare ? "Declared underclassman" : "Declared" };
+    if (status === "senior") return { keep: true, status, label: "Senior" };
+    if (status === "undeclared") {
+      if (afterFinalDeadline) return { keep: false, reason: "undeclared after deadline", status };
+      if (!ranked) return { keep: false, reason: "undeclared and unranked", status };
+      return { keep: true, status, label: "Undeclared underclassman", undeclared: true };
+    }
+  }
+  // No eligibility facts yet (a player new to the boards): fall back to public signals.
+  if (returners.has(name)) return { keep: false, reason: "returning", status: "returning" };
+  if (player.futureDraftYear && player.futureDraftYear > 2027) return { keep: false, reason: "ineligible", status: "ineligible" };
   const row = candidateFor(player);
   const classYear = num(row?.class_year);
-  const isDeclared = declared.has(name);
-  if (classYear != null && classYear >= 4) return true;
-  if (isDeclared) return true;
-  if (classYear != null && classYear <= 2) return false;
-  if (afterDeadline && classYear != null && classYear < 4 && !isDeclared) return false;
-  return true;
+  if (declared.has(name)) return { keep: true, status: "declared", label: "Declared underclassman" };
+  if (classYear != null && classYear >= 4) return { keep: true, status: "senior", label: "Senior" };
+  if (classYear != null && classYear <= 2) return { keep: false, reason: "ineligible", status: "ineligible" };
+  if (!ranked) return { keep: false, reason: "unverified and unranked", status: "unknown" };
+  if (afterFinalDeadline) return { keep: false, reason: "undeclared after deadline", status: "unknown" };
+  return { keep: true, status: "unknown", label: "Undeclared underclassman", undeclared: true, unverified: true };
 }
 
 function rawProduction(group, row) {
@@ -390,14 +440,18 @@ for (const row of combine) {
 
 const kept = [];
 for (const player of board.players) {
-  if (!eligible(player)) continue;
+  const verdict = eligibilityFor(player);
+  if (!verdict.keep) {
+    eligibilityRemovals.push({ name: player.name, college: player.college, reason: verdict.reason });
+    continue;
+  }
   const row = candidateFor(player);
   const extra = snapshotByName.get(normName(player.name)) || null;
   const stats = extra || row;
   const group = posGroup(player.posGroup || player.position);
   const classYear = num(row?.class_year);
-  const isDeclared = declared.has(normName(player.name));
-  const underclass = classYear != null && classYear < 4;
+  const isDeclared = verdict.status === "declared";
+  const underclass = Boolean(verdict.undeclared);
   const next = {
     ...player,
     classYear,
@@ -414,7 +468,7 @@ for (const player of board.players) {
     defSacks: num(stats?.def_sacks),
     defTfl: num(stats?.def_tfl),
     defInt: num(stats?.def_int),
-    eligibility: isDeclared ? "Declared underclassman" : underclass ? "Undeclared underclassman" : classYear != null && classYear >= 4 ? "Senior" : "Projected draftable",
+    eligibility: verdict.label,
     undeclared: Boolean(underclass && !isDeclared),
   };
   if (next.age == null && num(extra?.age_at_draft) != null) next.age = num(extra.age_at_draft);
@@ -432,8 +486,8 @@ for (const player of board.players) {
     next.athleticismScore = next.athleticScore;
     next.athleticismGrade = letter(Math.min(99, next.athleticScore * 10));
   }
-  const collegeEntry = prospectCollege[next.id] || null;
-  const measured = prospectSizes[next.id] || {};
+  const collegeEntry = prospectCollege[next.id] || prospectCollege[legacyId(next.id)] || null;
+  const measured = prospectSizes[next.id] || prospectSizes[legacyId(next.id)] || {};
   if (next.heightIn == null && measured.ht != null) next.heightIn = measured.ht;
   if (next.weightLbs == null && measured.wt != null) next.weightLbs = measured.wt;
   const minWeight = ["OT", "IOL", "OL", "OT/IOL", "DL", "TE"].includes(group) ? 210 : ["EDGE", "LB", "LB/EDGE", "QB"].includes(group) ? 180 : 160;
@@ -492,7 +546,7 @@ function testedAthleticism(player) {
   });
 }
 for (const player of kept) {
-  const row = nflProj[player.id];
+  const row = nflProj[player.id] || nflProj[legacyId(player.id)];
   player.floorComp = row?.floor || null;
   player.ceilingComp = row?.ceiling || null;
   player.projectionLine = null;
@@ -535,7 +589,7 @@ if (trend) {
   const scored = rankedPlayers.map((player) => {
     const cons = player.aggregatedRank;
     const g = athGroup(player.posGroup);
-    const row = nflProj[player.id];
+    const row = nflProj[player.id] || nflProj[legacyId(player.id)];
     const tested = testedAthleticism(player);
     const ath = tested ? tested.score : null;   // predicted athleticism no longer moves anyone
     const values = {
@@ -572,6 +626,15 @@ for (const player of kept) {
   delete player.compRank;
   delete player.compGroup;
 }
+// Players no public big board ranks go after every ranked player, ordered by college production.
+const rankedSort = kept.filter((player) => player.sortRank != null).map((player) => player.sortRank);
+let tail = (rankedSort.length ? Math.max(...rankedSort) : 0) + 1;
+const unrankedKept = kept.filter((player) => player.sortRank == null).sort((a, b) => (b.productionScore ?? -1) - (a.productionScore ?? -1) || a.name.localeCompare(b.name));
+for (const player of unrankedKept) {
+  player.sortRank = Math.round(tail * 10) / 10;
+  player.unranked = true;
+  tail += 1;
+}
 kept.sort((a, b) => a.sortRank - b.sortRank || a.name.localeCompare(b.name));
 
 board.players = kept;
@@ -586,4 +649,8 @@ meta.eligibilityUpdatedAt = eligibility.updatedAt;
 meta.eligibilityNote = eligibility.note;
 writeFileSync(join(dataDir, "meta.json"), JSON.stringify(meta, null, 2));
 
-console.log(`profiles: ${kept.length} eligible players, ${aggregated.length} aggregated, deadline passed ${afterDeadline}`);
+const removalCounts = {};
+for (const row of eligibilityRemovals) removalCounts[row.reason] = (removalCounts[row.reason] || 0) + 1;
+console.log(`profiles: ${kept.length} eligible players, ${aggregated.length} aggregated, deadline passed ${afterDeadline}, final deadline passed ${afterFinalDeadline}`);
+console.log(`eligibility removals: ${eligibilityRemovals.length} ${JSON.stringify(removalCounts)}`);
+writeFileSync(join(dataDir, "generated", "eligibility_removals.json"), JSON.stringify(eligibilityRemovals, null, 1));
