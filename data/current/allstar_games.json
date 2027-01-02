@@ -1,0 +1,2991 @@
+{
+ "draftYear": 2027,
+ "collectedAt": "2027-01-02",
+ "note": "Public 2027 pre-draft all-star invitations and acceptances. An empty list means no participation was found in the checked sources. Announcements are still underway. No 2027 NFLPA Collegiate Bowl roster was found.",
+ "players": [
+  {
+   "id": "jeremiah smith|ohio state",
+   "name": "Jeremiah Smith",
+   "college": "Ohio State",
+   "allstar_games": []
+  },
+  {
+   "id": "leonard moore|notre dame",
+   "name": "Leonard Moore",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "charlie becker|indiana",
+   "name": "Charlie Becker",
+   "college": "Indiana",
+   "allstar_games": []
+  },
+  {
+   "id": "colin simmons|texas",
+   "name": "Colin Simmons",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "drew mestemaker|oklahoma state",
+   "name": "Drew Mestemaker",
+   "college": "Oklahoma State",
+   "allstar_games": []
+  },
+  {
+   "id": "dylan stewart|south carolina",
+   "name": "Dylan Stewart",
+   "college": "South Carolina",
+   "allstar_games": []
+  },
+  {
+   "id": "xavier gilliam|tennessee",
+   "name": "Xavier Gilliam",
+   "college": "Tennessee",
+   "allstar_games": []
+  },
+  {
+   "id": "cj carr|notre dame",
+   "name": "CJ Carr",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "austin simmons|missouri",
+   "name": "Austin Simmons",
+   "college": "Missouri",
+   "allstar_games": []
+  },
+  {
+   "id": "jordan seaton|lsu",
+   "name": "Jordan Seaton",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "chris cole|georgia",
+   "name": "Chris Cole",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "ashton hampton|clemson",
+   "name": "Ashton Hampton",
+   "college": "Clemson",
+   "allstar_games": []
+  },
+  {
+   "id": "zereoue williams|utah",
+   "name": "Zereoue Williams",
+   "college": "Utah",
+   "allstar_games": []
+  },
+  {
+   "id": "ellis robinson|georgia",
+   "name": "Ellis Robinson IV",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "will echoles|mississippi",
+   "name": "Will Echoles",
+   "college": "Mississippi",
+   "allstar_games": []
+  },
+  {
+   "id": "trevor lauck|iowa",
+   "name": "Trevor Lauck",
+   "college": "Iowa",
+   "allstar_games": []
+  },
+  {
+   "id": "jadan baugh|florida",
+   "name": "Jadan Baugh",
+   "college": "Florida",
+   "allstar_games": []
+  },
+  {
+   "id": "greg johnson|minnesota",
+   "name": "Greg Johnson",
+   "college": "Minnesota",
+   "allstar_games": []
+  },
+  {
+   "id": "boubacar traore|notre dame",
+   "name": "Boubacar Traore",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "jackson harris|lsu",
+   "name": "Jackson Harris",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "lance heard|kentucky",
+   "name": "Lance Heard",
+   "college": "Kentucky",
+   "allstar_games": []
+  },
+  {
+   "id": "reed harris|arizona state",
+   "name": "Reed Harris",
+   "college": "Arizona State",
+   "allstar_games": []
+  },
+  {
+   "id": "kelley jones|mississippi state",
+   "name": "Kelley Jones",
+   "college": "Mississippi State",
+   "allstar_games": []
+  },
+  {
+   "id": "treydez green|lsu",
+   "name": "Trey'Dez Green",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "aj holmes|texas tech",
+   "name": "A.J. Holmes Jr",
+   "college": "Texas Tech",
+   "allstar_games": []
+  },
+  {
+   "id": "nick marsh|indiana",
+   "name": "Nick Marsh",
+   "college": "Indiana",
+   "allstar_games": []
+  },
+  {
+   "id": "kj bolden|georgia",
+   "name": "KJ Bolden",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "kyngstonn viliamuasa|notre dame",
+   "name": "Kyngstonn Viliamu-Asa",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "darian mensah|miami",
+   "name": "Darian Mensah",
+   "college": "Miami (FL)",
+   "allstar_games": []
+  },
+  {
+   "id": "tae johnson|notre dame",
+   "name": "Tae Johnson",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "ty benefield|lsu",
+   "name": "Ty Benefield",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "kj duff|rutgers",
+   "name": "KJ Duff",
+   "college": "Rutgers",
+   "allstar_games": []
+  },
+  {
+   "id": "will heldt|clemson",
+   "name": "Will Heldt",
+   "college": "Clemson",
+   "allstar_games": []
+  },
+  {
+   "id": "jelani mcdonald|texas",
+   "name": "Jelani McDonald",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "devan thompkins|alabama",
+   "name": "Devan Thompkins",
+   "college": "Alabama",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "trinidad chambliss|mississippi",
+   "name": "Trinidad Chambliss",
+   "college": "Mississippi",
+   "allstar_games": []
+  },
+  {
+   "id": "jamari johnson|oregon",
+   "name": "Jamari Johnson",
+   "college": "Oregon",
+   "allstar_games": []
+  },
+  {
+   "id": "elijah paige|usc",
+   "name": "Elijah Paige",
+   "college": "USC",
+   "allstar_games": []
+  },
+  {
+   "id": "luke reynolds|virginia tech",
+   "name": "Luke Reynolds",
+   "college": "Virginia Tech",
+   "allstar_games": []
+  },
+  {
+   "id": "trevor goosby|texas",
+   "name": "Trevor Goosby",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "yhonzae pierre|alabama",
+   "name": "Yhonzae Pierre",
+   "college": "Alabama",
+   "allstar_games": []
+  },
+  {
+   "id": "audavion collins|penn state",
+   "name": "Audavion Collins",
+   "college": "Penn State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "jordan hall|georgia",
+   "name": "Jordan Hall",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "jordan ross|lsu",
+   "name": "Jordan Ross",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "samuel omosigho|ucla",
+   "name": "Samuel Omosigho",
+   "college": "UCLA",
+   "allstar_games": []
+  },
+  {
+   "id": "amauri washington|oregon",
+   "name": "A'Mauri Washington",
+   "college": "Oregon",
+   "allstar_games": []
+  },
+  {
+   "id": "cayden green|missouri",
+   "name": "Cayden Green",
+   "college": "Missouri",
+   "allstar_games": []
+  },
+  {
+   "id": "david stone|oklahoma",
+   "name": "David Stone",
+   "college": "Oklahoma",
+   "allstar_games": []
+  },
+  {
+   "id": "anthonie knapp|notre dame",
+   "name": "Anthonie Knapp",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "sebastian cheeks|wisconsin",
+   "name": "Sebastian Cheeks",
+   "college": "Wisconsin",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "arch manning|texas",
+   "name": "Arch Manning",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "ahmad moten|miami",
+   "name": "Ahmad Moten Sr.",
+   "college": "Miami (FL)",
+   "allstar_games": []
+  },
+  {
+   "id": "ify obidegwu|oregon",
+   "name": "Ify Obidegwu",
+   "college": "Oregon",
+   "allstar_games": []
+  },
+  {
+   "id": "junior sherrill|vanderbilt",
+   "name": "Junior Sherrill",
+   "college": "Vanderbilt",
+   "allstar_games": []
+  },
+  {
+   "id": "princewill umanmielen|lsu",
+   "name": "Princewill Umanmielen",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "anthony boswell|houston",
+   "name": "Anthony Boswell",
+   "college": "Houston",
+   "allstar_games": []
+  },
+  {
+   "id": "kingston lopa|california",
+   "name": "Kingston Lopa",
+   "college": "California",
+   "allstar_games": []
+  },
+  {
+   "id": "wyatt young|oklahoma state",
+   "name": "Wyatt Young",
+   "college": "Oklahoma State",
+   "allstar_games": []
+  },
+  {
+   "id": "ryan wingo|texas",
+   "name": "Ryan Wingo",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "vicari swain|south carolina",
+   "name": "Vicari Swain",
+   "college": "South Carolina",
+   "allstar_games": []
+  },
+  {
+   "id": "cam coleman|texas",
+   "name": "Cam Coleman",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "justin scott|miami",
+   "name": "Justin Scott",
+   "college": "Miami (FL)",
+   "allstar_games": []
+  },
+  {
+   "id": "maraad watson|texas",
+   "name": "Maraad Watson",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "brauntae johnson|notre dame",
+   "name": "Brauntae Johnson",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "ryan colemanwilliams|alabama",
+   "name": "Ryan Coleman-Williams",
+   "college": "Alabama",
+   "allstar_games": []
+  },
+  {
+   "id": "deuce alexander|mississippi",
+   "name": "Deuce Alexander",
+   "college": "Mississippi",
+   "allstar_games": []
+  },
+  {
+   "id": "guerby lambert|notre dame",
+   "name": "Guerby Lambert",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "jaylen mcclain|ohio state",
+   "name": "Jaylen McClain",
+   "college": "Ohio State",
+   "allstar_games": []
+  },
+  {
+   "id": "austin siereveld|ohio state",
+   "name": "Austin Siereveld",
+   "college": "Ohio State",
+   "allstar_games": []
+  },
+  {
+   "id": "clev lubin|louisville",
+   "name": "Clev Lubin",
+   "college": "Louisville",
+   "allstar_games": []
+  },
+  {
+   "id": "emmanuel oyebadejo|florida",
+   "name": "Emmanuel Oyebadejo",
+   "college": "Florida",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "matayo uiagalelei|oregon",
+   "name": "Matayo Uiagalelei",
+   "college": "Oregon",
+   "allstar_games": []
+  },
+  {
+   "id": "earnest greene|georgia",
+   "name": "Earnest Greene III",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "kewan lacy|mississippi",
+   "name": "Kewan Lacy",
+   "college": "Mississippi",
+   "allstar_games": []
+  },
+  {
+   "id": "jalen mayo|houston",
+   "name": "Jalen Mayo",
+   "college": "Houston",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "carter smith|indiana",
+   "name": "Carter Smith",
+   "college": "Indiana",
+   "allstar_games": []
+  },
+  {
+   "id": "sammy brown|clemson",
+   "name": "Sammy Brown",
+   "college": "Clemson",
+   "allstar_games": []
+  },
+  {
+   "id": "bear alexander|oregon",
+   "name": "Bear Alexander",
+   "college": "Oregon",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "jayden maiava|usc",
+   "name": "Jayden Maiava",
+   "college": "USC",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "andrew marshall|nebraska",
+   "name": "Andrew Marshall",
+   "college": "Nebraska",
+   "allstar_games": []
+  },
+  {
+   "id": "luke montgomery|ohio state",
+   "name": "Luke Montgomery",
+   "college": "Ohio State",
+   "allstar_games": []
+  },
+  {
+   "id": "wayshawn parker|utah",
+   "name": "Wayshawn Parker",
+   "college": "Utah",
+   "allstar_games": []
+  },
+  {
+   "id": "sahir west|ucla",
+   "name": "Sahir West",
+   "college": "UCLA",
+   "allstar_games": []
+  },
+  {
+   "id": "lawson luckie|georgia",
+   "name": "Lawson Luckie",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "braden pegan|utah",
+   "name": "Braden Pegan",
+   "college": "Utah",
+   "allstar_games": []
+  },
+  {
+   "id": "jide abasiri|usc",
+   "name": "Jide Abasiri",
+   "college": "USC",
+   "allstar_games": []
+  },
+  {
+   "id": "conner weigman|houston",
+   "name": "Conner Weigman",
+   "college": "Houston",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "jyaire hill|michigan",
+   "name": "Jyaire Hill",
+   "college": "Michigan",
+   "allstar_games": []
+  },
+  {
+   "id": "melvin siani|texas",
+   "name": "Melvin Siani",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "jordan faison|notre dame",
+   "name": "Jordan Faison",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "keyjuan brown|louisville",
+   "name": "Keyjuan Brown",
+   "college": "Louisville",
+   "allstar_games": []
+  },
+  {
+   "id": "rasheem biles|texas",
+   "name": "Rasheem Biles",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "damon wilson|miami",
+   "name": "Damon Wilson II",
+   "college": "Miami",
+   "allstar_games": []
+  },
+  {
+   "id": "kenyatta jackson|ohio state",
+   "name": "Kenyatta Jackson",
+   "college": "Ohio State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "tavion gadson|kentucky",
+   "name": "Tavion Gadson",
+   "college": "Kentucky",
+   "allstar_games": []
+  },
+  {
+   "id": "niki prongos|stanford",
+   "name": "Niki Prongos",
+   "college": "Stanford",
+   "allstar_games": []
+  },
+  {
+   "id": "jelani thurman|north carolina",
+   "name": "Jelani Thurman",
+   "college": "North Carolina",
+   "allstar_games": []
+  },
+  {
+   "id": "marquise lightfoot|miami",
+   "name": "Marquise Lightfoot",
+   "college": "Miami (FL)",
+   "allstar_games": []
+  },
+  {
+   "id": "tony rojas|penn state",
+   "name": "Tony Rojas",
+   "college": "Penn State",
+   "allstar_games": []
+  },
+  {
+   "id": "luke talich|notre dame",
+   "name": "Luke Talich",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "rocky beers|oklahoma",
+   "name": "Rocky Beers",
+   "college": "Oklahoma",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://www.allaccessfootball.com/p/panini-senior-bowl-2027-invite-tracker"
+    },
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "zabien brown|alabama",
+   "name": "Zabien Brown",
+   "college": "Alabama",
+   "allstar_games": []
+  },
+  {
+   "id": "iapani laloulu|oregon",
+   "name": "Iapani Laloulu",
+   "college": "Oregon",
+   "allstar_games": []
+  },
+  {
+   "id": "john nestor|minnesota",
+   "name": "John Nestor",
+   "college": "Minnesota",
+   "allstar_games": []
+  },
+  {
+   "id": "howard sampson|texas tech",
+   "name": "Howard Sampson",
+   "college": "Texas Tech",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "jamari sharpe|indiana",
+   "name": "Jamari Sharpe",
+   "college": "Indiana",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "marlin dean|uab",
+   "name": "Marlin Dean",
+   "college": "UAB",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "dj mckinney|notre dame",
+   "name": "DJ McKinney",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "brendan sorsby|texas tech",
+   "name": "Brendan Sorsby",
+   "college": "Texas Tech",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "kayin lee|tennessee",
+   "name": "Kayin Lee",
+   "college": "Tennessee",
+   "allstar_games": []
+  },
+  {
+   "id": "tobi osunsanmi|indiana",
+   "name": "Tobi Osunsanmi",
+   "college": "Indiana",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "fred johnson|south carolina",
+   "name": "Fred Johnson",
+   "college": "South Carolina",
+   "allstar_games": []
+  },
+  {
+   "id": "brice pollock|texas tech",
+   "name": "Brice Pollock",
+   "college": "Texas Tech",
+   "allstar_games": []
+  },
+  {
+   "id": "makilan thomas|virginia",
+   "name": "Makilan Thomas",
+   "college": "Virginia",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "jacarrius peak|south carolina",
+   "name": "Jacarrius Peak",
+   "college": "South Carolina",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://www.allaccessfootball.com/p/panini-senior-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "jackson bennee|utah",
+   "name": "Jackson Bennee",
+   "college": "Utah",
+   "allstar_games": []
+  },
+  {
+   "id": "evan tengesdahl|cincinnati",
+   "name": "Evan Tengesdahl",
+   "college": "Cincinnati",
+   "allstar_games": []
+  },
+  {
+   "id": "zeke berry|michigan",
+   "name": "Zeke Berry",
+   "college": "Michigan",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "coleton price|kentucky",
+   "name": "Coleton Price",
+   "college": "Kentucky",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "dylan riley|boise state",
+   "name": "Dylan Riley",
+   "college": "Boise State",
+   "allstar_games": []
+  },
+  {
+   "id": "evan link|michigan",
+   "name": "Evan Link",
+   "college": "Michigan",
+   "allstar_games": []
+  },
+  {
+   "id": "bray hubbard|alabama",
+   "name": "Bray Hubbard",
+   "college": "Alabama",
+   "allstar_games": []
+  },
+  {
+   "id": "mike matthews|tennessee",
+   "name": "Mike Matthews",
+   "college": "Tennessee",
+   "allstar_games": []
+  },
+  {
+   "id": "justin bowick|oklahoma state",
+   "name": "Justin Bowick",
+   "college": "Oklahoma State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    },
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/shriners-childrens-east-west-bowl"
+    }
+   ]
+  },
+  {
+   "id": "francis brewu|notre dame",
+   "name": "Francis Brewu",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "koi perich|oregon",
+   "name": "Koi Perich",
+   "college": "Oregon",
+   "allstar_games": []
+  },
+  {
+   "id": "nate frazier|georgia",
+   "name": "Nate Frazier",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "lj martin|byu",
+   "name": "LJ Martin",
+   "college": "BYU",
+   "allstar_games": []
+  },
+  {
+   "id": "john henry daley|michigan",
+   "name": "John Henry Daley",
+   "college": "Michigan",
+   "allstar_games": []
+  },
+  {
+   "id": "peyton bowen|oklahoma",
+   "name": "Peyton Bowen",
+   "college": "Oklahoma",
+   "allstar_games": []
+  },
+  {
+   "id": "roger carreon|boise state",
+   "name": "Roger Carreon",
+   "college": "Boise St.",
+   "allstar_games": []
+  },
+  {
+   "id": "willie rodriguez|kentucky",
+   "name": "Willie Rodriguez",
+   "college": "Kentucky",
+   "allstar_games": []
+  },
+  {
+   "id": "drew azzopardi|washington",
+   "name": "Drew Azzopardi",
+   "college": "Washington",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "brandon baker|texas",
+   "name": "Brandon Baker",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "terrance carter|texas tech",
+   "name": "Terrance Carter Jr.",
+   "college": "Texas Tech",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "horace lockett|ucf",
+   "name": "Horace Lockett",
+   "college": "UCF",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://www.allaccessfootball.com/p/panini-senior-bowl-2027-invite-tracker"
+    },
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/shriners-childrens-east-west-bowl"
+    }
+   ]
+  },
+  {
+   "id": "samson okunlola|miami",
+   "name": "Samson Okunlola",
+   "college": "Miami (FL)",
+   "allstar_games": []
+  },
+  {
+   "id": "pj williams|smu",
+   "name": "PJ Williams",
+   "college": "SMU",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "dwight phillips|georgia",
+   "name": "Dwight Phillips Jr.",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "will whitson|mississippi state",
+   "name": "Will Whitson",
+   "college": "Miss. State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "owen chambliss|nebraska",
+   "name": "Owen Chambliss",
+   "college": "Nebraska",
+   "allstar_games": []
+  },
+  {
+   "id": "raylen wilson|georgia",
+   "name": "Raylen Wilson",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "ian geffrard|texas",
+   "name": "Ian Geffrard",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "robert fitzgerald|northwestern",
+   "name": "Robert Fitzgerald",
+   "college": "Northwestern",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/shriners-childrens-east-west-bowl"
+    }
+   ]
+  },
+  {
+   "id": "isaac brown|louisville",
+   "name": "Isaac Brown",
+   "college": "Louisville",
+   "allstar_games": []
+  },
+  {
+   "id": "jaray bledsoe|mississippi state",
+   "name": "Jaray Bledsoe",
+   "college": "Miss. State",
+   "allstar_games": []
+  },
+  {
+   "id": "oj frederique|miami",
+   "name": "OJ Frederique Jr.",
+   "college": "Miami",
+   "allstar_games": []
+  },
+  {
+   "id": "emerson mandell|wisconsin",
+   "name": "Emerson Mandell",
+   "college": "Wisconsin",
+   "allstar_games": []
+  },
+  {
+   "id": "mckale boley|virginia",
+   "name": "McKale Boley",
+   "college": "Virginia",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "tj dottery|lsu",
+   "name": "TJ Dottery",
+   "college": "LSU",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "mark fletcher|miami",
+   "name": "Mark Fletcher Jr.",
+   "college": "Miami",
+   "allstar_games": []
+  },
+  {
+   "id": "ian moore|ohio state",
+   "name": "Ian Moore",
+   "college": "Ohio State",
+   "allstar_games": []
+  },
+  {
+   "id": "shadre hurst|houston",
+   "name": "Shadre Hurst",
+   "college": "Houston",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "sam leavitt|lsu",
+   "name": "Sam Leavitt",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "teitum tuioti|oregon",
+   "name": "Teitum Tuioti",
+   "college": "Oregon",
+   "allstar_games": []
+  },
+  {
+   "id": "dominick mckinley|lsu",
+   "name": "Dominick McKinley",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "rabbit evans|utah",
+   "name": "Rabbit Evans",
+   "college": "Utah",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "landon woodard|illinois st",
+   "name": "Landon Woodard",
+   "college": "Illinois St.",
+   "allstar_games": []
+  },
+  {
+   "id": "miqui humphreygrace|kentucky",
+   "name": "Mi'Qui. Humphrey-Grace",
+   "college": "Kentucky",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "ben roberts|texas tech",
+   "name": "Ben Roberts",
+   "college": "Texas Tech",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "whit weeks|lsu",
+   "name": "Whit Weeks",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "mateen ibirogba|texas tech",
+   "name": "Mateen Ibirogba",
+   "college": "Texas Tech",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "bo mascoe|texas",
+   "name": "Bo Mascoe",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "carlos hernandez|wake forest",
+   "name": "Carlos Hernandez",
+   "college": "Wake Forest",
+   "allstar_games": []
+  },
+  {
+   "id": "collin dixon|illinois",
+   "name": "Collin Dixon",
+   "college": "Illinois",
+   "allstar_games": []
+  },
+  {
+   "id": "cj heard|vanderbilt",
+   "name": "CJ Heard",
+   "college": "Vanderbilt",
+   "allstar_games": []
+  },
+  {
+   "id": "darren agu|new mexico",
+   "name": "Darren Agu",
+   "college": "New Mexico",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "cooper barkate|miami",
+   "name": "Cooper Barkate",
+   "college": "Miami",
+   "allstar_games": []
+  },
+  {
+   "id": "justice haynes|georgia tech",
+   "name": "Justice Haynes",
+   "college": "Georgia Tech",
+   "allstar_games": []
+  },
+  {
+   "id": "javan robinson|wisconsin",
+   "name": "Javan Robinson",
+   "college": "Wisconsin",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "chris marshall|arkansas",
+   "name": "Chris Marshall",
+   "college": "Arkansas",
+   "allstar_games": []
+  },
+  {
+   "id": "cody sigler|auburn",
+   "name": "Cody Sigler",
+   "college": "Auburn",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "desean bishop|tennessee",
+   "name": "DeSean Bishop",
+   "college": "Tennessee",
+   "allstar_games": []
+  },
+  {
+   "id": "jayvion cole|arizona",
+   "name": "Jay'Vion Cole",
+   "college": "Arizona",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "umari hatcher|syracuse",
+   "name": "Umari Hatcher",
+   "college": "Syracuse",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "arion carter|tennessee",
+   "name": "Arion Carter",
+   "college": "Tennessee",
+   "allstar_games": []
+  },
+  {
+   "id": "chris peal|syracuse",
+   "name": "Chris Peal",
+   "college": "Syracuse",
+   "allstar_games": []
+  },
+  {
+   "id": "hollywood smothers|texas",
+   "name": "Hollywood Smothers",
+   "college": "Texas",
+   "allstar_games": []
+  },
+  {
+   "id": "patrick overmyer|houston",
+   "name": "Patrick Overmyer",
+   "college": "Houston",
+   "allstar_games": []
+  },
+  {
+   "id": "jermaine mathews|ohio state",
+   "name": "Jermaine Mathews Jr.",
+   "college": "Ohio State",
+   "allstar_games": []
+  },
+  {
+   "id": "teddy williams|army",
+   "name": "Teddy Williams",
+   "college": "Army",
+   "allstar_games": []
+  },
+  {
+   "id": "amare ferrell|indiana",
+   "name": "Amare Ferrell",
+   "college": "Indiana",
+   "allstar_games": []
+  },
+  {
+   "id": "tamarcus cooley|lsu",
+   "name": "Tamarcus Cooley",
+   "college": "LSU",
+   "allstar_games": []
+  },
+  {
+   "id": "eli bowen|oklahoma",
+   "name": "Eli Bowen",
+   "college": "Oklahoma",
+   "allstar_games": []
+  },
+  {
+   "id": "joe cotton|cincinnati",
+   "name": "Joe Cotton",
+   "college": "Cincinnati",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "keon sabb|alabama",
+   "name": "Keon Sabb",
+   "college": "Alabama",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "tyler thompson|louisville",
+   "name": "Tyler Thompson",
+   "college": "Louisville",
+   "allstar_games": []
+  },
+  {
+   "id": "christian alliegro|ohio state",
+   "name": "Christian Alliegro",
+   "college": "Ohio State",
+   "allstar_games": []
+  },
+  {
+   "id": "duce robinson|florida state",
+   "name": "Duce Robinson",
+   "college": "Florida State",
+   "allstar_games": []
+  },
+  {
+   "id": "gunner stockton|georgia",
+   "name": "Gunner Stockton",
+   "college": "Georgia",
+   "allstar_games": []
+  },
+  {
+   "id": "jacob harris|wisconsin",
+   "name": "Jacob Harris",
+   "college": "Wisconsin",
+   "allstar_games": []
+  },
+  {
+   "id": "blake frazier|michigan",
+   "name": "Blake Frazier",
+   "college": "Michigan",
+   "allstar_games": []
+  },
+  {
+   "id": "justin okoronkwo|south carolina",
+   "name": "Justin Okoronkwo",
+   "college": "South Carolina",
+   "allstar_games": []
+  },
+  {
+   "id": "braelin moore|lsu",
+   "name": "Braelin Moore",
+   "college": "LSU",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "teague andersen|nc state",
+   "name": "Teague Andersen",
+   "college": "NC State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "justin evans|nebraska",
+   "name": "Justin Evans",
+   "college": "Nebraska",
+   "allstar_games": []
+  },
+  {
+   "id": "xavier chaplin|florida state",
+   "name": "Xavier Chaplin",
+   "college": "Florida State",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "ben murawski|michigan state",
+   "name": "Ben Murawski",
+   "college": "Michigan St.",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "tawfiq thomas|georgia tech",
+   "name": "Tawfiq Thomas",
+   "college": "Georgia Tech",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    },
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "wayne knight|ucla",
+   "name": "Wayne Knight",
+   "college": "UCLA",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "anthony smith|minnesota",
+   "name": "Anthony Smith",
+   "college": "Minnesota",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "kam davis|liberty",
+   "name": "Kam Davis",
+   "college": "Liberty",
+   "allstar_games": []
+  },
+  {
+   "id": "anto saka|texas a m",
+   "name": "Anto Saka",
+   "college": "Texas A&M",
+   "allstar_games": []
+  },
+  {
+   "id": "kemari copeland|virginia tech",
+   "name": "Kemari Copeland",
+   "college": "Virginia Tech",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "kip lewis|oklahoma",
+   "name": "Kip Lewis",
+   "college": "Oklahoma",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "tyrique tucker|indiana",
+   "name": "Tyrique Tucker",
+   "college": "Indiana",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "james jones|new mexico st",
+   "name": "James Jones",
+   "college": "New Mexico St.",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "michael molnar|ohio",
+   "name": "Michael Molnar",
+   "college": "Ohio",
+   "allstar_games": []
+  },
+  {
+   "id": "randon fontenette|colorado",
+   "name": "Randon Fontenette",
+   "college": "Colorado",
+   "allstar_games": []
+  },
+  {
+   "id": "faletau satuala|byu",
+   "name": "Faletau Satuala",
+   "college": "BYU",
+   "allstar_games": []
+  },
+  {
+   "id": "tellek lockette|maryland",
+   "name": "Tellek Lockette",
+   "college": "Maryland",
+   "allstar_games": []
+  },
+  {
+   "id": "samuel gbatu|uc davis",
+   "name": "Samuel Gbatu Jr.",
+   "college": "UC-Davis",
+   "allstar_games": [
+    {
+     "game": "American Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/american-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "easton messer|florida atlantic",
+   "name": "Easton Messer",
+   "college": "Florida Atlantic",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    },
+    {
+     "game": "American Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/american-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "stephen daley|indiana",
+   "name": "Stephen Daley",
+   "college": "Indiana",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "tavian combs|new mexico",
+   "name": "Tavian Combs",
+   "college": "New Mexico",
+   "allstar_games": []
+  },
+  {
+   "id": "ty bryant|kentucky",
+   "name": "Ty Bryant",
+   "college": "Kentucky",
+   "allstar_games": []
+  },
+  {
+   "id": "mumu binwahad|unlv",
+   "name": "Mumu Bin-Wahad",
+   "college": "UNLV",
+   "allstar_games": []
+  },
+  {
+   "id": "preston zachman|indiana",
+   "name": "Preston Zachman",
+   "college": "Indiana",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "oran singleton|tulsa",
+   "name": "Oran Singleton Jr.",
+   "college": "Tulsa",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "kevin jennings|smu",
+   "name": "Kevin Jennings",
+   "college": "SMU",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "jalen buckley|western michigan",
+   "name": "Jalen Buckley",
+   "college": "Western Michigan",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "cam cook|west virginia",
+   "name": "Cam Cook",
+   "college": "West Virginia",
+   "allstar_games": []
+  },
+  {
+   "id": "ethan stuhlsatz|wyoming",
+   "name": "Ethan Stuhlsatz",
+   "college": "Wyoming",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "maverick baranowski|minnesota",
+   "name": "Maverick Baranowski",
+   "college": "Minnesota",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "braydon brus|northwestern",
+   "name": "Braydon Brus",
+   "college": "Northwestern",
+   "allstar_games": []
+  },
+  {
+   "id": "chance morrow|buffalo",
+   "name": "Chance Morrow",
+   "college": "Buffalo",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "ethan wesloski|oklahoma state",
+   "name": "Ethan Wesloski",
+   "college": "Oklahoma State",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "tayven jackson|north texas",
+   "name": "Tayven Jackson",
+   "college": "North Texas",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "makai jackson|liberty",
+   "name": "Makai Jackson",
+   "college": "Liberty",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "ibrahim diawara|coastal carolina",
+   "name": "Ibrahim Diawara",
+   "college": "Coastal Carolina",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "amariyun knighten|miami",
+   "name": "Amariyun Knighten",
+   "college": "Miami (OH)",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "prophet brown|usc",
+   "name": "Prophet Brown",
+   "college": "USC",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "jordan gant|akron",
+   "name": "Jordan Gant",
+   "college": "Akron",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "bryce llewellyn|eastern michigan",
+   "name": "Bryce Llewellyn",
+   "college": "Eastern Michigan",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "eric olsen|oregon state",
+   "name": "Eric Olsen",
+   "college": "Oregon State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "josiah freeman|fresno state",
+   "name": "Josiah Freeman",
+   "college": "Fresno State",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "sekou kromah|rutgers",
+   "name": "Sekou Kromah",
+   "college": "Rutgers",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "chase sowell|penn state",
+   "name": "Chase Sowell",
+   "college": "Penn State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "langston hardy|wake forest",
+   "name": "Langston Hardy",
+   "college": "Wake Forest",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "austin romaine|texas tech",
+   "name": "Austin Romaine",
+   "college": "Texas Tech",
+   "allstar_games": []
+  },
+  {
+   "id": "miguel mitchell|arkansas",
+   "name": "Miguel Mitchell",
+   "college": "Arkansas",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "damari alston|tulsa",
+   "name": "Damari Alston",
+   "college": "Tulsa",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "jamare glasker|maryland",
+   "name": "Jamare Glasker",
+   "college": "Maryland",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "makhi hughes|houston",
+   "name": "Makhi Hughes",
+   "college": "Houston",
+   "allstar_games": []
+  },
+  {
+   "id": "tre richardson|louisville",
+   "name": "Tre Richardson",
+   "college": "Louisville",
+   "allstar_games": []
+  },
+  {
+   "id": "dj epps|west virginia",
+   "name": "DJ Epps",
+   "college": "West Virginia",
+   "allstar_games": [
+    {
+     "game": "American Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/american-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "lucky sutton|san diego state",
+   "name": "Lucky Sutton",
+   "college": "San Diego State",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "jaleel skinner|louisville",
+   "name": "Jaleel Skinner",
+   "college": "Louisville",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    },
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "tomiwa durojaiye|south carolina",
+   "name": "Tomiwa Durojaiye",
+   "college": "South Carolina",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "issa ouattara|vanderbilt",
+   "name": "Issa Ouattara",
+   "college": "Vanderbilt",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "chas nimrod|auburn",
+   "name": "Chas Nimrod",
+   "college": "Auburn",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "gavin freeman|baylor",
+   "name": "Gavin Freeman",
+   "college": "Baylor",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    },
+    {
+     "game": "American Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/american-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "toby anene|colorado",
+   "name": "Toby Anene",
+   "college": "Colorado",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "jasper beeler|cincinnati",
+   "name": "Jasper Beeler",
+   "college": "Cincinnati",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "luke lindenmeyer|nebraska",
+   "name": "Luke Lindenmeyer",
+   "college": "Nebraska",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    },
+    {
+     "game": "American Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/american-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "josh hoover|indiana",
+   "name": "Josh Hoover",
+   "college": "Indiana",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "isaiah jones|indiana",
+   "name": "Isaiah Jones",
+   "college": "Indiana",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "isaiah sategna|oklahoma",
+   "name": "Isaiah Sategna III",
+   "college": "Oklahoma",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "nick james|pittsburgh",
+   "name": "Nick James",
+   "college": "Pittsburgh",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "katin houser|illinois",
+   "name": "Katin Houser",
+   "college": "Illinois",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "nick rinaldi|vanderbilt",
+   "name": "Nick Rinaldi",
+   "college": "Vanderbilt",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "theo melin hrstrm|smu",
+   "name": "Theo Melin Öhrström",
+   "college": "SMU",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "ashlynd barker|florida state",
+   "name": "Ashlynd Barker",
+   "college": "Florida State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "rocco nicholl|kent state",
+   "name": "Rocco Nicholl",
+   "college": "Kent State",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "jeremiah hasley|duke",
+   "name": "Jeremiah Hasley",
+   "college": "Duke",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "alex honig|northwestern",
+   "name": "Alex Honig",
+   "college": "Northwestern",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "caleb woodson|alabama",
+   "name": "Caleb Woodson",
+   "college": "Alabama",
+   "allstar_games": []
+  },
+  {
+   "id": "rocco becht|penn state",
+   "name": "Rocco Becht",
+   "college": "Penn State",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "asani redwood|south florida",
+   "name": "Asani Redwood",
+   "college": "South Florida",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "lee beebe|indiana",
+   "name": "Lee Beebe Jr.",
+   "college": "Indiana",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "ishmel atkins|sam houston",
+   "name": "Ishmel Atkins",
+   "college": "Sam Houston",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "evan stewart|oregon",
+   "name": "Evan Stewart",
+   "college": "Oregon",
+   "allstar_games": []
+  },
+  {
+   "id": "miles capers|vanderbilt",
+   "name": "Miles Capers",
+   "college": "Vanderbilt",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "john mateer|oklahoma",
+   "name": "John Mateer",
+   "college": "Oklahoma",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "jordan dwyer|tcu",
+   "name": "Jordan Dwyer",
+   "college": "TCU",
+   "allstar_games": []
+  },
+  {
+   "id": "waymond jordan|usc",
+   "name": "Waymond Jordan",
+   "college": "USC",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "fatutoa henry|alabama",
+   "name": "Fatutoa Henry",
+   "college": "Alabama",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "joey gerlach|minnesota",
+   "name": "Joey Gerlach",
+   "college": "Minnesota",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "devin turner|baylor",
+   "name": "Devin Turner",
+   "college": "Baylor",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "ismael kante|illinois",
+   "name": "Ismael Kante",
+   "college": "Illinois",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "adepoju adebawore|oklahoma",
+   "name": "Adepoju Adebawore",
+   "college": "Oklahoma",
+   "allstar_games": []
+  },
+  {
+   "id": "nick session|new mexico state",
+   "name": "Nick Session",
+   "college": "New Mexico State",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "santana hopper|colorado",
+   "name": "Santana Hopper",
+   "college": "Colorado",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "rayshon luke|fresno state",
+   "name": "Rayshon Luke",
+   "college": "Fresno State",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "billy edwards|north carolina",
+   "name": "Billy Edwards Jr.",
+   "college": "North Carolina",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "isaiah horton|texas a m",
+   "name": "Isaiah Horton",
+   "college": "Texas A&M",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "deandre boykins|florida international",
+   "name": "DeAndre Boykins",
+   "college": "Florida International",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "jontez williams|usc",
+   "name": "Jontez Williams",
+   "college": "USC",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "qua moss|tennessee",
+   "name": "Qua Moss",
+   "college": "Tennessee",
+   "allstar_games": []
+  },
+  {
+   "id": "jahiem lawson|clemson",
+   "name": "Jahiem Lawson",
+   "college": "Clemson",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "daniel harris|california",
+   "name": "Daniel Harris",
+   "college": "California",
+   "allstar_games": []
+  },
+  {
+   "id": "jacob finley|cincinnati",
+   "name": "Jacob Finley",
+   "college": "Cincinnati",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "jakobi jackson|ohio state",
+   "name": "Ja'Kobi Jackson",
+   "college": "Ohio State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "mikai gbayor|florida state",
+   "name": "Mikai Gbayor",
+   "college": "Florida State",
+   "allstar_games": []
+  },
+  {
+   "id": "charles perkins|wisconsin",
+   "name": "Charles Perkins",
+   "college": "Wisconsin",
+   "allstar_games": []
+  },
+  {
+   "id": "brendan flakes|northwestern",
+   "name": "Brendan Flakes",
+   "college": "Northwestern",
+   "allstar_games": []
+  },
+  {
+   "id": "xavier scott|illinois",
+   "name": "Xavier Scott",
+   "college": "Illinois",
+   "allstar_games": []
+  },
+  {
+   "id": "joseph himon|northwestern",
+   "name": "Joseph Himon II",
+   "college": "Northwestern",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "julio humphrey|texas a m",
+   "name": "Julio Humphrey",
+   "college": "Texas A&M",
+   "allstar_games": []
+  },
+  {
+   "id": "trell harris|oklahoma",
+   "name": "Trell Harris",
+   "college": "Oklahoma",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "rod moore|michigan",
+   "name": "Rod Moore",
+   "college": "Michigan",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "malcolm alcorncrowder|smu",
+   "name": "Malcolm Alcorn-Crowder",
+   "college": "SMU",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "evan johnson|byu",
+   "name": "Evan Johnson",
+   "college": "BYU",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "denver harris|unlv",
+   "name": "Denver Harris",
+   "college": "UNLV",
+   "allstar_games": []
+  },
+  {
+   "id": "quintrevion wisner|florida state",
+   "name": "Quintrevion Wisner",
+   "college": "Florida State",
+   "allstar_games": []
+  },
+  {
+   "id": "melkart abou jaoude|north carolina",
+   "name": "Melkart Abou Jaoude",
+   "college": "North Carolina",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "adam trick|texas tech",
+   "name": "Adam Trick",
+   "college": "Texas Tech",
+   "allstar_games": []
+  },
+  {
+   "id": "tre bell|michigan state",
+   "name": "Tre Bell",
+   "college": "Michigan State",
+   "allstar_games": [
+    {
+     "game": "American Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/american-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "ikenna ezeogu|penn state",
+   "name": "Ikenna Ezeogu",
+   "college": "Penn State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "eric singleton|florida",
+   "name": "Eric Singleton Jr.",
+   "college": "Florida",
+   "allstar_games": []
+  },
+  {
+   "id": "jacobie henderson|virginia",
+   "name": "Jacobie Henderson",
+   "college": "Virginia",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "nic anderson|kentucky",
+   "name": "Nic Anderson",
+   "college": "Kentucky",
+   "allstar_games": []
+  },
+  {
+   "id": "tao johnson|ucla",
+   "name": "Tao Johnson",
+   "college": "UCLA",
+   "allstar_games": []
+  },
+  {
+   "id": "drayk bowen|notre dame",
+   "name": "Drayk Bowen",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "james smith|ohio state",
+   "name": "James Smith",
+   "college": "Ohio State",
+   "allstar_games": []
+  },
+  {
+   "id": "rayshawn pleasant|auburn",
+   "name": "Rayshawn Pleasant",
+   "college": "Auburn",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "darris smith|missouri",
+   "name": "Darris Smith",
+   "college": "Missouri",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "christian gray|notre dame",
+   "name": "Christian Gray",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "addison nichols|smu",
+   "name": "Addison Nichols",
+   "college": "SMU",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "aliou bah|lsu",
+   "name": "Aliou Bah",
+   "college": "LSU",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "alvin ebosele|houston",
+   "name": "Alvin Ebosele",
+   "college": "Houston",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "andrew chamblee|smu",
+   "name": "Andrew Chamblee",
+   "college": "SMU",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "anthony donkoh|penn state",
+   "name": "Anthony Donkoh",
+   "college": "Penn State",
+   "allstar_games": []
+  },
+  {
+   "id": "ashton beers|minnesota",
+   "name": "Ashton Beers",
+   "college": "Minnesota",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "cade mcconnell|vanderbilt",
+   "name": "Cade McConnell",
+   "college": "Vanderbilt",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "carson hinzman|ohio state",
+   "name": "Carson Hinzman",
+   "college": "Ohio State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "charles jagusah|notre dame",
+   "name": "Charles Jagusah",
+   "college": "Notre Dame",
+   "allstar_games": []
+  },
+  {
+   "id": "cole best|auburn",
+   "name": "Cole Best",
+   "college": "Auburn",
+   "allstar_games": [
+    {
+     "game": "American Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/american-bowl-2027-invite-tracker"
+    },
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "desmeal leigh|youngstown state",
+   "name": "Desmeal Leigh",
+   "college": "Youngstown State",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "dominick giudice|missouri",
+   "name": "Dominick Giudice",
+   "college": "Missouri",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "elijah pritchett|nebraska",
+   "name": "Elijah Pritchett",
+   "college": "Nebraska",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    },
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/shriners-childrens-east-west-bowl"
+    }
+   ]
+  },
+  {
+   "id": "fisher anderson|stanford",
+   "name": "Fisher Anderson",
+   "college": "Stanford",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "joe cruz|syracuse",
+   "name": "Joe Cruz",
+   "college": "Syracuse",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "judea milon|cincinnati",
+   "name": "Judea Milon",
+   "college": "Cincinnati",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "kwabena asamoah|rutgers",
+   "name": "Kwabena Asamoah",
+   "college": "Rutgers",
+   "allstar_games": []
+  },
+  {
+   "id": "malachi carney|georgia tech",
+   "name": "Malachi Carney",
+   "college": "Georgia Tech",
+   "allstar_games": [
+    {
+     "game": "East-West Shrine Bowl",
+     "status": "accepted",
+     "source_url": "https://shrinersbowl.com/roster/"
+    }
+   ]
+  },
+  {
+   "id": "monroe mills|virginia",
+   "name": "Monroe Mills",
+   "college": "Virginia",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "patrick kutas|mississippi",
+   "name": "Patrick Kutas",
+   "college": "Ole Miss",
+   "allstar_games": [
+    {
+     "game": "Senior Bowl",
+     "status": "accepted",
+     "source_url": "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+    }
+   ]
+  },
+  {
+   "id": "tony nelson|minnesota",
+   "name": "Tony Nelson",
+   "college": "Minnesota",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  },
+  {
+   "id": "tyler needham|rutgers",
+   "name": "Tyler Needham",
+   "college": "Rutgers",
+   "allstar_games": [
+    {
+     "game": "Hula Bowl",
+     "status": "invited",
+     "source_url": "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+    }
+   ]
+  }
+ ]
+}

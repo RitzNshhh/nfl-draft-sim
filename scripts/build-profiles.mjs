@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { mergeAdditionalProspects } from "./additional-prospects.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { archetypeFor, createComparer, ratingGroup, testForProspect } from "./comparisons.mjs";
@@ -312,6 +313,7 @@ try {
 const comparer = createComparer(compHistory);
 
 const board = JSON.parse(readFileSync(join(dataDir, "board.json"), "utf8"));
+const additionalStats = mergeAdditionalProspects(board.players, join(dataDir, "current", "additional_prospects.json"));
 const eligibility = JSON.parse(readFileSync(join(dataDir, "eligibility.json"), "utf8"));
 const candidates = readCsv(join(dataDir, "current", "prospect_candidates_2027.csv"));
 const snapshot = readOptionalCsv(join(dataDir, "current", "prospect_snapshot.csv"));
@@ -356,11 +358,15 @@ for (const row of eligibilityFacts) {
 }
 function factsFor(player) {
   if (factsById.has(player.id)) return factsById.get(player.id);
+  const added = additionalStats.get(player.id);
+  if (added && factsById.has(added.originalId)) return factsById.get(added.originalId);
   const rows = factsByName.get(normName(player.name)) || [];
   return rows.find((row) => normSchool(row.college) === normSchool(player.college)) || (rows.length === 1 ? rows[0] : null);
 }
 
 function candidateFor(player) {
+  const added = additionalStats.get(player.id);
+  if (added) return added;
   const rows = candidateByName.get(normName(player.name)) || [];
   return rows.find((row) => normSchool(row.school) === normSchool(player.college)) || rows[0] || null;
 }
@@ -486,7 +492,8 @@ for (const player of board.players) {
     next.athleticismScore = next.athleticScore;
     next.athleticismGrade = letter(Math.min(99, next.athleticScore * 10));
   }
-  const collegeEntry = prospectCollege[next.id] || prospectCollege[legacyId(next.id)] || null;
+  const originalId = additionalStats.get(next.id)?.originalId;
+  const collegeEntry = prospectCollege[next.id] || prospectCollege[legacyId(next.id)] || (originalId ? prospectCollege[originalId] : null) || null;
   const measured = prospectSizes[next.id] || prospectSizes[legacyId(next.id)] || {};
   if (next.heightIn == null && measured.ht != null) next.heightIn = measured.ht;
   if (next.weightLbs == null && measured.wt != null) next.weightLbs = measured.wt;
@@ -546,7 +553,8 @@ function testedAthleticism(player) {
   });
 }
 for (const player of kept) {
-  const row = nflProj[player.id] || nflProj[legacyId(player.id)];
+  const originalId = additionalStats.get(player.id)?.originalId;
+  const row = nflProj[player.id] || nflProj[legacyId(player.id)] || (originalId ? nflProj[originalId] : null);
   player.floorComp = row?.floor || null;
   player.ceilingComp = row?.ceiling || null;
   player.projectionLine = null;
@@ -589,7 +597,7 @@ if (trend) {
   const scored = rankedPlayers.map((player) => {
     const cons = player.aggregatedRank;
     const g = athGroup(player.posGroup);
-    const row = nflProj[player.id] || nflProj[legacyId(player.id)];
+    const row = nflProj[player.id] || nflProj[legacyId(player.id)] || (additionalStats.has(player.id) ? nflProj[additionalStats.get(player.id).originalId] : null);
     const tested = testedAthleticism(player);
     const ath = tested ? tested.score : null;   // predicted athleticism no longer moves anyone
     const values = {
@@ -627,15 +635,34 @@ for (const player of kept) {
   delete player.compGroup;
 }
 // Players no public big board ranks go after every ranked player, ordered by college production.
-const rankedSort = kept.filter((player) => player.sortRank != null).map((player) => player.sortRank);
+const isUnranked = (player) => player.sortRank == null || (player.unranked === true && !player.sourceCount);
+const rankedSort = kept.filter((player) => !isUnranked(player)).map((player) => player.sortRank);
 let tail = (rankedSort.length ? Math.max(...rankedSort) : 0) + 1;
-const unrankedKept = kept.filter((player) => player.sortRank == null).sort((a, b) => (b.productionScore ?? -1) - (a.productionScore ?? -1) || a.name.localeCompare(b.name));
+const unrankedKept = kept.filter(isUnranked).sort((a, b) => (b.productionScore ?? -1) - (a.productionScore ?? -1) || a.name.localeCompare(b.name));
 for (const player of unrankedKept) {
   player.sortRank = Math.round(tail * 10) / 10;
   player.unranked = true;
   tail += 1;
 }
 kept.sort((a, b) => a.sortRank - b.sortRank || a.name.localeCompare(b.name));
+
+const allstarPath = join(dataDir, "current", "allstar_games.json");
+let allstarPlayers = [];
+try {
+  allstarPlayers = JSON.parse(readFileSync(allstarPath, "utf8")).players || [];
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+const allstarById = new Map(allstarPlayers.map((row) => [row.id, row]));
+for (const player of kept) {
+  const originalId = additionalStats.get(player.id)?.originalId;
+  const sameName = allstarPlayers.filter((row) => normName(row.name) === normName(player.name));
+  const entry = allstarById.get(player.id) || (originalId ? allstarById.get(originalId) : null)
+    || sameName.find((row) => normSchool(row.college) === normSchool(player.college))
+    || (sameName.length === 1 ? sameName[0] : null);
+  // Data only: an empty list means no 2027 all-star participation was found.
+  player.allstar_games = entry ? entry.allstar_games : [];
+}
 
 board.players = kept;
 board.eligibilityUpdatedAt = eligibility.updatedAt;

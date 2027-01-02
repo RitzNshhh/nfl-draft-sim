@@ -23,6 +23,8 @@ Trade offers still use the Jimmy Johnson or Rich Hill chart. Trading up for a qu
 
 Known facts show first on the prospect card. Age, production, and athletic composite come from the weekly snapshot when those fields are present. Combine testing stays in one muted line until the February workouts. The glance line names a play-style archetype, a floor comparison, and a ceiling comparison. Those comparisons match style first, then build, then production and draft range.
 
+Additional eligible seniors and declared underclassmen are saved in `data/current/additional_prospects.json`. Every profile build restores them without duplicating players already on the board, then applies the same eligibility filter. They are ordered with the other unranked players by college production and receive late-round comparisons from the site's own comparison model. `data/current/allstar_games.json` records public 2027 all-star invitations and acceptances, and each board player carries the same information in `allstar_games` as `{game, status, source_url}`. This field is data only and is not shown in the interface.
+
 ## Local use
 
 ```bash

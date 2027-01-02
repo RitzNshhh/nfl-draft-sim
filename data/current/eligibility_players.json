@@ -4317,6 +4317,1953 @@
    "evidence": "PFN/ESPN class: RS Senior",
    "mustDeclare": false,
    "keep": true
+  },
+  {
+   "id": "easton messer|florida atlantic",
+   "name": "Easton Messer",
+   "college": "Florida Atlantic",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4914830/easton-messer",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "stephen daley|indiana",
+   "name": "Stephen Daley",
+   "college": "Indiana",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4912558/stephen-daley",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "tavian combs|new mexico",
+   "name": "Tavian Combs",
+   "college": "New Mexico",
+   "position": "S",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4612991/tavian-combs",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "ty bryant|kentucky",
+   "name": "Ty Bryant",
+   "college": "Kentucky",
+   "position": "DB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4966262/ty-bryant",
+   "sources": [
+    "https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter"
+   ]
+  },
+  {
+   "id": "mumu binwahad|unlv",
+   "name": "Mumu Bin-Wahad",
+   "college": "UNLV",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4700805/mumu-bin-wahad",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "preston zachman|indiana",
+   "name": "Preston Zachman",
+   "college": "Indiana",
+   "position": "S",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4605838/preston-zachman",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "oran singleton|tulsa",
+   "name": "Oran Singleton Jr.",
+   "college": "Tulsa",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4710860/oran-singleton-jr",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "kevin jennings|smu",
+   "name": "Kevin Jennings",
+   "college": "SMU",
+   "position": "QB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5084084/kevin-jennings",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "jalen buckley|western michigan",
+   "name": "Jalen Buckley",
+   "college": "Western Michigan",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5085006/jalen-buckley",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "cam cook|west virginia",
+   "name": "Cam Cook",
+   "college": "West Virginia",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4918103/cam-cook",
+   "sources": [
+    "https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter",
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "ethan stuhlsatz|wyoming",
+   "name": "Ethan Stuhlsatz",
+   "college": "Wyoming",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5165071/ethan-stuhlsatz",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "maverick baranowski|minnesota",
+   "name": "Maverick Baranowski",
+   "college": "Minnesota",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4837371/maverick-baranowski",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "braydon brus|northwestern",
+   "name": "Braydon Brus",
+   "college": "Northwestern",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4868925/braydon-brus",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "chance morrow|buffalo",
+   "name": "Chance Morrow",
+   "college": "Buffalo",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4869601/chance-morrow",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "ethan wesloski|oklahoma state",
+   "name": "Ethan Wesloski",
+   "college": "Oklahoma State",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4912301/ethan-wesloski",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "tayven jackson|north texas",
+   "name": "Tayven Jackson",
+   "college": "North Texas",
+   "position": "QB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4801307/tayven-jackson",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "makai jackson|liberty",
+   "name": "Makai Jackson",
+   "college": "Liberty",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5088336/makai-jackson",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "ibrahim diawara|coastal carolina",
+   "name": "Ibrahim Diawara",
+   "college": "Coastal Carolina",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5221086/ibrahim-diawara",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "amariyun knighten|miami",
+   "name": "Amariyun Knighten",
+   "college": "Miami (OH)",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4893102/amariyun-knighten",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "prophet brown|usc",
+   "name": "Prophet Brown",
+   "college": "USC",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4683061/prophet-brown",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "jordan gant|akron",
+   "name": "Jordan Gant",
+   "college": "Akron",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5084582/jordan-gant",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "bryce llewellyn|eastern michigan",
+   "name": "Bryce Llewellyn",
+   "college": "Eastern Michigan",
+   "position": "S",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5086872/bryce-llewellyn",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "eric olsen|oregon state",
+   "name": "Eric Olsen",
+   "college": "Oregon State",
+   "position": "TE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5088952/eric-olsen",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "josiah freeman|fresno state",
+   "name": "Josiah Freeman",
+   "college": "Fresno State",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5092483/josiah-freeman",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "sekou kromah|rutgers",
+   "name": "Sekou Kromah",
+   "college": "Rutgers",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5219872/sekou-kromah",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "chase sowell|penn state",
+   "name": "Chase Sowell",
+   "college": "Penn State",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4912067/chase-sowell",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "langston hardy|wake forest",
+   "name": "Langston Hardy",
+   "college": "Wake Forest",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4683727/langston-hardy",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "miguel mitchell|arkansas",
+   "name": "Miguel Mitchell",
+   "college": "Arkansas",
+   "position": "DB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4870071/miguel-mitchell",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "damari alston|tulsa",
+   "name": "Damari Alston",
+   "college": "Tulsa",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685699/damari-alston",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "jamare glasker|maryland",
+   "name": "Jamare Glasker",
+   "college": "Maryland",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4912140/jamare-glasker",
+   "sources": [
+    "https://shrinersbowl.com/roster/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "tre richardson|louisville",
+   "name": "Tre Richardson",
+   "college": "Louisville",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5294063/tre-richardson",
+   "sources": [
+    "https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter",
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "dj epps|west virginia",
+   "name": "DJ Epps",
+   "college": "West Virginia",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5082584/dj-epps",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "lucky sutton|san diego state",
+   "name": "Lucky Sutton",
+   "college": "San Diego State",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4912453/lucky-sutton",
+   "sources": [
+    "https://shrinersbowl.com/roster/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "jaleel skinner|louisville",
+   "name": "Jaleel Skinner",
+   "college": "Louisville",
+   "position": "TE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685560/jaleel-skinner",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/",
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "tomiwa durojaiye|south carolina",
+   "name": "Tomiwa Durojaiye",
+   "college": "South Carolina",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4878232/tomiwa-durojaiye",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "issa ouattara|vanderbilt",
+   "name": "Issa Ouattara",
+   "college": "Vanderbilt",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4911912/issa-ouattara",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "chas nimrod|auburn",
+   "name": "Chas Nimrod",
+   "college": "Auburn",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5081367/chas-nimrod",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "gavin freeman|baylor",
+   "name": "Gavin Freeman",
+   "college": "Baylor",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4896289/gavin-freeman",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "toby anene|colorado",
+   "name": "Toby Anene",
+   "college": "Colorado",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5087182/toby-anene",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "jasper beeler|cincinnati",
+   "name": "Jasper Beeler",
+   "college": "Cincinnati",
+   "position": "S",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5296144/jasper-beeler",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "luke lindenmeyer|nebraska",
+   "name": "Luke Lindenmeyer",
+   "college": "Nebraska",
+   "position": "TE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5081107/luke-lindenmeyer",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "isaiah jones|indiana",
+   "name": "Isaiah Jones",
+   "college": "Indiana",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4819232/isaiah-jones",
+   "sources": [
+    "https://shrinersbowl.com/roster/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "isaiah sategna|oklahoma",
+   "name": "Isaiah Sategna III",
+   "college": "Oklahoma",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5080703/isaiah-sategna-iii",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "nick james|pittsburgh",
+   "name": "Nick James",
+   "college": "Pittsburgh",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5081328/nick-james",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "katin houser|illinois",
+   "name": "Katin Houser",
+   "college": "Illinois",
+   "position": "QB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4795295/katin-houser",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "nick rinaldi|vanderbilt",
+   "name": "Nick Rinaldi",
+   "college": "Vanderbilt",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5089173/nick-rinaldi",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "theo melin hrstrm|smu",
+   "name": "Theo Melin Öhrström",
+   "college": "SMU",
+   "position": "TE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4870843/theo-melin-ohrstrom",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "ashlynd barker|florida state",
+   "name": "Ashlynd Barker",
+   "college": "Florida State",
+   "position": "S",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5150837/ashlynd-barker",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "rocco nicholl|kent state",
+   "name": "Rocco Nicholl",
+   "college": "Kent State",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5082969/rocco-nicholl",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "jeremiah hasley|duke",
+   "name": "Jeremiah Hasley",
+   "college": "Duke",
+   "position": "TE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4869728/jeremiah-hasley",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "alex honig|northwestern",
+   "name": "Alex Honig",
+   "college": "Northwestern",
+   "position": "TE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4569262/alex-honig",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "caleb woodson|alabama",
+   "name": "Caleb Woodson",
+   "college": "Alabama",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4954509/caleb-woodson",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "rocco becht|penn state",
+   "name": "Rocco Becht",
+   "college": "Penn State",
+   "position": "QB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4801299/rocco-becht",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "asani redwood|south florida",
+   "name": "Asani Redwood",
+   "college": "South Florida",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4911975/asani-redwood",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "lee beebe|indiana",
+   "name": "Lee Beebe Jr.",
+   "college": "Indiana",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5091725/lee-beebe-jr",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "ishmel atkins|sam houston",
+   "name": "Ishmel Atkins",
+   "college": "Sam Houston",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5086522/ishmel-atkins",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "miles capers|vanderbilt",
+   "name": "Miles Capers",
+   "college": "Vanderbilt",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4594336/miles-capers",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "jordan dwyer|tcu",
+   "name": "Jordan Dwyer",
+   "college": "TCU",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4832804/jordan-dwyer",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "waymond jordan|usc",
+   "name": "Waymond Jordan",
+   "college": "USC",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5295318/waymond-jordan",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "fatutoa henry|alabama",
+   "name": "Fatutoa Henry",
+   "college": "Alabama",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5293575/fatutoa-henry",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "joey gerlach|minnesota",
+   "name": "Joey Gerlach",
+   "college": "Minnesota",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4908813/joey-gerlach",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "devin turner|baylor",
+   "name": "Devin Turner",
+   "college": "Baylor",
+   "position": "S",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4833373/devin-turner",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "ismael kante|illinois",
+   "name": "Ismael Kante",
+   "college": "Illinois",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5294102/ismael-kante",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "nick session|new mexico state",
+   "name": "Nick Session",
+   "college": "New Mexico State",
+   "position": "S",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4430706/nick-session",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "santana hopper|colorado",
+   "name": "Santana Hopper",
+   "college": "Colorado",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4698710/santana-hopper",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "rayshon luke|fresno state",
+   "name": "Rayshon Luke",
+   "college": "Fresno State",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685445/rayshon-luke",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "billy edwards|north carolina",
+   "name": "Billy Edwards Jr.",
+   "college": "North Carolina",
+   "position": "QB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4592532/billy-edwards-jr",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "isaiah horton|texas a m",
+   "name": "Isaiah Horton",
+   "college": "Texas A&M",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685383/isaiah-horton",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "deandre boykins|florida international",
+   "name": "DeAndre Boykins",
+   "college": "Florida International",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4431195/deandre-boykins",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "jontez williams|usc",
+   "name": "Jontez Williams",
+   "college": "USC",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4913037/jontez-williams",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "qua moss|tennessee",
+   "name": "Qua Moss",
+   "college": "Tennessee",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5224708/qua-moss",
+   "sources": [
+    "https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter",
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "jahiem lawson|clemson",
+   "name": "Jahiem Lawson",
+   "college": "Clemson",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4832060/jahiem-lawson",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "jacob finley|cincinnati",
+   "name": "Jacob Finley",
+   "college": "Cincinnati",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4912182/jacob-finley",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "jakobi jackson|ohio state",
+   "name": "Ja'Kobi Jackson",
+   "college": "Ohio State",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5151892/jakobi-jackson",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "mikai gbayor|florida state",
+   "name": "Mikai Gbayor",
+   "college": "Florida State",
+   "position": "LB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4683154/mikai-gbayor",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "charles perkins|wisconsin",
+   "name": "Charles Perkins",
+   "college": "Wisconsin",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5085935/charles-perkins",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "brendan flakes|northwestern",
+   "name": "Brendan Flakes",
+   "college": "Northwestern",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4836465/brendan-flakes",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "joseph himon|northwestern",
+   "name": "Joseph Himon II",
+   "college": "Northwestern",
+   "position": "RB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4816307/joseph-himon-ii",
+   "sources": [
+    "https://shrinersbowl.com/roster/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "julio humphrey|texas a m",
+   "name": "Julio Humphrey",
+   "college": "Texas A&M",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685412/julio-humphrey",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "trell harris|oklahoma",
+   "name": "Trell Harris",
+   "college": "Oklahoma",
+   "position": "WR",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4912130/trell-harris",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "malcolm alcorncrowder|smu",
+   "name": "Malcolm Alcorn-Crowder",
+   "college": "SMU",
+   "position": "DL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5219393/malcolm-alcorn-crowder",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "evan johnson|byu",
+   "name": "Evan Johnson",
+   "college": "BYU",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4917351/evan-johnson",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "melkart abou jaoude|north carolina",
+   "name": "Melkart Abou Jaoude",
+   "college": "North Carolina",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5086966/melkart-abou-jaoude",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "tre bell|michigan state",
+   "name": "Tre Bell",
+   "college": "Michigan State",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5086080/tre-bell",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "ikenna ezeogu|penn state",
+   "name": "Ikenna Ezeogu",
+   "college": "Penn State",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4826502/ikenna-ezeogu",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "jacobie henderson|virginia",
+   "name": "Jacobie Henderson",
+   "college": "Virginia",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4869804/jacobie-henderson",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "rayshawn pleasant|auburn",
+   "name": "Rayshawn Pleasant",
+   "college": "Auburn",
+   "position": "CB",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4868900/rayshawn-pleasant",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "darris smith|missouri",
+   "name": "Darris Smith",
+   "college": "Missouri",
+   "position": "EDGE",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4708355/darris-smith",
+   "sources": [
+    "https://shrinersbowl.com/roster/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "addison nichols|smu",
+   "name": "Addison Nichols",
+   "college": "SMU",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685485/addison-nichols",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "aliou bah|lsu",
+   "name": "Aliou Bah",
+   "college": "LSU",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4691816/aliou-bah",
+   "sources": [
+    "https://shrinersbowl.com/roster/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "alvin ebosele|houston",
+   "name": "Alvin Ebosele",
+   "college": "Houston",
+   "position": "OT",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4702819/alvin-ebosele",
+   "sources": [
+    "https://shrinersbowl.com/roster/"
+   ]
+  },
+  {
+   "id": "andrew chamblee|smu",
+   "name": "Andrew Chamblee",
+   "college": "SMU",
+   "position": "OT",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685312/andrew-chamblee",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "anthony donkoh|penn state",
+   "name": "Anthony Donkoh",
+   "college": "Penn State",
+   "position": "OT",
+   "collegeClass": "Junior",
+   "hsClass": null,
+   "status": "declared",
+   "boardRanked": false,
+   "decision": "keep_declared",
+   "evidence": "ESPN 2026 roster class: Junior; declared underclassman",
+   "mustDeclare": true,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4916884/anthony-donkoh",
+   "sources": [
+    "https://www.nfl.com/news/2027-nfl-draft-underclassmen-tracker-which-college-football-players-intend-to-enter",
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "ashton beers|minnesota",
+   "name": "Ashton Beers",
+   "college": "Minnesota",
+   "position": "OL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4909948/ashton-beers",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "cade mcconnell|vanderbilt",
+   "name": "Cade McConnell",
+   "college": "Vanderbilt",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4717726/cade-mcconnell",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "carson hinzman|ohio state",
+   "name": "Carson Hinzman",
+   "college": "Ohio State",
+   "position": "OL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685384/carson-hinzman",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "cole best|auburn",
+   "name": "Cole Best",
+   "college": "Auburn",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4690591/cole-best",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "dominick giudice|missouri",
+   "name": "Dominick Giudice",
+   "college": "Missouri",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4682698/dominick-giudice",
+   "sources": [
+    "https://shrinersbowl.com/roster/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "fisher anderson|stanford",
+   "name": "Fisher Anderson",
+   "college": "Stanford",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4685251/fisher-anderson",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "joe cruz|syracuse",
+   "name": "Joe Cruz",
+   "college": "Syracuse",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4878659/joe-cruz",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "judea milon|cincinnati",
+   "name": "Judea Milon",
+   "college": "Cincinnati",
+   "position": "OT",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/5161688/judea-milon",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "kwabena asamoah|rutgers",
+   "name": "Kwabena Asamoah",
+   "college": "Rutgers",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4714999/kwabena-asamoah",
+   "sources": [
+    "https://www.profootballnetwork.com/nfl-draft-hq/draft-declarations"
+   ]
+  },
+  {
+   "id": "malachi carney|georgia tech",
+   "name": "Malachi Carney",
+   "college": "Georgia Tech",
+   "position": "OL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4909124/malachi-carney",
+   "sources": [
+    "https://shrinersbowl.com/roster/",
+    "https://www.profootballnetwork.com/nfl-draft-hq/shrine-bowl"
+   ]
+  },
+  {
+   "id": "monroe mills|virginia",
+   "name": "Monroe Mills",
+   "college": "Virginia",
+   "position": "OL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4684933/monroe-mills",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "patrick kutas|mississippi",
+   "name": "Patrick Kutas",
+   "college": "Ole Miss",
+   "position": "OL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4701945/patrick-kutas",
+   "sources": [
+    "https://finsfaithful.com/2027-senior-bowl-invitations-tracker/"
+   ]
+  },
+  {
+   "id": "tony nelson|minnesota",
+   "name": "Tony Nelson",
+   "college": "Minnesota",
+   "position": "OT",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4751684/tony-nelson",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
+  },
+  {
+   "id": "tyler needham|rutgers",
+   "name": "Tyler Needham",
+   "college": "Rutgers",
+   "position": "IOL",
+   "collegeClass": "Senior",
+   "hsClass": null,
+   "status": "senior",
+   "boardRanked": false,
+   "decision": "keep_senior",
+   "evidence": "ESPN 2026 roster class: Senior",
+   "mustDeclare": false,
+   "keep": true,
+   "espnUrl": "https://www.espn.com/college-football/player/_/id/4683918/tyler-needham",
+   "sources": [
+    "https://www.allaccessfootball.com/p/hula-bowl-2027-invite-tracker"
+   ]
   }
  ]
 }
